@@ -1,0 +1,147 @@
+rules_version = '2';
+
+// IGCSE Quest classroom workspace, Phase 1: accounts, roles, teacher identification codes, saved progress.
+//
+// Data
+//   users/{uid}                  role ('student' | 'teacher' | 'school_admin'), name, email, schoolId, subjects, codeId
+//   users/{uid}/progress/{sid}   one subject's saved progress as JSON text (sid = subject id, e.g. 'physics')
+//   users/{uid}/attempts/{id}    first-try answers, so teachers can later see real accuracy
+//   schools/{schoolId}           name
+//   teacherCodes/{codeId}        codeId = SHA-256 of the code; carries the teacher's name, subjects and school
+//
+// Every new account is a student. Only redeeming a valid, unused teacher code (in the same write that marks the
+// code as used) turns an account into a teacher, with exactly the name, subjects and school on the code. Nobody can
+// change their own role, school or subjects, and a teacher cannot change their name. School administrators are
+// set up by hand in the Firebase console and can only issue codes for their own school.
+// Everything not allowed below is denied.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isUser(uid) { return signedIn() && request.auth.uid == uid; }
+    function profile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isAdminOf(schoolId) {
+      return signedIn() && profile().role == 'school_admin' && profile().schoolId == schoolId;
+    }
+
+    function SUBJECTS() {
+      return ['physics', 'chemistry', 'economics', 'biology', 'maths', 'addmaths', 'cs', 'business', 'english', 'gp'];
+    }
+    function validSubjects(s) { return s is list && s.size() > 0 && s.size() <= 10 && s.hasOnly(SUBJECTS()); }
+    function validName(n, min) { return n is string && n.size() >= min && n.size() <= 80; }
+    function myEmail() { return request.auth.token.email.lower(); }
+
+    // ---- profiles -------------------------------------------------------------------------------------------
+    match /users/{uid} {
+      allow read: if isUser(uid);
+
+      // Sign-up: a student with no school, subjects or code.
+      allow create: if isUser(uid)
+        && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'schoolId', 'subjects', 'codeId', 'createdAt'])
+        && request.resource.data.keys().hasAll(['role', 'name', 'email', 'schoolId', 'subjects', 'codeId', 'createdAt'])
+        && request.resource.data.role == 'student'
+        && validName(request.resource.data.name, 0)
+        && request.resource.data.email == myEmail()
+        && request.resource.data.schoolId == null
+        && request.resource.data.subjects == []
+        && request.resource.data.codeId == null
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isUser(uid) && (studentRenames() || redeemsTeacherCode(uid));
+    }
+
+    // A student may change their own name, and nothing else.
+    function studentRenames() {
+      return resource.data.role == 'student'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+        && validName(request.resource.data.name, 0);
+    }
+
+    // A student becomes a teacher only with an unused, unexpired code, copying its identity exactly,
+    // and only when the same write marks that code as used by them.
+    function redeemsTeacherCode(uid) {
+      let codeId = request.resource.data.codeId;
+      let codePath = /databases/$(database)/documents/teacherCodes/$(codeId);
+      let before = get(codePath).data;
+      let after = getAfter(codePath).data;
+      return resource.data.role == 'student'
+        && resource.data.codeId == null
+        && codeId is string
+        && exists(codePath)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'name', 'schoolId', 'subjects', 'codeId'])
+        && before.usedBy == null
+        && before.expiresAt > request.time
+        && (before.email == null || before.email == myEmail())
+        && after.usedBy == uid
+        && request.resource.data.role == 'teacher'
+        && request.resource.data.name == before.name
+        && request.resource.data.subjects == before.subjects
+        && request.resource.data.schoolId == before.schoolId;
+    }
+
+    // ---- saved progress and answers (own data only, for now) -------------------------------------------------
+    match /users/{uid}/progress/{subjectId} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid)
+        && subjectId in SUBJECTS()
+        && request.resource.data.keys().hasOnly(['json', 'updatedAt'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 900000
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /users/{uid}/attempts/{attemptId} {
+      allow read: if isUser(uid);
+      allow create: if isUser(uid)
+        && request.resource.data.keys().hasOnly(['subject', 'lesson', 'qid', 'correct', 'at'])
+        && request.resource.data.subject in SUBJECTS()
+        && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 100
+        && request.resource.data.qid is string && request.resource.data.qid.size() <= 200
+        && request.resource.data.correct is bool
+        && request.resource.data.at == request.time;
+    }
+
+    // ---- schools ---------------------------------------------------------------------------------------------
+    match /schools/{schoolId} {
+      allow get: if signedIn() && profile().schoolId == schoolId;
+    }
+
+    // ---- teacher identification codes -----------------------------------------------------------------------
+    match /teacherCodes/{codeId} {
+      // Readable only by someone who already knows the code (the id is its hash), or by the school's admin.
+      allow get: if signedIn();
+      allow list: if isAdminOf(resource.data.schoolId);
+
+      // Issued by a school administrator for their own school.
+      allow create: if isAdminOf(request.resource.data.schoolId)
+        && codeId.size() == 64
+        && request.resource.data.keys().hasOnly(['schoolId', 'name', 'subjects', 'email', 'createdBy', 'createdAt', 'expiresAt', 'usedBy', 'usedAt'])
+        && request.resource.data.keys().hasAll(['schoolId', 'name', 'subjects', 'email', 'createdBy', 'createdAt', 'expiresAt', 'usedBy', 'usedAt'])
+        && validName(request.resource.data.name, 2)
+        && validSubjects(request.resource.data.subjects)
+        && (request.resource.data.email == null
+            || (request.resource.data.email is string && request.resource.data.email == request.resource.data.email.lower()))
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt < request.time + duration.value(61, 'd')
+        && request.resource.data.usedBy == null
+        && request.resource.data.usedAt == null;
+
+      // Marked used only as part of a redemption by the signed-in user.
+      allow update: if signedIn()
+        && resource.data.usedBy == null
+        && resource.data.expiresAt > request.time
+        && (resource.data.email == null || resource.data.email == myEmail())
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy', 'usedAt'])
+        && request.resource.data.usedBy == request.auth.uid
+        && request.resource.data.usedAt == request.time
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.codeId == codeId
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+
+      // An unused code can be withdrawn by its school's admin.
+      allow delete: if isAdminOf(resource.data.schoolId) && resource.data.usedBy == null;
+    }
+  }
+}

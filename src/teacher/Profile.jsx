@@ -1,113 +1,76 @@
 import { useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
-import { getStatus, refreshProfile, signOut } from '../lib/cloud.js';
-import { updateMyName, mfaFactors, mfaEnroll, mfaVerify, mfaUnenroll } from '../lib/classes.js';
+import { getStatus, signOut, setNewPassword } from '../lib/cloud.js';
+import { mySchoolName } from '../lib/teacherCodes.js';
 import { useAsync } from '../lib/useAsync.js';
-import { Spinner, ErrorNote, TextField } from '../components/ui.jsx';
+import { SUBJECT_BY_ID } from '../lib/subjects.js';
+import { newPasswordProblem } from '../lib/password.js';
+import NewPasswordFields from '../components/NewPasswordFields.jsx';
+import { ErrorNote } from '../components/ui.jsx';
 
-function NameForm() {
+const ROLE = { teacher: 'Teacher', school_admin: 'School administrator' };
+
+function Details() {
   const st = getStatus();
-  const [name, setName] = useState(st.profile?.full_name || '');
-  const [msg, setMsg] = useState({ kind: '', text: '' });
-  const save = async (e) => {
-    e.preventDefault();
-    setMsg({ kind: '', text: '' });
-    try {
-      await updateMyName(name);
-      await refreshProfile();
-      setMsg({ kind: 'ok', text: 'Saved.' });
-    } catch (x) {
-      setMsg({ kind: 'err', text: x.message });
-    }
-  };
+  const school = useAsync(mySchoolName, [st.profile?.school_id]);
+  const subjects = (st.profile?.subjects || []).map((id) => SUBJECT_BY_ID[id]?.title || id);
   return (
-    <form onSubmit={save} className="card space-y-3 p-4">
+    <div className="card space-y-2 p-4">
       <h2 className="font-display text-lg font-black">Your details</h2>
-      <TextField label="Name (students see this)" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+      <p className="text-sm font-semibold text-slate-500">Name (students see this): <b className="text-slate-800">{st.profile?.full_name || '—'}</b></p>
+      <p className="text-sm font-semibold text-slate-500">Role: <b className="text-slate-800">{ROLE[st.profile?.role] || '—'}</b></p>
+      {subjects.length > 0 && <p className="text-sm font-semibold text-slate-500">Subject{subjects.length === 1 ? '' : 's'}: <b className="text-slate-800">{subjects.join(', ')}</b></p>}
+      {school.data && <p className="text-sm font-semibold text-slate-500">School: <b className="text-slate-800">{school.data}</b></p>}
       <p className="text-sm font-semibold text-slate-500">Email: {st.user.email}</p>
-      {msg.text && <p role="status" className={`text-sm font-bold ${msg.kind === 'err' ? 'text-rose-700' : 'text-emerald-700'}`}>{msg.text}</p>}
-      <button type="submit" className="btn btn-green">Save</button>
-    </form>
+      <p className="text-xs font-semibold text-slate-500">Your name, subjects and school come from your teacher identification code. Ask your school to change them.</p>
+    </div>
   );
 }
 
-function TwoFactor() {
-  const factors = useAsync(mfaFactors, []);
-  const [setup, setSetup] = useState(null); // { id, qr, secret }
-  const [code, setCode] = useState('');
-  const [err, setErr] = useState('');
+function ChangePassword() {
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
   const [busy, setBusy] = useState(false);
-
-  const start = async () => {
-    setErr('');
-    try {
-      const f = await mfaEnroll();
-      setSetup({ id: f.id, qr: f.totp.qr_code, secret: f.totp.secret });
-    } catch (x) {
-      setErr(x.message);
-    }
-  };
-  const confirm = async (e) => {
+  const [msg, setMsg] = useState({ kind: '', text: '' });
+  const submit = async (e) => {
     e.preventDefault();
+    const problem = newPasswordProblem(password, confirm);
+    if (problem) { setMsg({ kind: 'err', text: problem }); return; }
     setBusy(true);
-    setErr('');
+    setMsg({ kind: '', text: '' });
     try {
-      await mfaVerify(setup.id, code);
-      setSetup(null);
-      setCode('');
-      factors.reload();
+      await setNewPassword(password);
+      setPassword('');
+      setConfirm('');
+      setMsg({ kind: 'ok', text: 'Password changed.' });
     } catch (x) {
-      setErr(x.message);
+      const text = /recent-login/.test(x.message) ? 'For your security, sign out and sign in again, then change your password.' : x.message;
+      setMsg({ kind: 'err', text });
     } finally {
       setBusy(false);
     }
   };
-  const remove = async (id) => {
-    if (!window.confirm('Turn off two-factor sign-in for this account?')) return;
-    setErr('');
-    try {
-      await mfaUnenroll(id);
-      factors.reload();
-    } catch (x) {
-      setErr(x.message);
-    }
-  };
-  const on = factors.data?.length > 0;
   return (
-    <section className="card space-y-3 p-4" aria-label="Two-factor authentication">
-      <h2 className="flex items-center gap-2 font-display text-lg font-black"><ShieldCheck className="h-5 w-5" aria-hidden /> Two-factor sign-in (optional)</h2>
-      <p className="text-sm font-semibold text-slate-500">Adds a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password) to every sign-in.</p>
-      {factors.loading && !factors.data && <Spinner />}
-      <ErrorNote>{err || factors.error}</ErrorNote>
-      {!setup && factors.data && (on ? (
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-extrabold text-emerald-700">On</span>
-          <button type="button" onClick={() => remove(factors.data[0].id)} className="btn btn-ghost !px-3 !text-xs">Turn off</button>
-        </div>
-      ) : <button type="button" onClick={start} className="btn btn-blue">Set up</button>)}
-      {setup && (
-        <form onSubmit={confirm} className="space-y-3">
-          <p className="text-sm font-semibold">1. Scan this QR code with your authenticator app.</p>
-          <img src={setup.qr} alt="QR code for your authenticator app" className="h-40 w-40 rounded-xl border-2 border-slate-200 bg-white p-1" />
-          <p className="break-all text-xs font-semibold text-slate-500">Cannot scan? Enter this key instead: <span className="font-mono font-bold">{setup.secret}</span></p>
-          <TextField label="2. Enter the 6-digit code it shows" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
-          <div className="flex gap-2">
-            <button type="submit" disabled={busy || code.length !== 6} className="btn btn-green">Turn on</button>
-            <button type="button" onClick={() => setSetup(null)} className="btn btn-ghost">Cancel</button>
-          </div>
-        </form>
-      )}
-    </section>
+    <form onSubmit={submit} className="card space-y-3 p-4">
+      <h2 className="font-display text-lg font-black">Change password</h2>
+      <NewPasswordFields label="New password" password={password} confirm={confirm} onPassword={setPassword} onConfirm={setConfirm} />
+      {msg.kind === 'ok' && <p role="status" className="text-sm font-bold text-emerald-700">{msg.text}</p>}
+      {msg.kind === 'err' && <ErrorNote>{msg.text}</ErrorNote>}
+      <button type="submit" disabled={busy} className="btn btn-green">{busy ? 'Saving…' : 'Change password'}</button>
+    </form>
   );
 }
 
 export default function Profile() {
+  const [err, setErr] = useState('');
+  const leave = () => signOut().catch((x) => setErr(x.message));
   return (
     <div className="mx-auto max-w-lg space-y-4">
-      <h1 className="font-display text-2xl font-black">Profile</h1>
-      <NameForm />
-      <TwoFactor />
-      <button type="button" onClick={() => signOut().catch((e) => window.alert(e.message))} className="btn btn-ghost">Sign out</button>
+      <Details />
+      <ChangePassword />
+      <div className="card space-y-2 p-4">
+        <ErrorNote>{err}</ErrorNote>
+        <button type="button" onClick={leave} className="btn btn-red">Sign out</button>
+      </div>
     </div>
   );
 }

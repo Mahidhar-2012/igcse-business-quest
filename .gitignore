@@ -2,3 +2,6 @@
 dist
 .claude
 *.log
+.env.local
+.env.*.local
+firestore-debug.log

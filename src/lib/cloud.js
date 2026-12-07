@@ -1,28 +1,30 @@
-// Optional accounts and cloud save (Supabase). Without a configured project the app stays local-only and none of this
-// loads. The Supabase library is imported on demand, so signed-out visitors never download it.
+// Optional accounts and cloud save (Firebase). Without a configured project the app stays local-only and none of
+// this loads. The Firebase library is imported on demand, so visitors who have never signed in never download it.
+//
+// Data (see firestore.rules, which is what actually enforces who may read or write what):
+//   users/{uid}                 role, name, email, schoolId, subjects, codeId
+//   users/{uid}/progress/{sid}  one subject's saved progress as JSON text
+//   users/{uid}/attempts/{id}   first-try answers
 import { SUBJECTS_META } from '../subjects.meta.js';
 import { mergeState, sameState } from './merge.js';
 
-const PROJECT_URL = import.meta.env?.VITE_SUPABASE_URL;
-const ANON = import.meta.env?.VITE_SUPABASE_ANON_KEY;
-export const cloudEnabled = !!(PROJECT_URL && ANON);
+const env = import.meta.env || {};
+const CONFIG = {
+  apiKey: env.VITE_FIREBASE_API_KEY,
+  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: env.VITE_FIREBASE_PROJECT_ID,
+  appId: env.VITE_FIREBASE_APP_ID,
+};
+export const cloudEnabled = !!(CONFIG.apiKey && CONFIG.authDomain && CONFIG.projectId && CONFIG.appId);
 
 const KEYS = SUBJECTS_META.map((s) => s.storageKey);
-const PUSH_DELAY = 2500;
-
 const KEY_TO_SUBJECT = Object.fromEntries(SUBJECTS_META.map((s) => [s.storageKey, s.id]));
+const SUBJECT_TO_KEY = Object.fromEntries(SUBJECTS_META.map((s) => [s.id, s.storageKey]));
+const PUSH_DELAY = 2500;
+const SIGNED_IN_FLAG = 'iq:signedIn'; // lets start-up skip loading Firebase for people who never signed in
 
-let clientPromise = null;
-export const getClient = () => client();
-const client = () => {
-  if (!cloudEnabled) return Promise.resolve(null);
-  clientPromise ||= import('@supabase/supabase-js').then(({ createClient }) =>
-    createClient(PROJECT_URL, ANON, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }));
-  return clientPromise;
-};
-
-// ---- status, for the account button -------------------------------------------------------------------------------
-let status = { user: null, profile: null, state: 'idle', at: null, error: '' }; // state: idle | syncing | synced | error; profile: { role, full_name, school_id }
+// ---- status, for the account button ---------------------------------------------------------------------------------
+let status = { user: null, profile: null, state: 'idle', at: null, error: '' }; // state: idle | syncing | synced | error
 const listeners = new Set();
 const setStatus = (patch) => {
   status = { ...status, ...patch };
@@ -34,41 +36,92 @@ export const subscribe = (fn) => {
   return () => listeners.delete(fn);
 };
 
+// ---- Firebase, loaded on first use ----------------------------------------------------------------------------------
+let fbPromise = null;
+let startupDone = false;
+let profileCreation = null; // set while sign-up writes the new profile, so nothing races it
+
+const fb = () => {
+  if (!cloudEnabled) return Promise.resolve(null);
+  fbPromise ||= Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/firestore')]).then(([app, A, F]) => {
+    const firebaseApp = app.initializeApp(CONFIG);
+    const c = { auth: A.getAuth(firebaseApp), db: F.getFirestore(firebaseApp), A, F };
+    // Local testing only (npm run build with VITE_FIREBASE_EMULATOR=1): use the Firebase emulators on this computer.
+    if (env.VITE_FIREBASE_EMULATOR === '1') {
+      A.connectAuthEmulator(c.auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+      F.connectFirestoreEmulator(c.db, '127.0.0.1', 8080);
+    }
+    A.onAuthStateChanged(c.auth, (u) => onAuthChange(u));
+    return c;
+  });
+  return fbPromise;
+};
+/** Firebase handles ({ auth, db, A: firebase/auth, F: firebase/firestore }), or null when no project is configured. */
+export const getClient = () => fb();
+
+function onAuthChange(u) {
+  const user = u ? { id: u.uid, email: (u.email || '').toLowerCase() } : null;
+  const was = status.user?.id;
+  setStatus({ user, profile: user && user.id === was ? status.profile : null, state: user ? status.state : 'idle' });
+  try {
+    if (user) localStorage.setItem(SIGNED_IN_FLAG, '1');
+    else localStorage.removeItem(SIGNED_IN_FLAG);
+  } catch { /* private mode */ }
+  // A sign-in after start-up: load the profile and bring this browser's progress together with the account's.
+  if (startupDone && user && user.id !== was) {
+    refreshProfile().catch(() => {});
+    syncNow().then((changed) => changed && window.location.reload());
+  }
+}
+
+const ok = (p) => p.catch((e) => { throw new Error(friendly(e)); });
+
 // ---- raw storage (bypasses the write hook so merged data is not pushed straight back) -------------------------------
 const rawSet = Storage.prototype.setItem;
 const readLocal = (key) => {
-  try {
-    return JSON.parse(localStorage.getItem(key) || 'null');
-  } catch {
-    return null;
-  }
+  try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
 };
 const writeLocal = (key, value) => {
-  try {
-    rawSet.call(localStorage, key, JSON.stringify(value));
-  } catch {
-    /* storage full or blocked */
-  }
+  try { rawSet.call(localStorage, key, JSON.stringify(value)); } catch { /* storage full or blocked */ }
 };
 
 // ---- profile (role comes from the database, never from the browser) -------------------------------------------------
-/** Loads the signed-in user's profile row. Roles are enforced by the database; this is only for choosing what to show. */
-export async function refreshProfile() {
-  const sb = await client();
-  if (!sb || !status.user) return null;
-  const { data } = await sb.from('profiles').select('role,full_name,school_id').eq('id', status.user.id).maybeSingle();
-  setStatus({ profile: data || null });
-  return data || null;
+const toProfile = (d) => d && ({ role: d.role, full_name: d.name || '', school_id: d.schoolId || null, subjects: d.subjects || [] });
+
+async function createProfile(c, uid, email, name) {
+  const { F, db } = c;
+  await F.setDoc(F.doc(db, 'users', uid), {
+    role: 'student', name: String(name || '').trim().slice(0, 80), email,
+    schoolId: null, subjects: [], codeId: null, createdAt: F.serverTimestamp(),
+  });
 }
 
-// ---- attempts (first-try answers, so teachers see real accuracy) ------------------------------------------------------
+/** Loads the signed-in user's profile. Roles are enforced by the security rules; this is only for choosing what to show. */
+export async function refreshProfile() {
+  const c = await fb();
+  if (!c || !status.user) return null;
+  if (profileCreation) await profileCreation.catch(() => {});
+  const { F, db } = c;
+  const ref = F.doc(db, 'users', status.user.id);
+  let snap = await F.getDoc(ref);
+  if (!snap.exists()) {
+    // sign-up was interrupted before the profile was written: create the default student profile now
+    await createProfile(c, status.user.id, status.user.email, '');
+    snap = await F.getDoc(ref);
+  }
+  const profile = toProfile(snap.data());
+  setStatus({ profile });
+  return profile;
+}
+
+// ---- attempts (first-try answers, so teachers can later see real accuracy) -------------------------------------------
 let attemptQ = [];
 
 /** Queues one first-attempt answer. Only signed-in users are logged; nothing is sent otherwise. */
 export function logAttempt(courseKey, lessonId, qid, correct) {
-  const subject_id = KEY_TO_SUBJECT[courseKey];
-  if (!status.user || !subject_id) return;
-  attemptQ.push({ subject_id, lesson_id: lessonId, qid, correct: !!correct });
+  const subject = KEY_TO_SUBJECT[courseKey];
+  if (!status.user || !subject) return;
+  attemptQ.push({ subject, lesson: String(lessonId).slice(0, 100), qid: String(qid).slice(0, 200), correct: !!correct });
   if (attemptQ.length > 500) attemptQ = attemptQ.slice(-500);
   clearTimeout(timer);
   timer = setTimeout(flush, PUSH_DELAY);
@@ -78,11 +131,14 @@ async function flushAttempts() {
   const batch = attemptQ;
   if (!batch.length) return;
   attemptQ = [];
-  const sb = await client();
-  const { error } = await sb.from('attempts').insert(batch);
-  if (error) {
+  const { F, db } = await fb();
+  try {
+    const b = F.writeBatch(db);
+    batch.forEach((a) => b.set(F.doc(F.collection(db, 'users', status.user.id, 'attempts')), { ...a, at: F.serverTimestamp() }));
+    await b.commit();
+  } catch (e) {
     attemptQ = [...batch, ...attemptQ].slice(-500);
-    throw error;
+    throw e;
   }
 }
 
@@ -91,16 +147,19 @@ const dirty = new Set();
 let timer = null;
 
 async function push(keys) {
-  const sb = await client();
-  const user = status.user;
-  if (!sb || !user || !keys.length) return;
-  const rows = keys
-    .map((subject) => ({ subject, data: readLocal(subject) }))
-    .filter((r) => r.data)
-    .map((r) => ({ user_id: user.id, subject: r.subject, data: r.data, updated_at: new Date().toISOString() }));
-  if (!rows.length) return;
-  const { error } = await sb.from('progress').upsert(rows, { onConflict: 'user_id,subject' });
-  if (error) throw error;
+  const c = await fb();
+  if (!c || !status.user || !keys.length) return;
+  const { F, db } = c;
+  const b = F.writeBatch(db);
+  let n = 0;
+  for (const key of keys) {
+    const data = readLocal(key);
+    const subject = KEY_TO_SUBJECT[key];
+    if (!data || !subject) continue;
+    b.set(F.doc(db, 'users', status.user.id, 'progress', subject), { json: JSON.stringify(data), updatedAt: F.serverTimestamp() });
+    n += 1;
+  }
+  if (n) await b.commit();
 }
 
 async function flush() {
@@ -116,7 +175,7 @@ async function flush() {
     setStatus({ state: 'synced', at: Date.now(), error: '' });
   } catch (e) {
     keys.forEach((k) => dirty.add(k));
-    setStatus({ state: 'error', error: e?.message || 'Could not save' });
+    setStatus({ state: 'error', error: friendly(e) });
     timer = setTimeout(flush, 15000); // retry later, e.g. once the connection is back
   }
 }
@@ -142,13 +201,18 @@ function hookStorage() {
 // ---- pull and merge -------------------------------------------------------------------------------------------------
 /** Brings the account's copy together with this browser's. Returns true when local data changed. */
 export async function syncNow() {
-  const sb = await client();
-  if (!sb || !status.user) return false;
+  const c = await fb();
+  if (!c || !status.user) return false;
+  const { F, db } = c;
   setStatus({ state: 'syncing' });
   try {
-    const { data, error } = await sb.from('progress').select('subject,data');
-    if (error) throw error;
-    const remote = Object.fromEntries((data || []).filter((r) => KEYS.includes(r.subject)).map((r) => [r.subject, r.data]));
+    const snap = await F.getDocs(F.collection(db, 'users', status.user.id, 'progress'));
+    const remote = {};
+    snap.forEach((d) => {
+      const key = SUBJECT_TO_KEY[d.id];
+      if (!key) return;
+      try { remote[key] = JSON.parse(d.data().json); } catch { /* a damaged copy is ignored; this browser's wins */ }
+    });
     let changed = false;
     const toPush = [];
     for (const key of KEYS) {
@@ -166,7 +230,7 @@ export async function syncNow() {
     setStatus({ state: 'synced', at: Date.now(), error: '' });
     return changed;
   } catch (e) {
-    setStatus({ state: 'error', error: e?.message || 'Could not sync' });
+    setStatus({ state: 'error', error: friendly(e) });
     return false;
   }
 }
@@ -179,87 +243,91 @@ export async function resetEverything() {
 }
 
 // ---- auth -----------------------------------------------------------------------------------------------------------
-const friendly = (e) => {
-  const m = e?.message || 'Something went wrong';
-  if (/invalid login/i.test(m)) return 'Wrong email or password.';
-  if (/already registered/i.test(m)) return 'That email already has an account. Try signing in.';
-  if (/email not confirmed/i.test(m)) return 'Confirm your email first: check your inbox for the link.';
-  if (/rate limit/i.test(m)) return 'Too many tries. Wait a minute and try again.';
-  return m;
-};
-
-export async function signIn(email, password) {
-  const sb = await client();
-  const { error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) throw new Error(friendly(error));
+export function friendly(e) {
+  const code = e?.code || '';
+  const known = {
+    'auth/invalid-credential': 'Wrong email or password.',
+    'auth/invalid-login-credentials': 'Wrong email or password.',
+    'auth/wrong-password': 'Wrong email or password.',
+    'auth/user-not-found': 'Wrong email or password.',
+    'auth/email-already-in-use': 'That email already has an account. Try signing in.',
+    'auth/invalid-email': 'That email address is not valid.',
+    'auth/missing-password': 'Enter your password.',
+    'auth/weak-password': 'That password does not meet the requirements.',
+    'auth/password-does-not-meet-requirements': 'That password does not meet the requirements.',
+    'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.',
+    'auth/network-request-failed': 'Could not reach the server. Check your connection and try again.',
+    'auth/user-disabled': 'This account has been disabled. Ask your school.',
+    'permission-denied': 'You do not have permission to do that.',
+    unavailable: 'Could not reach the server. Check your connection and try again.',
+  };
+  return known[code] || e?.message || 'Something went wrong';
 }
 
-/** Returns 'confirm' when the project requires email confirmation before the first sign-in. */
+export async function signIn(email, password) {
+  const { auth, A } = await fb();
+  await ok(A.signInWithEmailAndPassword(auth, email.trim(), password));
+}
+
+/** Creates the account and its student profile, and signs in. Returns 'in'. */
 export async function signUp(email, password, fullName = '') {
-  const sb = await client();
-  const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: fullName.trim().slice(0, 80) }, emailRedirectTo: window.location.origin + window.location.pathname } });
-  if (error) throw new Error(friendly(error));
-  return data.session ? 'in' : 'confirm';
+  const c = await fb();
+  // Firebase reports the new sign-in before we have written the profile; hold profile loading until it exists.
+  let release;
+  profileCreation = new Promise((r) => { release = r; });
+  try {
+    const cred = await ok(c.A.createUserWithEmailAndPassword(c.auth, email.trim(), password));
+    await ok(createProfile(c, cred.user.uid, (cred.user.email || email).trim().toLowerCase(), fullName));
+  } finally {
+    release();
+    profileCreation = null;
+  }
+  await refreshProfile();
+  return 'in';
 }
 
 export async function sendReset(email) {
-  const sb = await client();
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
-  if (error) throw new Error(friendly(error));
+  const { auth, A } = await fb();
+  await ok(A.sendPasswordResetEmail(auth, email.trim()));
 }
 
+/** Changes the signed-in user's password. */
 export async function setNewPassword(password) {
-  const sb = await client();
-  const { error } = await sb.auth.updateUser({ password });
-  if (error) throw new Error(friendly(error));
+  const { auth, A } = await fb();
+  await ok(A.updatePassword(auth.currentUser, password));
 }
 
 /** Saves, signs out and wipes this browser's copy, so the next person on a shared device starts clean. */
 export async function signOut() {
-  const sb = await client();
+  const { auth, A } = await fb();
   await flush();
   if (status.state === 'error') throw new Error('Your latest progress has not been saved yet. Check your connection and try again.');
-  await sb.auth.signOut();
+  await A.signOut(auth);
   try {
     KEYS.forEach((k) => localStorage.removeItem(k));
-  } catch {
-    /* ignore */
-  }
+    localStorage.removeItem(SIGNED_IN_FLAG);
+  } catch { /* ignore */ }
   window.location.hash = '';
   window.location.reload();
 }
 
 // ---- start-up -------------------------------------------------------------------------------------------------------
-/** True when a saved Supabase session exists, so start-up only touches the network for signed-in users. */
-const hasSavedSession = () => {
-  try {
-    return Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k));
-  } catch {
-    return false;
-  }
+const signedInBefore = () => {
+  try { return localStorage.getItem(SIGNED_IN_FLAG) === '1'; } catch { return false; }
 };
 
-let started = false;
-/** Call once before the first render. Pulls the account's progress (bounded wait) so the app opens with it. */
+/** Call once before the first render. A returning signed-in user's progress is pulled first (bounded wait). */
 export async function initCloud() {
-  if (!cloudEnabled || started) return;
-  started = true;
+  if (!cloudEnabled || startupDone) return;
   hookStorage();
-  const sb = hasSavedSession() ? await client() : null;
-  const session = sb ? (await sb.auth.getSession()).data.session : null;
-  if (session) {
-    setStatus({ user: { id: session.user.id, email: session.user.email } });
-    await Promise.race([Promise.all([syncNow(), refreshProfile()]), new Promise((r) => setTimeout(r, 3500))]);
+  try {
+    if (!signedInBefore()) return;
+    const c = await fb();
+    await Promise.race([c.auth.authStateReady(), new Promise((r) => setTimeout(r, 3000))]);
+    if (status.user) {
+      await Promise.race([Promise.all([syncNow(), refreshProfile()]), new Promise((r) => setTimeout(r, 3500))]);
+    }
+  } finally {
+    startupDone = true;
   }
-  // later changes: sign-in, sign-out, token refresh, and a password-reset link
-  client().then((c) =>
-    c.auth.onAuthStateChange((event, s) => {
-      const user = s?.user ? { id: s.user.id, email: s.user.email } : null;
-      const was = status.user?.id;
-      setStatus({ user, profile: user && user.id === was ? status.profile : null, state: user ? status.state : 'idle', recovery: event === 'PASSWORD_RECOVERY' });
-      if (user && user.id !== was && event === 'SIGNED_IN') {
-        refreshProfile();
-        syncNow().then((changed) => changed && window.location.reload());
-      }
-    }));
 }

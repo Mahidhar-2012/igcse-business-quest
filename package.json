@@ -8,17 +8,19 @@
     "test": "node --test tests/",
     "textbook:index": "node scripts/build-textbook-index.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-igcse-quest \"node --test firebase-tests/\""
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.109.0",
     "canvas-confetti": "^1.9.4",
+    "firebase": "^13.4.0",
     "html2pdf.js": "^0.10.3",
     "lucide-react": "^1.61.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.6.1",
     "postcss": "^8.5.31",

@@ -5,7 +5,6 @@ import { SUBJECTS_META } from './subjects.meta.js';
 import { Logo, BottomNav, ThemeButton, ICONS } from './hub/parts.jsx';
 import { Learn, Recall, NotesTab, Progress, StatChips } from './hub/Tabs.jsx';
 import AccountButton from './hub/Account.jsx';
-import NotificationBell from './hub/Bell.jsx';
 import ClassesTab from './classes/ClassesTab.jsx';
 import { cloudEnabled, getStatus, resetEverything } from './lib/cloud.js';
 
@@ -75,7 +74,6 @@ function Hub({ tab, classId }) {
           <a href="#/portal" className="icon-btn" aria-label="Physics class sign-in" title="Class mode">
             <GraduationCap className="h-5 w-5" />
           </a>
-          <NotificationBell />
           <AccountButton />
           <ThemeButton />
         </header>

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { UserRound, Cloud, CloudOff, X, LoaderCircle } from 'lucide-react';
 import { cloudEnabled, getStatus, subscribe, signIn, signUp, signOut, sendReset, setNewPassword, syncNow } from '../lib/cloud.js';
+import { newPasswordProblem } from '../lib/password.js';
+import NewPasswordFields from '../components/NewPasswordFields.jsx';
 
 const useCloud = () => useSyncExternalStore(subscribe, getStatus);
 
@@ -19,16 +21,21 @@ function Field({ label, ...props }) {
   );
 }
 
-function SignedOut({ onDone }) {
-  const [mode, setMode] = useState('in'); // in | up | reset
+function SignedOut({ onDone, start = 'in' }) {
+  const [mode, setMode] = useState(start); // in | up | reset
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState({ kind: '', text: '' });
 
   const submit = async (e) => {
     e.preventDefault();
+    if (mode === 'up') {
+      const problem = newPasswordProblem(password, confirm);
+      if (problem) { setMsg({ kind: 'err', text: problem }); return; }
+    }
     setBusy(true);
     setMsg({ kind: '', text: '' });
     try {
@@ -38,7 +45,7 @@ function SignedOut({ onDone }) {
       } else if (mode === 'up') {
         const r = await signUp(email.trim(), password, name);
         if (r === 'in') onDone();
-        else setMsg({ kind: 'ok', text: 'Almost there: we sent a confirmation link to your email. Open it, then sign in here.' });
+        else setMsg({ kind: 'ok', text: 'Your account was created. Open the link we emailed you, then sign in here.' });
       } else {
         await sendReset(email.trim());
         setMsg({ kind: 'ok', text: 'If that email has an account, a reset link is on its way.' });
@@ -58,15 +65,15 @@ function SignedOut({ onDone }) {
       </p>
       {mode === 'up' && <Field label="Your name (your teacher sees this)" autoComplete="name" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />}
       <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-      {mode !== 'reset' && (
-        <Field label="Password" type="password" autoComplete={mode === 'up' ? 'new-password' : 'current-password'} required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
+      {mode === 'in' && (
+        <Field label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
       )}
-      {mode === 'up' && <p className="text-xs font-semibold text-slate-500">At least 8 characters.</p>}
+      {mode === 'up' && <NewPasswordFields password={password} confirm={confirm} onPassword={setPassword} onConfirm={setConfirm} />}
       {msg.text && <p role="status" className={`rounded-xl px-3 py-2 text-sm font-bold ${msg.kind === 'err' ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>{msg.text}</p>}
       <button type="submit" disabled={busy} className="btn btn-green w-full">{busy ? 'Please wait…' : title}</button>
       <div className="flex flex-wrap justify-between gap-2 text-sm font-bold text-brand-dark">
-        {mode !== 'in' && <button type="button" onClick={() => { setMode('in'); setMsg({ kind: '', text: '' }); }} className="underline">Sign in</button>}
-        {mode !== 'up' && <button type="button" onClick={() => { setMode('up'); setMsg({ kind: '', text: '' }); }} className="underline">Create account</button>}
+        {mode !== 'in' && <button type="button" onClick={() => { setMode('in'); setConfirm(''); setMsg({ kind: '', text: '' }); }} className="underline">Sign in</button>}
+        {mode !== 'up' && <button type="button" onClick={() => { setMode('up'); setConfirm(''); setMsg({ kind: '', text: '' }); }} className="underline">Create account</button>}
         {mode === 'in' && <button type="button" onClick={() => { setMode('reset'); setMsg({ kind: '', text: '' }); }} className="underline">Forgot password?</button>}
       </div>
     </form>
@@ -75,9 +82,12 @@ function SignedOut({ onDone }) {
 
 function Recovery({ onDone }) {
   const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
   const [msg, setMsg] = useState('');
   const submit = async (e) => {
     e.preventDefault();
+    const problem = newPasswordProblem(password, confirm);
+    if (problem) { setMsg(problem); return; }
     try {
       await setNewPassword(password);
       onDone();
@@ -88,7 +98,7 @@ function Recovery({ onDone }) {
   return (
     <form onSubmit={submit} className="space-y-3">
       <p className="text-sm font-semibold text-slate-500">Choose a new password for your account.</p>
-      <Field label="New password" type="password" autoComplete="new-password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
+      <NewPasswordFields label="New password" password={password} confirm={confirm} onPassword={setPassword} onConfirm={setConfirm} />
       {msg && <p role="status" className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700">{msg}</p>}
       <button type="submit" className="btn btn-green w-full">Save password</button>
     </form>
@@ -129,6 +139,10 @@ function SignedIn({ st }) {
   );
 }
 
+const OPEN_EVENT = 'iq:open-account';
+/** Opens the account dialog from anywhere, on sign-in ('in') or create-account ('up'). */
+export const openAccount = (mode = 'in') => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: mode }));
+
 /** Header button and dialog for accounts. Renders nothing when no cloud project is configured. */
 export default function AccountButton() {
   const st = useCloud();
@@ -136,8 +150,15 @@ export default function AccountButton() {
   const btn = useRef(null);
   const close = () => { setOpen(false); btn.current?.focus(); };
 
+  const [start, setStart] = useState('in');
   // a password-reset link opens the dialog straight on the new-password form
   useEffect(() => { if (st.recovery) setOpen(true); }, [st.recovery]);
+  // other screens (for example the Classes tab) can ask for the sign-in dialog: openAccount('up')
+  useEffect(() => {
+    const onAsk = (e) => { setStart(e.detail === 'up' ? 'up' : 'in'); setOpen(true); };
+    window.addEventListener(OPEN_EVENT, onAsk);
+    return () => window.removeEventListener(OPEN_EVENT, onAsk);
+  }, []);
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => e.key === 'Escape' && close();
@@ -149,7 +170,7 @@ export default function AccountButton() {
   const label = st.user ? `Account: ${st.user.email}` : 'Sign in to save progress online';
   return (
     <>
-      <button ref={btn} type="button" onClick={() => setOpen(true)} className="icon-btn relative" aria-label={label} title={label}>
+      <button ref={btn} type="button" onClick={() => { setStart('in'); setOpen(true); }} className="icon-btn relative" aria-label={label} title={label}>
         <UserRound className="h-5 w-5" aria-hidden />
         {st.user && <span className={`absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-white ${st.state === 'error' ? 'bg-rose-500' : 'bg-emerald-500'}`} aria-hidden />}
       </button>
@@ -161,7 +182,7 @@ export default function AccountButton() {
               <h2 id="acct-title" className="flex-1 text-xl font-black">{st.user ? 'Your account' : 'Save your progress'}</h2>
               <button type="button" onClick={close} aria-label="Close" className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300"><X className="h-5 w-5" /></button>
             </div>
-            {st.recovery && st.user ? <Recovery onDone={close} /> : st.user ? <SignedIn st={st} /> : <SignedOut onDone={close} />}
+            {st.recovery && st.user ? <Recovery onDone={close} /> : st.user ? <SignedIn st={st} /> : <SignedOut key={start} start={start} onDone={close} />}
           </div>
         </div>
       )}

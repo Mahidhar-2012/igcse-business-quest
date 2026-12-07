@@ -20,7 +20,11 @@ export function useAsync(loader, deps) {
   return { ...st, reload: load };
 }
 
-/** Calls onChange whenever a row in `table` changes (Supabase Realtime, so no polling). filter e.g. "classroom_id=eq.<id>". */
+/**
+ * Live-update hook from the Supabase version. The app now uses Firebase, and live classroom updates are rebuilt with
+ * Firestore listeners in Phase 3; until then this does nothing (it only ever ran for classroom screens, which are
+ * not shown in Phase 1).
+ */
 export function useRealtime(table, filter, onChange) {
   const cb = useRef(onChange);
   cb.current = onChange;
@@ -29,7 +33,7 @@ export function useRealtime(table, filter, onChange) {
     let sb;
     let gone = false;
     getClient().then((c) => {
-      if (!c || gone) return;
+      if (!c || gone || typeof c.channel !== 'function') return;
       sb = c;
       channel = c.channel(`rt:${table}:${filter || 'all'}:${Math.random().toString(36).slice(2, 8)}`)
         .on('postgres_changes', { event: '*', schema: 'public', table, ...(filter ? { filter } : {}) }, (payload) => cb.current(payload))
