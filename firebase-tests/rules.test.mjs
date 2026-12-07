@@ -373,3 +373,52 @@ test('a teacher edits or archives only their own classroom, and never its subjec
   await assertSucceeds(joinRoom(s, 's1', 'r1', 'ABCD234'));
   await assertFails(updateDoc(doc(s, 'classrooms/r1'), { name: 'Hijacked' }));
 });
+
+// ---- Phase 3: students share their progress with the classroom's teacher --------------------------------------------
+const share = (db, cid, sid, extra = {}) => updateDoc(doc(db, `classrooms/${cid}/members/${sid}`), {
+  progress: '{"xp":40}', activity: [{ t: 1, k: 'lesson', title: 'Motion', stars: 2 }], activeAt: serverTimestamp(), ...extra,
+});
+
+test('a student shares their progress on their own membership, and only the classroom teacher can read it', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  const s1 = await student('s1');
+  const s2 = await student('s2');
+  await assertSucceeds(joinRoom(s1, 's1', 'r1', 'ABCD234'));
+  await assertSucceeds(joinRoom(s2, 's2', 'r1', 'ABCD234'));
+  await assertSucceeds(share(s1, 'r1', 's1'));
+  await assertSucceeds(share(s1, 'r1', 's1', { progress: '{"xp":55}' }));           // and update it again later
+  const seen = (await assertSucceeds(getDoc(doc(tphys(), 'classrooms/r1/members/s1')))).data();
+  if (seen.progress !== '{"xp":55}' || !seen.activeAt) throw new Error('teacher did not see the shared progress');
+  await assertFails(getDoc(doc(s2, 'classrooms/r1/members/s1')));                  // a classmate
+  await assertFails(getDoc(doc(tchem(), 'classrooms/r1/members/s1')));             // another teacher
+});
+
+test('sharing cannot change anything else, write for someone else, or be done by the teacher', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  const s1 = await student('s1');
+  const s2 = await student('s2');
+  await assertSucceeds(joinRoom(s1, 's1', 'r1', 'ABCD234'));
+  await assertSucceeds(joinRoom(s2, 's2', 'r1', 'ABCD234'));
+  await assertFails(share(s1, 'r1', 's1', { name: 'Someone Else' }));
+  await assertFails(share(s1, 'r1', 's1', { code: 'WXYZ234' }));
+  await assertFails(share(s1, 'r1', 's1', { activeAt: Timestamp.fromMillis(Date.now() + 86400000) })); // a faked time
+  await assertFails(share(s1, 'r1', 's1', { progress: { xp: 40 } }));              // must be text
+  await assertFails(share(s1, 'r1', 's1', { activity: Array.from({ length: 21 }, (_, t) => ({ t })) }));
+  await assertFails(share(s2, 'r1', 's1'));                                         // a classmate writing for s1
+  await assertFails(share(tphys(), 'r1', 's1'));                                    // the teacher writing for s1
+});
+
+test('a removed student can no longer share into the classroom', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  const s1 = await student('s1');
+  await assertSucceeds(joinRoom(s1, 's1', 'r1', 'ABCD234'));
+  const t = tphys();
+  const b = writeBatch(t);
+  b.delete(doc(t, 'classrooms/r1/members/s1'));
+  b.delete(doc(t, 'users/s1/enrollments/r1'));
+  await assertSucceeds(b.commit());
+  await assertFails(share(s1, 'r1', 's1'));
+});

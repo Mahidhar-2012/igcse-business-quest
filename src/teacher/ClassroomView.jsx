@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
-import { ChevronLeft, Copy, Check, UserMinus, Users, Archive, ArchiveRestore, Radio } from 'lucide-react';
-import { getClassroom, watchRoster, removeStudent, setArchived } from '../lib/classrooms.js';
+import { useState } from 'react';
+import { ChevronLeft, Copy, Check, UserMinus, Users, Archive, ArchiveRestore, AlertTriangle } from 'lucide-react';
+import { getClassroom, removeStudent, setArchived } from '../lib/classrooms.js';
+import { classStats, recentActivity } from '../lib/classActivity.js';
+import { useLiveRoster } from './live.js';
+import { Stat, LiveBadge, ActiveDot, Bar, ActivityFeed, NOT_ENOUGH } from './parts.jsx';
 import { SUBJECT_BY_ID } from '../lib/subjects.js';
 import { useAsync } from '../lib/useAsync.js';
 import { Spinner, ErrorNote, Empty, fmtDate } from '../components/ui.jsx';
@@ -27,18 +30,10 @@ function JoinCode({ code, archived }) {
   );
 }
 
-/** Live roster: updates by itself when a student joins, leaves or is removed. */
+/** Live roster with each student's real progress; updates by itself as students study, join, leave or are removed. */
 function Roster({ room }) {
-  const [roster, setRoster] = useState(null);
+  const { students, error, now } = useLiveRoster(room);
   const [err, setErr] = useState('');
-  useEffect(() => {
-    let stop = null;
-    let live = true;
-    watchRoster(room.id, (list) => live && setRoster(list), () => live && setErr('Could not load the students. Check your connection.'))
-      .then((off) => { if (live) stop = off; else off(); })
-      .catch(() => live && setErr('Could not load the students. Check your connection.'));
-    return () => { live = false; stop?.(); };
-  }, [room.id]);
 
   const remove = async (s) => {
     if (!window.confirm(`Remove ${s.name || 'this student'} from ${room.name}? Their own learning progress is not deleted.`)) return;
@@ -49,29 +44,71 @@ function Roster({ room }) {
     }
   };
 
+  const st = students && classStats(students);
+  const sorted = students && [...students].sort((a, b) => (b.active - a.active) || ((b.activeAt || 0) - (a.activeAt || 0)) || (a.name || '').localeCompare(b.name || ''));
+  const notStarted = students ? students.filter((s) => !s.summary.started) : [];
+
   return (
-    <section className="card p-4">
-      <div className="mb-2 flex items-center gap-2">
-        <h2 className="flex items-center gap-2 font-display text-lg font-black"><Users className="h-5 w-5" aria-hidden /> Students {roster && `(${roster.length})`}</h2>
-        {roster && <span className="ml-auto flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-black text-emerald-700"><Radio className="h-3 w-3" aria-hidden /> Live</span>}
-      </div>
-      <ErrorNote>{err}</ErrorNote>
-      {!roster && !err ? <Spinner /> : roster?.length ? (
-        <ul className="divide-y divide-slate-100">
-          {roster.map((s) => (
-            <li key={s.id} className="flex items-center gap-3 py-2">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-black text-brand-dark">{(s.name || '?').slice(0, 1).toUpperCase()}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-extrabold">{s.name || 'Unnamed student'}</span>
-                {s.joinedAt > 0 && <span className="block text-xs font-semibold text-slate-500">Joined {fmtDate(s.joinedAt)}</span>}
-              </span>
-              <button type="button" onClick={() => remove(s)} className="icon-btn" aria-label={`Remove ${s.name || 'student'}`} title="Remove from classroom"><UserMinus className="h-4 w-4" /></button>
-            </li>
-          ))}
-        </ul>
-      ) : roster && <Empty icon={Users} title="No students yet">Share the class code above. Students appear here the moment they join.</Empty>}
-      <p className="mt-3 text-xs font-semibold text-slate-500">Each student's progress and activity arrive with the live classroom dashboard in the next phase.</p>
-    </section>
+    <>
+      {st && st.total > 0 && (
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Stat label="Students" value={st.total} hint={`${st.started} have started`} />
+          <Stat label="Active now" value={st.activeNow} tone={st.activeNow ? 'good' : 'default'} hint="in the last 5 minutes" />
+          <Stat label="Avg progress" value={st.avgProgress === null ? null : `${st.avgProgress}%`} hint="lessons completed" />
+          <Stat label="Avg accuracy" value={st.avgAccuracy === null ? null : `${st.avgAccuracy}%`} hint="right first time" />
+        </section>
+      )}
+
+      <section className="card p-4">
+        <div className="mb-2 flex items-center gap-2">
+          <h2 className="flex items-center gap-2 font-display text-lg font-black"><Users className="h-5 w-5" aria-hidden /> Students {students && `(${students.length})`}</h2>
+          {students && <span className="ml-auto"><LiveBadge /></span>}
+        </div>
+        <ErrorNote>{error || err}</ErrorNote>
+        {!students && !error ? <Spinner /> : students?.length ? (
+          <ul className="divide-y divide-slate-100">
+            {sorted.map((s) => (
+              <li key={s.id} className="flex items-center gap-3 py-2.5">
+                <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-black text-brand-dark">
+                  {(s.name || '?').slice(0, 1).toUpperCase()}
+                  {s.active && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" aria-hidden />}
+                </span>
+                <a href={`#/teacher/class/${room.id}/student/${s.id}`} className="min-w-0 flex-1 rounded-lg hover:bg-slate-50">
+                  <span className="flex items-center gap-2">
+                    <span className="truncate font-extrabold">{s.name || 'Unnamed student'}</span>
+                    {s.flags.length > 0 && <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" aria-label="May need support" />}
+                  </span>
+                  <ActiveDot student={s} now={now} />
+                  {s.summary.started ? (
+                    <span className="mt-1 flex items-center gap-2">
+                      <span className="w-24 sm:w-40"><Bar pct={s.summary.pctDone} /></span>
+                      <span className="text-xs font-bold text-slate-500">{s.summary.done}/{s.summary.total} lessons · {s.summary.accuracy === null ? NOT_ENOUGH.toLowerCase() : `${s.summary.accuracy}% first try`}</span>
+                    </span>
+                  ) : <span className="block text-xs font-semibold text-slate-400">Not started yet{s.joinedAt > 0 ? ` · joined ${fmtDate(s.joinedAt)}` : ''}</span>}
+                </a>
+                <button type="button" onClick={() => remove(s)} className="icon-btn" aria-label={`Remove ${s.name || 'student'}`} title="Remove from classroom"><UserMinus className="h-4 w-4" /></button>
+              </li>
+            ))}
+          </ul>
+        ) : students && <Empty icon={Users} title="No students yet">Share the class code above. Students appear here the moment they join.</Empty>}
+      </section>
+
+      {students && students.length > 0 && (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <section className="card p-4">
+            <h2 className="mb-3 font-display text-lg font-black">Recent activity</h2>
+            <ActivityFeed items={recentActivity([{ ...room, students }], 10)} now={now} />
+          </section>
+          <section className="card p-4">
+            <h2 className="mb-2 font-display text-lg font-black">Work not done yet</h2>
+            <p className="mb-2 text-sm font-semibold text-slate-500">No assignments yet: they arrive in a later update. Until then, these students have joined but not studied:</p>
+            {notStarted.length
+              ? <ul className="flex flex-wrap gap-1.5">{notStarted.map((s) => <li key={s.id} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-extrabold text-slate-600">{s.name || 'Student'}</li>)}</ul>
+              : <p className="text-sm font-bold text-emerald-700">Everyone has started.</p>}
+          </section>
+        </div>
+      )}
+    </>
   );
 }
 

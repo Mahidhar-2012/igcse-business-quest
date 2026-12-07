@@ -31,6 +31,29 @@ const me = () => {
 const millis = (t) => (t?.toMillis ? t.toMillis() : 0);
 const toRoom = (snap) => ({ id: snap.id, ...snap.data(), createdAt: millis(snap.data().createdAt) });
 
+/** One roster entry: who, when they joined, and (Phase 3) what they have shared with the teacher. */
+const memberOf = (d) => {
+  const m = d.data();
+  let progress = null;
+  try { progress = m.progress ? JSON.parse(m.progress) : null; } catch { /* unreadable: treated as no data */ }
+  return {
+    id: d.id,
+    name: m.name || '',
+    joinedAt: millis(m.joinedAt),
+    progress,
+    activity: Array.isArray(m.activity) ? m.activity : [],
+    activeAt: millis(m.activeAt),
+  };
+};
+
+/** Calls onChange with one student's roster entry now and whenever it changes. */
+export async function watchMember(cid, sid, onChange, onError) {
+  const { F, db } = await fb();
+  return F.onSnapshot(F.doc(db, 'classrooms', cid, 'members', sid),
+    (snap) => onChange(snap.exists() ? memberOf(snap) : null),
+    (e) => onError?.(e));
+}
+
 // ---- teacher ----------------------------------------------------------------------------------------------------------
 /** Creates a classroom with a fresh unique code. Returns { id, joinCode }. */
 export async function createClassroom({ name, subject, grade = '', section = '', academicYear }) {
@@ -94,7 +117,7 @@ export async function watchRoster(cid, onChange, onError) {
   return F.onSnapshot(
     F.collection(db, 'classrooms', cid, 'members'),
     (snap) => onChange(snap.docs
-      .map((d) => ({ id: d.id, name: d.data().name || '', joinedAt: millis(d.data().joinedAt) }))
+      .map((d) => memberOf(d))
       .sort((a, b) => (a.name || '').localeCompare(b.name || ''))),
     (e) => onError?.(e),
   );
@@ -151,6 +174,7 @@ export async function joinClassroom(rawCode) {
     if (e?.code === 'permission-denied') throw new Error('Could not join this classroom. It may be closed, or this may not be a student account.');
     throw new Error('Could not join. Check your connection and try again.');
   }
+  import('./classShare.js').then((m) => { m.forgetRooms(); return m.shareProgress(); }).catch(() => {});
   return classroomId;
 }
 
@@ -177,4 +201,5 @@ export async function leaveClassroom(cid) {
   b.delete(F.doc(db, 'classrooms', cid, 'members', uid));
   b.delete(F.doc(db, 'users', uid, 'enrollments', cid));
   await b.commit();
+  import('./classShare.js').then((m) => m.forgetRooms()).catch(() => {});
 }

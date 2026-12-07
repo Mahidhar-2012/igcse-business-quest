@@ -162,6 +162,13 @@ async function push(keys) {
   if (n) await b.commit();
 }
 
+// Phase 3: also share saved progress with the teachers of the student's classrooms (see classShare.js).
+// Loaded on demand and never allowed to block or fail a save.
+const shareWithClassrooms = (keys) => {
+  if (!keys.length || !status.user) return;
+  import('./classShare.js').then((m) => m.shareProgress(keys)).catch(() => {});
+};
+
 async function flush() {
   clearTimeout(timer);
   timer = null;
@@ -171,6 +178,7 @@ async function flush() {
   setStatus({ state: 'syncing' });
   try {
     await push(keys);
+    shareWithClassrooms(keys);
     await flushAttempts();
     setStatus({ state: 'synced', at: Date.now(), error: '' });
   } catch (e) {
@@ -227,6 +235,7 @@ export async function syncNow() {
       if (!sameState(merged, theirs)) toPush.push(key);
     }
     await push(toPush);
+    shareWithClassrooms(KEYS); // on sign-in and start-up, so teachers see current progress and "active now"
     setStatus({ state: 'synced', at: Date.now(), error: '' });
     return changed;
   } catch (e) {

@@ -11,6 +11,7 @@ import Profile from './Profile.jsx';
 import AdminCodes from './AdminCodes.jsx';
 import Classrooms from './Classrooms.jsx';
 import ClassroomView from './ClassroomView.jsx';
+import StudentProfile from './StudentProfile.jsx';
 
 // The identification code typed at sign-up, kept for this tab until the new account redeems it.
 const PENDING = 'iq:pendingTeacherCode';
@@ -150,7 +151,7 @@ const NAV = {
 };
 
 function Portal({ path, role }) {
-  const [a, b] = path;
+  const [a, b, c, d] = path;
   const nav = (
     <nav aria-label="Teacher" className="flex gap-1">
       {NAV[role].map(([seg, label, Icon]) => {
@@ -167,6 +168,7 @@ function Portal({ path, role }) {
   if (a === 'profile') body = <Profile />;
   else if (role === 'school_admin') body = <AdminCodes />;
   else if (a === 'classes') body = <Classrooms />;
+  else if (a === 'class' && b && c === 'student' && d) body = <StudentProfile key={`${b}/${d}`} classroomId={b} studentId={d} />;
   else if (a === 'class' && b) body = <ClassroomView key={b} classroomId={b} />;
   else body = <Home />;
   return <Frame nav={nav}>{body}</Frame>;

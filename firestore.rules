@@ -148,7 +148,8 @@ service cloud.firestore {
     // ---- classrooms (Phase 2) ---------------------------------------------------------------------------------
     //   classrooms/{cid}                   name, subject, grade, section, academicYear, schoolId, teacherId,
     //                                      teacherName, joinCode, archived, createdAt
-    //   classrooms/{cid}/members/{sid}     one per enrolled student: name, code used, joinedAt
+    //   classrooms/{cid}/members/{sid}     one per enrolled student: name, code used, joinedAt, and (Phase 3) the
+//                                      student's progress in that subject, recent activity and activeAt
     //   joinCodes/{CODE}                   the code is the document id, so codes are unique by construction
     //   users/{sid}/enrollments/{cid}      the student's own list of classrooms: code used, joinedAt
     function classroomPath(cid) { return /databases/$(database)/documents/classrooms/$(cid); }
@@ -217,6 +218,17 @@ service cloud.firestore {
           && activeCodeFor(request.resource.data.code, cid)
           && get(classroomPath(cid)).data.archived == false
           && existsAfter(/databases/$(database)/documents/users/$(sid)/enrollments/$(cid));
+
+        // Phase 3: a student shares their progress in this classroom's subject with its teacher, by updating only
+        // these fields on their own membership. `progress` is their saved progress as JSON text, `activity` a short
+        // list of recent events, `activeAt` the server time of the update (used for "active now").
+        allow update: if isUser(sid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['progress', 'activity', 'activeAt'])
+          && request.resource.data.progress is string
+          && request.resource.data.progress.size() < 200000
+          && request.resource.data.activity is list
+          && request.resource.data.activity.size() <= 20
+          && request.resource.data.activeAt == request.time;
 
         // A student can leave; the teacher can remove a student.
         allow delete: if isUser(sid) || teachesClass(cid);
