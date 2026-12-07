@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { GraduationCap, LayoutDashboard, UserRound, ArrowLeft, KeyRound } from 'lucide-react';
+import { GraduationCap, LayoutDashboard, UserRound, ArrowLeft, KeyRound, School } from 'lucide-react';
 import { Logo } from '../hub/parts.jsx';
 import { getStatus, subscribe, refreshProfile, signIn, signUp, sendReset, signOut } from '../lib/cloud.js';
 import { redeemTeacherCode, cleanCode } from '../lib/teacherCodes.js';
@@ -9,6 +9,8 @@ import NewPasswordFields from '../components/NewPasswordFields.jsx';
 import Home from './Home.jsx';
 import Profile from './Profile.jsx';
 import AdminCodes from './AdminCodes.jsx';
+import Classrooms from './Classrooms.jsx';
+import ClassroomView from './ClassroomView.jsx';
 
 // The identification code typed at sign-up, kept for this tab until the new account redeems it.
 const PENDING = 'iq:pendingTeacherCode';
@@ -143,16 +145,16 @@ function Activate({ st }) {
 }
 
 const NAV = {
-  teacher: [['', 'Home', LayoutDashboard], ['profile', 'Profile', UserRound]],
+  teacher: [['', 'Home', LayoutDashboard], ['classes', 'Classes', School], ['profile', 'Profile', UserRound]],
   school_admin: [['', 'Teacher codes', KeyRound], ['profile', 'Profile', UserRound]],
 };
 
 function Portal({ path, role }) {
-  const [a] = path;
+  const [a, b] = path;
   const nav = (
     <nav aria-label="Teacher" className="flex gap-1">
       {NAV[role].map(([seg, label, Icon]) => {
-        const on = (a || '') === seg;
+        const on = (a || '') === seg || (seg === 'classes' && a === 'class');
         return (
           <a key={label} href={`#/teacher${seg ? `/${seg}` : ''}`} aria-current={on ? 'page' : undefined} className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-extrabold transition ${on ? 'bg-brand-soft text-brand-dark' : 'text-slate-500 hover:bg-slate-100'}`}>
             <Icon className="h-4 w-4" aria-hidden /> {label}
@@ -163,7 +165,10 @@ function Portal({ path, role }) {
   );
   let body;
   if (a === 'profile') body = <Profile />;
-  else body = role === 'school_admin' ? <AdminCodes /> : <Home />;
+  else if (role === 'school_admin') body = <AdminCodes />;
+  else if (a === 'classes') body = <Classrooms />;
+  else if (a === 'class' && b) body = <ClassroomView key={b} classroomId={b} />;
+  else body = <Home />;
   return <Frame nav={nav}>{body}</Frame>;
 }
 

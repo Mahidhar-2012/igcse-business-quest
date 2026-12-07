@@ -1,6 +1,7 @@
 rules_version = '2';
 
-// IGCSE Quest classroom workspace, Phase 1: accounts, roles, teacher identification codes, saved progress.
+// IGCSE Quest classroom workspace. Phase 1: accounts, roles, teacher identification codes, saved progress.
+// Phase 2: classrooms, join codes and enrolment (see the classrooms section at the end).
 //
 // Data
 //   users/{uid}                  role ('student' | 'teacher' | 'school_admin'), name, email, schoolId, subjects, codeId
@@ -142,6 +143,115 @@ service cloud.firestore {
 
       // An unused code can be withdrawn by its school's admin.
       allow delete: if isAdminOf(resource.data.schoolId) && resource.data.usedBy == null;
+    }
+
+    // ---- classrooms (Phase 2) ---------------------------------------------------------------------------------
+    //   classrooms/{cid}                   name, subject, grade, section, academicYear, schoolId, teacherId,
+    //                                      teacherName, joinCode, archived, createdAt
+    //   classrooms/{cid}/members/{sid}     one per enrolled student: name, code used, joinedAt
+    //   joinCodes/{CODE}                   the code is the document id, so codes are unique by construction
+    //   users/{sid}/enrollments/{cid}      the student's own list of classrooms: code used, joinedAt
+    function classroomPath(cid) { return /databases/$(database)/documents/classrooms/$(cid); }
+    function joinCodePath(code) { return /databases/$(database)/documents/joinCodes/$(code); }
+    function teachesClass(cid) { return signedIn() && get(classroomPath(cid)).data.teacherId == request.auth.uid; }
+    function validJoinCode(c) { return c is string && c.matches('^[A-HJ-NP-Z2-9]{7}$'); }
+    function optText(t, max) { return t is string && t.size() <= max; }
+    function validYear(y) { return y is string && y.size() >= 4 && y.size() <= 12; }
+    // A code that exists, belongs to this classroom and is switched on (checked only after validJoinCode).
+    function activeCodeFor(code, cid) {
+      return validJoinCode(code)
+        && exists(joinCodePath(code))
+        && get(joinCodePath(code)).data.classroomId == cid
+        && get(joinCodePath(code)).data.active == true;
+    }
+
+    match /classrooms/{cid} {
+      // Teachers see their own classrooms; a student opens only classrooms they have joined.
+      allow get: if signedIn()
+        && (resource.data.teacherId == request.auth.uid
+            || exists(/databases/$(database)/documents/classrooms/$(cid)/members/$(request.auth.uid)));
+      // Listing is only ever "my classrooms" for a teacher (the query must filter on teacherId).
+      allow list: if signedIn() && resource.data.teacherId == request.auth.uid;
+
+      // A teacher creates a classroom for one of their own subjects, at their own school, with a new code.
+      allow create: if signedIn()
+        && profile().role == 'teacher'
+        && request.resource.data.keys().hasOnly(['name', 'subject', 'grade', 'section', 'academicYear', 'schoolId', 'teacherId', 'teacherName', 'joinCode', 'archived', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'subject', 'grade', 'section', 'academicYear', 'schoolId', 'teacherId', 'teacherName', 'joinCode', 'archived', 'createdAt'])
+        && validName(request.resource.data.name, 2)
+        && request.resource.data.subject in profile().subjects
+        && optText(request.resource.data.grade, 20)
+        && optText(request.resource.data.section, 20)
+        && validYear(request.resource.data.academicYear)
+        && request.resource.data.schoolId == profile().schoolId
+        && request.resource.data.teacherId == request.auth.uid
+        && request.resource.data.teacherName == profile().name
+        && validJoinCode(request.resource.data.joinCode)
+        && request.resource.data.archived == false
+        && request.resource.data.createdAt == request.time
+        && existsAfter(joinCodePath(request.resource.data.joinCode))
+        && getAfter(joinCodePath(request.resource.data.joinCode)).data.classroomId == cid;
+
+      // Its teacher can edit the details or archive it; subject, teacher, school and code never change.
+      allow update: if signedIn()
+        && resource.data.teacherId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'grade', 'section', 'academicYear', 'archived'])
+        && validName(request.resource.data.name, 2)
+        && optText(request.resource.data.grade, 20)
+        && optText(request.resource.data.section, 20)
+        && validYear(request.resource.data.academicYear)
+        && request.resource.data.archived is bool;
+
+      match /members/{sid} {
+        // The teacher sees the whole roster; a student sees only their own membership.
+        allow read: if isUser(sid) || teachesClass(cid);
+
+        // A student joins only themselves, with the classroom's current active code, into a classroom that is
+        // not archived, and records it in their own enrollments in the same write. The id is the student's id,
+        // so joining twice is impossible.
+        allow create: if isUser(sid)
+          && profile().role == 'student'
+          && request.resource.data.keys().hasOnly(['name', 'code', 'joinedAt'])
+          && request.resource.data.name == profile().name
+          && request.resource.data.joinedAt == request.time
+          && activeCodeFor(request.resource.data.code, cid)
+          && get(classroomPath(cid)).data.archived == false
+          && existsAfter(/databases/$(database)/documents/users/$(sid)/enrollments/$(cid));
+
+        // A student can leave; the teacher can remove a student.
+        allow delete: if isUser(sid) || teachesClass(cid);
+      }
+    }
+
+    match /joinCodes/{code} {
+      // Looked up by someone who has the code; nobody can list codes.
+      allow get: if signedIn();
+
+      // Created in the same write as its classroom, by that classroom's teacher.
+      allow create: if signedIn()
+        && validJoinCode(code)
+        && request.resource.data.keys().hasOnly(['classroomId', 'active'])
+        && request.resource.data.active == true
+        && request.resource.data.classroomId is string
+        && getAfter(classroomPath(request.resource.data.classroomId)).data.teacherId == request.auth.uid
+        && getAfter(classroomPath(request.resource.data.classroomId)).data.joinCode == code;
+
+      // Its teacher can switch it off (archived classroom) or back on.
+      allow update: if teachesClass(resource.data.classroomId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+        && request.resource.data.active is bool;
+    }
+
+    match /users/{uid}/enrollments/{cid} {
+      allow read: if isUser(uid);
+      // Written together with the classroom membership, which carries all the checks.
+      allow create: if isUser(uid)
+        && request.resource.data.keys().hasOnly(['code', 'joinedAt'])
+        && request.resource.data.joinedAt == request.time
+        && activeCodeFor(request.resource.data.code, cid)
+        && existsAfter(/databases/$(database)/documents/classrooms/$(cid)/members/$(uid));
+      // The student can leave; the classroom's teacher can remove them.
+      allow delete: if isUser(uid) || teachesClass(cid);
     }
   }
 }

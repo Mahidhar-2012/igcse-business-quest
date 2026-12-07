@@ -213,3 +213,163 @@ test('answers can be logged only for yourself and never edited', async () => {
   await assertFails(addDoc(collection(other, 'users/s1/attempts'), a));
   await assertFails(getDocs(collection(other, 'users/s1/attempts')));
 });
+
+// ---- Phase 2: classrooms, join codes, enrolment ---------------------------------------------------------------------
+const teachers = () => env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'users/tphys'), { ...profileOf('teacher', 'Ms Ada North', 'ada@north.test', 'north', ['physics']) });
+  await setDoc(doc(db, 'users/tchem'), { ...profileOf('teacher', 'Mr Ben North', 'ben@north.test', 'north', ['chemistry']) });
+  await setDoc(doc(db, 'users/tsouth'), { ...profileOf('teacher', 'Ms Cy South', 'cy@south.test', 'south', ['physics']) });
+});
+const tphys = () => as('tphys', 'ada@north.test');
+const tchem = () => as('tchem', 'ben@north.test');
+const tsouth = () => as('tsouth', 'cy@south.test');
+const ROOM = { name: 'Physics 10A', subject: 'physics', grade: '10', section: 'A', academicYear: '2026-27', schoolId: 'north', teacherId: 'tphys', teacherName: 'Ms Ada North', archived: false };
+
+/** A classroom and its join code, written together as the app does. */
+const createRoom = (db, cid, code, room = {}) => {
+  const b = writeBatch(db);
+  b.set(doc(db, `classrooms/${cid}`), { ...ROOM, joinCode: code, createdAt: serverTimestamp(), ...room });
+  b.set(doc(db, `joinCodes/${code}`), { classroomId: cid, active: true });
+  return b.commit();
+};
+/** A student joining: their membership plus their own enrolment record, in one write. */
+const joinRoom = (db, sid, cid, code, { name = 'Sam', member = true, enrol = true } = {}) => {
+  const b = writeBatch(db);
+  if (member) b.set(doc(db, `classrooms/${cid}/members/${sid}`), { name, code, joinedAt: serverTimestamp() });
+  if (enrol) b.set(doc(db, `users/${sid}/enrollments/${cid}`), { code, joinedAt: serverTimestamp() });
+  return b.commit();
+};
+
+test('a teacher creates classrooms only for their own subject and school, with a well-formed code', async () => {
+  await teachers();
+  const t = tphys();
+  await assertSucceeds(createRoom(t, 'r1', 'ABCD234'));
+  await assertFails(createRoom(t, 'r2', 'ABCD235', { subject: 'chemistry' }));
+  await assertFails(createRoom(t, 'r3', 'ABCD236', { schoolId: 'south' }));
+  await assertFails(createRoom(t, 'r4', 'ABCD237', { teacherName: 'Someone Else' }));
+  await assertFails(createRoom(t, 'r5', 'ABCD238', { teacherId: 'tchem' }));
+  await assertFails(createRoom(t, 'r6', 'abc1234'));            // lower case / look-alike characters
+  await assertFails(createRoom(t, 'r7', 'ABCD23'));             // too short
+  await assertFails(createRoom(t, 'r8', 'ABCD239', { archived: true }));
+  const s = await student('s1');
+  await assertFails(createRoom(s, 'r9', 'ABCD23A', { teacherId: 's1', teacherName: 'Sam' }));
+  await assertFails(createRoom(as('admin1', 'admin@north.test'), 'r10', 'ABCD23B', { teacherId: 'admin1', teacherName: 'Admin' }));
+});
+
+test('join codes are unique: no second classroom can take a code already in use', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  await assertFails(createRoom(tphys(), 'r2', 'ABCD234'));
+  await assertFails(createRoom(tsouth(), 'r3', 'ABCD234', { schoolId: 'south', teacherId: 'tsouth', teacherName: 'Ms Cy South' }));
+  // and a code cannot be repointed at another classroom
+  await assertFails(updateDoc(doc(tchem(), 'joinCodes/ABCD234'), { classroomId: 'elsewhere' }));
+});
+
+test('a student joins with the right code, once, and then sees that classroom', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  await assertSucceeds(createRoom(tphys(), 'r2', 'WXYZ234'));
+  const s = await student('s1');
+  await assertFails(getDoc(doc(s, 'classrooms/r1')));                 // not joined yet
+  await assertSucceeds(getDoc(doc(s, 'joinCodes/ABCD234')));          // looking the code up is allowed
+  await assertFails(joinRoom(s, 's1', 'r1', 'WXYZ234'));              // another classroom's code
+  await assertFails(joinRoom(s, 's1', 'r1', 'ZZZZ999'));              // a code that does not exist
+  await assertFails(joinRoom(s, 's1', 'r1', 'ABCD234', { name: 'Not Me' }));
+  await assertFails(joinRoom(s, 's1', 'r1', 'ABCD234', { enrol: false }));
+  await assertFails(joinRoom(s, 's1', 'r1', 'ABCD234', { member: false }));
+  await assertSucceeds(joinRoom(s, 's1', 'r1', 'ABCD234'));
+  await assertSucceeds(getDoc(doc(s, 'classrooms/r1')));
+  await assertFails(joinRoom(s, 's1', 'r1', 'ABCD234'));              // already a member
+  await assertFails(getDoc(doc(s, 'classrooms/r2')));                 // still not in the other one
+});
+
+test('only students can join, and only as themselves', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  await student('s2');
+  const s = await student('s1');
+  await assertFails(joinRoom(s, 's2', 'r1', 'ABCD234'));              // enrolling someone else
+  await assertFails(joinRoom(tchem(), 'tchem', 'r1', 'ABCD234', { name: 'Mr Ben North' }));
+  await assertFails(joinRoom(as('admin1', 'admin@north.test'), 'admin1', 'r1', 'ABCD234', { name: 'Admin' }));
+});
+
+test('archived classrooms and switched-off codes cannot be joined', async () => {
+  await teachers();
+  const t = tphys();
+  await assertSucceeds(createRoom(t, 'r1', 'ABCD234'));
+  await assertSucceeds(createRoom(t, 'r2', 'WXYZ234'));
+  await assertSucceeds(updateDoc(doc(t, 'classrooms/r1'), { archived: true }));
+  await assertSucceeds(updateDoc(doc(t, 'joinCodes/WXYZ234'), { active: false }));
+  const s = await student('s1');
+  await assertFails(joinRoom(s, 's1', 'r1', 'ABCD234'));
+  await assertFails(joinRoom(s, 's1', 'r2', 'WXYZ234'));
+  await assertFails(updateDoc(doc(s, 'joinCodes/WXYZ234'), { active: true }));
+});
+
+test('rosters are visible to the classroom teacher only; a student sees just their own membership', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  const s1 = await student('s1');
+  const s2 = await student('s2');
+  await assertSucceeds(joinRoom(s1, 's1', 'r1', 'ABCD234'));
+  await assertSucceeds(joinRoom(s2, 's2', 'r1', 'ABCD234'));
+  await assertSucceeds(getDocs(collection(tphys(), 'classrooms/r1/members')));
+  await assertFails(getDocs(collection(tchem(), 'classrooms/r1/members')));
+  await assertFails(getDoc(doc(tchem(), 'classrooms/r1')));
+  await assertFails(getDocs(collection(s1, 'classrooms/r1/members')));
+  await assertSucceeds(getDoc(doc(s1, 'classrooms/r1/members/s1')));
+  await assertFails(getDoc(doc(s1, 'classrooms/r1/members/s2')));
+  await assertFails(getDocs(collection(s1, 'users/s2/enrollments')));
+});
+
+test('teachers list only their own classrooms; nobody lists join codes', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  await assertSucceeds(getDocs(query(collection(tphys(), 'classrooms'), where('teacherId', '==', 'tphys'))));
+  await assertFails(getDocs(query(collection(tchem(), 'classrooms'), where('teacherId', '==', 'tphys'))));
+  await assertFails(getDocs(collection(tphys(), 'classrooms')));
+  await assertFails(getDocs(collection(tphys(), 'joinCodes')));
+  const s = await student('s1');
+  await assertFails(getDocs(collection(s, 'classrooms')));
+});
+
+test('a student can leave, the teacher can remove a student, and nobody else can', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  const s1 = await student('s1');
+  const s2 = await student('s2');
+  const s3 = await student('s3');
+  await assertSucceeds(joinRoom(s1, 's1', 'r1', 'ABCD234'));
+  await assertSucceeds(joinRoom(s2, 's2', 'r1', 'ABCD234'));
+  await assertSucceeds(joinRoom(s3, 's3', 'r1', 'ABCD234'));
+  await assertFails(deleteDoc(doc(s2, 'classrooms/r1/members/s1')));   // a classmate
+  await assertFails(deleteDoc(doc(tchem(), 'classrooms/r1/members/s1'))); // another teacher
+  await assertFails(deleteDoc(doc(tchem(), 'users/s1/enrollments/r1')));
+  const leave = writeBatch(s1);
+  leave.delete(doc(s1, 'classrooms/r1/members/s1'));
+  leave.delete(doc(s1, 'users/s1/enrollments/r1'));
+  await assertSucceeds(leave.commit());
+  const t = tphys();
+  const remove = writeBatch(t);
+  remove.delete(doc(t, 'classrooms/r1/members/s2'));
+  remove.delete(doc(t, 'users/s2/enrollments/r1'));
+  await assertSucceeds(remove.commit());
+  await assertFails(getDoc(doc(s2, 'classrooms/r1')));                  // removed students lose access
+  await assertSucceeds(getDoc(doc(s3, 'classrooms/r1')));
+});
+
+test('a teacher edits or archives only their own classroom, and never its subject, owner or code', async () => {
+  await teachers();
+  const t = tphys();
+  await assertSucceeds(createRoom(t, 'r1', 'ABCD234'));
+  await assertSucceeds(updateDoc(doc(t, 'classrooms/r1'), { name: 'Physics 10A (2026)', section: 'B' }));
+  await assertFails(updateDoc(doc(t, 'classrooms/r1'), { subject: 'chemistry' }));
+  await assertFails(updateDoc(doc(t, 'classrooms/r1'), { teacherId: 'tchem' }));
+  await assertFails(updateDoc(doc(t, 'classrooms/r1'), { joinCode: 'WXYZ234' }));
+  await assertFails(updateDoc(doc(tchem(), 'classrooms/r1'), { name: 'Hijacked' }));
+  await assertFails(updateDoc(doc(tchem(), 'joinCodes/ABCD234'), { active: false }));
+  const s = await student('s1');
+  await assertSucceeds(joinRoom(s, 's1', 'r1', 'ABCD234'));
+  await assertFails(updateDoc(doc(s, 'classrooms/r1'), { name: 'Hijacked' }));
+});

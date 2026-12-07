@@ -26,13 +26,17 @@ export default function Home() {
         </div>
       </section>
 
+      <a href="#/teacher/classes" className="card flex items-center gap-3 p-5 transition hover:bg-brand-soft">
+        <ClipboardList className="h-8 w-8 shrink-0 text-brand-dark" aria-hidden />
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-lg font-black">Your classrooms</span>
+          <span className="block text-sm font-semibold text-slate-500">Create a classroom for each class you teach, share its code, and see who has joined.</span>
+        </span>
+      </a>
+
       <section className="card p-5">
-        <h2 className="font-display text-lg font-black">What's coming to your workspace</h2>
-        <ul className="mt-3 space-y-3 text-sm font-semibold text-slate-600">
-          <li className="flex gap-3"><ClipboardList className="h-5 w-5 shrink-0 text-brand-dark" aria-hidden /><span><b>Classrooms:</b> create a classroom for each class you teach and get a join code to share with your students.</span></li>
-          <li className="flex gap-3"><Radio className="h-5 w-5 shrink-0 text-brand-dark" aria-hidden /><span><b>Live classroom dashboard:</b> see each student's lessons, quiz results and progress update as they study, from their real activity.</span></li>
-        </ul>
-        <p className="mt-3 text-xs font-semibold text-slate-500">Your account and subject are set up. These features are being built next.</p>
+        <h2 className="font-display text-lg font-black">Coming next</h2>
+        <p className="mt-2 flex gap-3 text-sm font-semibold text-slate-600"><Radio className="h-5 w-5 shrink-0 text-brand-dark" aria-hidden /><span><b>Live classroom dashboard:</b> see each student's lessons, quiz results and progress update as they study, from their real activity.</span></p>
       </section>
     </div>
   );
