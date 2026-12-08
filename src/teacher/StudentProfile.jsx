@@ -4,7 +4,8 @@ import { pretty } from '../lib/classActivity.js';
 import { SUBJECT_BY_ID } from '../lib/subjects.js';
 import { useAsync } from '../lib/useAsync.js';
 import { Spinner, ErrorNote, Empty, fmtDate } from '../components/ui.jsx';
-import { useLiveStudent } from './live.js';
+import { useLiveStudent, useLiveAssignments } from './live.js';
+import { StudentWork } from './Assignments.jsx';
 import { Stat, LiveBadge, ActiveDot, Bar, ActivityFeed, NOT_ENOUGH } from './parts.jsx';
 
 function Lessons({ title, icon: Icon, tone, rows, empty }) {
@@ -40,6 +41,7 @@ function Scores({ title, entries, fmt }) {
 
 function Body({ room, sid }) {
   const { student: s, error, now } = useLiveStudent(room, sid);
+  const { assignments } = useLiveAssignments(room);
   const back = <a href={`#/teacher/class/${room.id}`} className="inline-flex items-center gap-1 text-sm font-extrabold text-slate-500 hover:text-brand-dark"><ChevronLeft className="h-4 w-4" aria-hidden /> {room.name}</a>;
   if (s === undefined && !error) return <>{back}<Spinner label="Loading the student…" /></>;
   if (s === null) return <>{back}<div className="card p-5"><Empty icon={UserX} title="Not in this classroom">This student left or was removed from {room.name}.</Empty></div></>;
@@ -113,7 +115,7 @@ function Body({ room, sid }) {
         </section>
         <section className="card p-4">
           <h2 className="mb-2 font-display text-lg font-black">Assignments</h2>
-          <p className="text-sm font-semibold text-slate-500">None set yet. Assignments arrive in a later update.</p>
+          <StudentWork assignments={assignments} progress={s.progress} />
         </section>
       </div>
     </>

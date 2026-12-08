@@ -422,3 +422,48 @@ test('a removed student can no longer share into the classroom', async () => {
   await assertSucceeds(b.commit());
   await assertFails(share(s1, 'r1', 's1'));
 });
+
+// ---- Phase 4: assignments ------------------------------------------------------------------------------------------
+const WORK = { title: 'Motion homework', note: 'Finish before Friday', due: '2026-12-12', items: [{ k: 'lesson', id: 'p1-motion', title: 'Motion' }] };
+const setWork = (db, cid, aid, extra = {}) => setDoc(doc(db, `classrooms/${cid}/assignments/${aid}`), { ...WORK, createdAt: serverTimestamp(), ...extra });
+
+test('only the classroom teacher sets work, and only well-formed work', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  const s1 = await student('s1');
+  await assertSucceeds(joinRoom(s1, 's1', 'r1', 'ABCD234'));
+  await assertFails(setWork(s1, 'r1', 'a1'));                                       // a student
+  await assertFails(setWork(tchem(), 'r1', 'a1'));                                  // another teacher
+  await assertFails(setWork(tphys(), 'r1', 'a1', { items: [] }));                   // nothing to do
+  await assertFails(setWork(tphys(), 'r1', 'a1', { items: Array.from({ length: 31 }, (_, i) => ({ k: 'lesson', id: `x${i}` })) }));
+  await assertFails(setWork(tphys(), 'r1', 'a1', { due: 'next Friday' }));
+  await assertFails(setWork(tphys(), 'r1', 'a1', { title: 'x' }));
+  await assertFails(setWork(tphys(), 'r1', 'a1', { marks: 10 }));                   // unknown field
+  await assertFails(setWork(tphys(), 'r1', 'a1', { createdAt: Timestamp.fromMillis(0) })); // faked time
+  await assertSucceeds(setWork(tphys(), 'r1', 'a1'));
+});
+
+test('students in the classroom read its work; outsiders cannot; only the teacher edits or deletes it', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234'));
+  const s1 = await student('s1');
+  const s2 = await student('s2');
+  await assertSucceeds(joinRoom(s1, 's1', 'r1', 'ABCD234'));
+  await assertSucceeds(setWork(tphys(), 'r1', 'a1'));
+  await assertSucceeds(getDoc(doc(s1, 'classrooms/r1/assignments/a1')));
+  await assertSucceeds(getDocs(collection(s1, 'classrooms/r1/assignments')));
+  await assertFails(getDoc(doc(s2, 'classrooms/r1/assignments/a1')));             // not in the class
+  await assertFails(getDoc(doc(tchem(), 'classrooms/r1/assignments/a1')));         // another teacher
+  await assertFails(updateDoc(doc(s1, 'classrooms/r1/assignments/a1'), { due: '2027-01-01' }));
+  await assertFails(deleteDoc(doc(s1, 'classrooms/r1/assignments/a1')));
+  await assertSucceeds(updateDoc(doc(tphys(), 'classrooms/r1/assignments/a1'), { due: '2026-12-19' }));
+  await assertFails(updateDoc(doc(tphys(), 'classrooms/r1/assignments/a1'), { createdAt: serverTimestamp() }));
+  await assertSucceeds(deleteDoc(doc(tphys(), 'classrooms/r1/assignments/a1')));
+});
+
+test('no new work can be set in an archived classroom', async () => {
+  await teachers();
+  await assertSucceeds(createRoom(tphys(), 'r1', 'ABCD234', { archived: false }));
+  await env.withSecurityRulesDisabled((ctx) => updateDoc(doc(ctx.firestore(), 'classrooms/r1'), { archived: true }));
+  await assertFails(setWork(tphys(), 'r1', 'a1'));
+});

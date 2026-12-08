@@ -1,7 +1,7 @@
 // Live classroom data for the teacher's dashboards (Phase 3). Each classroom's roster is a Firestore listener, so
 // every view built on these hooks updates by itself when a student studies, joins or leaves.
 import { useEffect, useState } from 'react';
-import { listTeacherClassrooms, watchRoster, watchMember } from '../lib/classrooms.js';
+import { listTeacherClassrooms, watchRoster, watchMember, watchAssignments } from '../lib/classrooms.js';
 import { studentView } from '../lib/classActivity.js';
 import { dayKey } from '../lib/srs.js';
 
@@ -32,12 +32,18 @@ export function useLiveClassrooms() {
         if (!live) return;
         if (!list.length) { setRooms([]); return; }
         const rosters = {};
+        const work = {};
         const publish = () => {
-          if (live && list.every((r) => rosters[r.id])) setRooms(list.map((r) => ({ ...r, members: rosters[r.id] })));
+          if (live && list.every((r) => rosters[r.id] && work[r.id])) {
+            setRooms(list.map((r) => ({ ...r, members: rosters[r.id], assignments: work[r.id] })));
+          }
         };
         for (const r of list) {
-          const off = await watchRoster(r.id, (members) => { rosters[r.id] = members; setError(''); publish(); }, () => live && setError(LOST));
-          if (live) stops.push(off); else off();
+          const offs = await Promise.all([
+            watchRoster(r.id, (members) => { rosters[r.id] = members; setError(''); publish(); }, () => live && setError(LOST)),
+            watchAssignments(r.id, (list2) => { work[r.id] = list2; publish(); }, () => live && setError(LOST)),
+          ]);
+          if (live) stops.push(...offs); else offs.forEach((off) => off());
         }
       } catch {
         if (live) setError('Could not load your classrooms. Check your connection and refresh.');
@@ -88,4 +94,20 @@ export function useLiveStudent(room, sid) {
   }, [room?.id, sid]); // eslint-disable-line react-hooks/exhaustive-deps
   const today = dayKey();
   return { student: member === undefined ? undefined : member && studentView(member, room.subject, today, now), error, now };
+}
+
+/** A classroom's assignments, live. */
+export function useLiveAssignments(room) {
+  const [list, setList] = useState(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    if (!room) return undefined;
+    let live = true;
+    let stop = null;
+    watchAssignments(room.id, (a) => { if (live) { setList(a); setError(''); } }, () => live && setError(LOST))
+      .then((off) => { if (live) stop = off; else off(); })
+      .catch(() => live && setError('Could not load the assignments. Check your connection.'));
+    return () => { live = false; stop?.(); };
+  }, [room?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  return { assignments: list, error };
 }

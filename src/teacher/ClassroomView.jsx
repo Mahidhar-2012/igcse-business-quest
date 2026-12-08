@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { ChevronLeft, Copy, Check, UserMinus, Users, Archive, ArchiveRestore, AlertTriangle } from 'lucide-react';
 import { getClassroom, removeStudent, setArchived } from '../lib/classrooms.js';
 import { classStats, recentActivity } from '../lib/classActivity.js';
-import { useLiveRoster } from './live.js';
+import { useLiveRoster, useLiveAssignments } from './live.js';
+import { AssignmentsPanel } from './Assignments.jsx';
+import { classWork } from '../lib/assignWork.js';
+import { dayKey } from '../lib/srs.js';
 import { Stat, LiveBadge, ActiveDot, Bar, ActivityFeed, NOT_ENOUGH } from './parts.jsx';
 import { SUBJECT_BY_ID } from '../lib/subjects.js';
 import { useAsync } from '../lib/useAsync.js';
@@ -33,6 +36,7 @@ function JoinCode({ code, archived }) {
 /** Live roster with each student's real progress; updates by itself as students study, join, leave or are removed. */
 function Roster({ room }) {
   const { students, error, now } = useLiveRoster(room);
+  const { assignments, error: workErr } = useLiveAssignments(room);
   const [err, setErr] = useState('');
 
   const remove = async (s) => {
@@ -46,6 +50,14 @@ function Roster({ room }) {
 
   const st = students && classStats(students);
   const sorted = students && [...students].sort((a, b) => (b.active - a.active) || ((b.activeAt || 0) - (a.activeAt || 0)) || (a.name || '').localeCompare(b.name || ''));
+  const today = dayKey();
+  // Students behind on work: anyone with overdue, unfinished assignments.
+  const behind = new Map();
+  for (const a of assignments || []) {
+    for (const r of classWork(a, students || [], today).rows) {
+      if (r.overdue) behind.set(r.student.id, { student: r.student, n: (behind.get(r.student.id)?.n || 0) + 1 });
+    }
+  }
   const notStarted = students ? students.filter((s) => !s.summary.started) : [];
 
   return (
@@ -93,6 +105,8 @@ function Roster({ room }) {
         ) : students && <Empty icon={Users} title="No students yet">Share the class code above. Students appear here the moment they join.</Empty>}
       </section>
 
+      <AssignmentsPanel room={room} students={students} assignments={assignments} error={workErr} />
+
       {students && students.length > 0 && (
         <div className="grid gap-4 lg:grid-cols-2">
           <section className="card p-4">
@@ -100,11 +114,17 @@ function Roster({ room }) {
             <ActivityFeed items={recentActivity([{ ...room, students }], 10)} now={now} />
           </section>
           <section className="card p-4">
-            <h2 className="mb-2 font-display text-lg font-black">Work not done yet</h2>
-            <p className="mb-2 text-sm font-semibold text-slate-500">No assignments yet: they arrive in a later update. Until then, these students have joined but not studied:</p>
-            {notStarted.length
-              ? <ul className="flex flex-wrap gap-1.5">{notStarted.map((s) => <li key={s.id} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-extrabold text-slate-600">{s.name || 'Student'}</li>)}</ul>
-              : <p className="text-sm font-bold text-emerald-700">Everyone has started.</p>}
+            <h2 className="mb-2 font-display text-lg font-black">Not completing work</h2>
+            {!assignments ? <Spinner /> : !assignments.length ? (
+              <p className="text-sm font-semibold text-slate-500">No assignments set yet, so nothing is overdue.</p>
+            ) : behind.size ? (
+              <ul className="space-y-1">
+                {[...behind.values()].map(({ student: s, n }) => (
+                  <li key={s.id}><a href={`#/teacher/class/${room.id}/student/${s.id}`} className="flex justify-between gap-2 rounded-lg px-1 text-sm font-extrabold hover:bg-rose-50"><span>{s.name || 'Student'}</span><span className="text-xs font-bold text-rose-700">{n} overdue</span></a></li>
+                ))}
+              </ul>
+            ) : <p className="text-sm font-bold text-emerald-700">Nobody has overdue work.</p>}
+            {notStarted.length > 0 && <p className="mt-2 text-xs font-semibold text-slate-500">Joined but not studied yet: {notStarted.map((s) => s.name || 'Student').join(', ')}</p>}
           </section>
         </div>
       )}

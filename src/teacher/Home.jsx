@@ -7,6 +7,8 @@ import { SUBJECT_BY_ID } from '../lib/subjects.js';
 import { SubjectBadge } from '../hub/parts.jsx';
 import { Spinner, ErrorNote, Empty } from '../components/ui.jsx';
 import { useLiveClassrooms } from './live.js';
+import { classWork } from '../lib/assignWork.js';
+import { dayKey } from '../lib/srs.js';
 import { Stat, LiveBadge, Bar, ActivityFeed } from './parts.jsx';
 
 /** Teacher dashboard: live overview of every classroom, built only from what students have actually done. */
@@ -19,6 +21,11 @@ export default function Home() {
   const unique = new Set(allStudents.map((s) => s.id)).size;
   const stats = rooms ? classStats(allStudents) : null;
   const support = allStudents.filter((s) => s.flags.length).slice(0, 6);
+  const today = dayKey();
+  const work = rooms ? rooms.flatMap((r) => (r.assignments || []).map((a) => ({ a, r, w: classWork(a, r.students, today) }))) : [];
+  const openWork = work.filter(({ a }) => a.due >= today);
+  const behind = [];
+  for (const { a, r, w } of work) for (const row of w.rows) if (row.overdue) behind.push({ a, r, s: row.student, row });
 
   return (
     <div className="space-y-4">
@@ -43,7 +50,7 @@ export default function Home() {
             <Stat label="Students" value={unique} hint={`${stats.started} have started`} />
             <Stat label="Active now" value={stats.activeNow} tone={stats.activeNow ? 'good' : 'default'} hint="in the last 5 minutes" />
             <Stat label="Avg progress" value={stats.avgProgress === null ? null : `${stats.avgProgress}%`} hint="lessons completed" />
-            <Stat label="Assignments" value="None yet" hint="arriving in a later update" />
+            <Stat label="Open work" value={openWork.length} hint={openWork.length ? `${openWork.reduce((n, x) => n + x.w.complete, 0)} of ${openWork.reduce((n, x) => n + x.w.total, 0)} students finished` : 'no assignments due'} />
           </section>
 
           <div className="grid gap-4 lg:grid-cols-2">
@@ -69,6 +76,25 @@ export default function Home() {
               <p className="mt-2 text-xs font-semibold text-slate-400">Signals from real answers and activity, to start a conversation, not to judge.</p>
             </section>
           </div>
+
+          <section className="card p-4">
+            <h2 className="mb-2 font-display text-lg font-black">Not completing work</h2>
+            {!work.length ? <p className="text-sm font-semibold text-slate-500">No assignments set yet. Set work from a classroom page.</p>
+              : behind.length ? (
+                <ul className="space-y-1">
+                  {behind.slice(0, 10).map(({ a, r, s, row }) => (
+                    <li key={`${r.id}-${a.id}-${s.id}`}>
+                      <a href={`#/teacher/class/${r.id}/student/${s.id}`} className="flex flex-wrap items-baseline gap-x-2 rounded-lg px-1 py-0.5 text-sm hover:bg-rose-50">
+                        <span className="font-extrabold">{s.name || 'Student'}</span>
+                        <span className="font-semibold text-slate-600">{a.title} · {row.done}/{row.total} done</span>
+                        <span className="text-xs font-bold text-rose-700">overdue · {r.name}</span>
+                      </a>
+                    </li>
+                  ))}
+                  {behind.length > 10 && <li className="text-xs font-bold text-slate-500">and {behind.length - 10} more; open each classroom for the full list</li>}
+                </ul>
+              ) : <p className="text-sm font-bold text-emerald-700">Nobody has overdue work.</p>}
+          </section>
 
           <section>
             <div className="mb-2 flex items-center gap-2">

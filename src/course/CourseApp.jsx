@@ -1,4 +1,4 @@
-import { useMemo, useState, useCallback } from 'react';
+import { useEffect, useMemo, useState, useCallback } from 'react';
 import Header from '../components/Header.jsx';
 import UnitDashboard from '../components/UnitDashboard.jsx';
 import LessonPlayer from '../components/LessonPlayer.jsx';
@@ -44,6 +44,20 @@ export default function CourseApp({ onHome, config, deep }) {
   const due = dueIds(state.srs);
   const [activeUnitId, setActiveUnitId] = useState(() => (units.find((u) => !unitStats[u.id].allDone) || units[0]).id);
   const [view, setView] = useState(() => {
+    // Assigned work opens straight into the item (#/physics/go:lesson:<id>), even if it is not unlocked yet.
+    if (deep?.startsWith('go:')) {
+      const [, k, gid] = deep.split(':');
+      for (const u of units) {
+        const sub = k === 'lesson' && u.submodules.find((x) => x.id === gid);
+        if (sub) return { name: 'lesson', unit: u, sub, items: buildLessonItems(sub, qItem) };
+        if (k === 'unit' && u.id === gid) {
+          const ids = u.submodules.flatMap((x) => pickRandom(subQuestionIds(x), MEGA_PER_LESSON));
+          return { name: 'boss', unit: u, ids: pickRandom(ids, ids.length) };
+        }
+        const paper = k === 'paper' && (u.papers || []).find((x) => x.id === gid);
+        if (paper) return { name: 'paper', unit: u, paper, ids: paper.round ? pickRandom(paper.ids, paper.round) : paper.ids };
+      }
+    }
     if (deep === 'notes') return { name: 'notes' };
     if (deep === 'demos') return { name: 'demos' };
     if (demos?.some((d) => d.id === deep)) return { name: 'demo', demoId: deep };
@@ -51,6 +65,9 @@ export default function CourseApp({ onHome, config, deep }) {
     return { name: 'dashboard' };
   });
   const [mistakesOpen, setMistakesOpen] = useState(deep === 'mistakes');
+  useEffect(() => {
+    if (deep?.startsWith('go:')) window.history.replaceState(null, '', `#/${id}`);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const baseActions = useMemo(
     () => ({ addXp, addMistake, clearMistake, record, completeSub, completeBoss }),
     [addXp, addMistake, clearMistake, record, completeSub, completeBoss],

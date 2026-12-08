@@ -203,3 +203,43 @@ export async function leaveClassroom(cid) {
   await b.commit();
   import('./classShare.js').then((m) => m.forgetRooms()).catch(() => {});
 }
+
+// ---- Phase 4: assignments (classrooms/{cid}/assignments/{aid}) -------------------------------------------------------
+const workOf = (d) => {
+  const a = d.data();
+  return { id: d.id, title: a.title || '', note: a.note || '', due: a.due || '', items: Array.isArray(a.items) ? a.items : [], createdAt: a.createdAt?.toMillis?.() || 0 };
+};
+const cleanWork = ({ title, note = '', due, items }) => ({
+  title: String(title).trim().slice(0, 80),
+  note: String(note || '').trim().slice(0, 500),
+  due,
+  items: items.slice(0, 30).map(({ k, id, title: t }) => ({ k, id, title: String(t || '').slice(0, 120) })),
+});
+
+/** Sets new work for a classroom (its teacher only, enforced by the rules). */
+export async function createAssignment(cid, work) {
+  const { F, db } = await fb();
+  const ref = await F.addDoc(F.collection(db, 'classrooms', cid, 'assignments'), { ...cleanWork(work), createdAt: F.serverTimestamp() });
+  return ref.id;
+}
+
+/** Changes an assignment's title, note, due date or items. */
+export async function updateAssignment(cid, aid, work) {
+  const { F, db } = await fb();
+  await F.updateDoc(F.doc(db, 'classrooms', cid, 'assignments', aid), cleanWork(work));
+}
+
+export async function deleteAssignment(cid, aid) {
+  const { F, db } = await fb();
+  await F.deleteDoc(F.doc(db, 'classrooms', cid, 'assignments', aid));
+}
+
+/** Live list of a classroom's assignments, for its teacher or its students. Returns an unsubscribe function. */
+export async function watchAssignments(cid, onChange, onError) {
+  const { F, db } = await fb();
+  return F.onSnapshot(
+    F.collection(db, 'classrooms', cid, 'assignments'),
+    (snap) => onChange(snap.docs.map(workOf)),
+    (e) => onError?.(e),
+  );
+}

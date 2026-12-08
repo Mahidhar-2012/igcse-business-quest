@@ -158,6 +158,15 @@ service cloud.firestore {
     function validJoinCode(c) { return c is string && c.matches('^[A-HJ-NP-Z2-9]{7}$'); }
     function optText(t, max) { return t is string && t.size() <= max; }
     function validYear(y) { return y is string && y.size() >= 4 && y.size() <= 12; }
+    // An assignment: a title, an optional note, a due date (YYYY-MM-DD) and 1 to 30 items of work.
+    function validAssignment(a) {
+      return a.keys().hasOnly(['title', 'note', 'due', 'items', 'createdAt'])
+        && a.keys().hasAll(['title', 'note', 'due', 'items', 'createdAt'])
+        && validName(a.title, 2)
+        && optText(a.note, 500)
+        && a.due is string && a.due.matches('^20[2-9][0-9]-[01][0-9]-[0-3][0-9]$')
+        && a.items is list && a.items.size() >= 1 && a.items.size() <= 30;
+    }
     // A code that exists, belongs to this classroom and is switched on (checked only after validJoinCode).
     function activeCodeFor(code, cid) {
       return validJoinCode(code)
@@ -232,6 +241,21 @@ service cloud.firestore {
 
         // A student can leave; the teacher can remove a student.
         allow delete: if isUser(sid) || teachesClass(cid);
+      }
+
+      // Phase 4: assignments. The classroom's teacher sets work from the classroom's subject; its students read it.
+      // Completion is worked out from the progress students already share, so students never write here.
+      match /assignments/{aid} {
+        allow read: if teachesClass(cid)
+          || exists(/databases/$(database)/documents/classrooms/$(cid)/members/$(request.auth.uid));
+        allow create: if teachesClass(cid)
+          && get(classroomPath(cid)).data.archived == false
+          && validAssignment(request.resource.data)
+          && request.resource.data.createdAt == request.time;
+        allow update: if teachesClass(cid)
+          && validAssignment(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if teachesClass(cid);
       }
     }
 

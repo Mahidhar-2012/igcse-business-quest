@@ -1,7 +1,9 @@
-import { useState, useSyncExternalStore } from 'react';
-import { School, ChevronLeft, LogIn, LogOut, BookOpen, ClipboardList } from 'lucide-react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { School, ChevronLeft, LogIn, LogOut, BookOpen, ClipboardList, CheckCircle2, Circle, Trophy, FileText } from 'lucide-react';
 import { getStatus, subscribe } from '../lib/cloud.js';
-import { joinClassroom, listMyClassrooms, getClassroom, leaveClassroom, cleanJoinCode } from '../lib/classrooms.js';
+import { joinClassroom, listMyClassrooms, getClassroom, leaveClassroom, cleanJoinCode, watchAssignments } from '../lib/classrooms.js';
+import { itemDone, workStatus, dueLabel, sortWork } from '../lib/assignWork.js';
+import { dayKey } from '../lib/srs.js';
 import { SUBJECT_BY_ID } from '../lib/subjects.js';
 import { useAsync } from '../lib/useAsync.js';
 import { openAccount } from '../hub/Account.jsx';
@@ -16,7 +18,7 @@ function SignedOut() {
       <ul className="list-disc space-y-1 pl-5 text-sm font-semibold text-slate-600">
         <li>join your teacher's classroom with a class code</li>
         <li>keep your progress safe and use it on any device</li>
-        <li>see your teacher's assignments (coming soon)</li>
+        <li>see your teacher's assignments and tick them off as you study</li>
       </ul>
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={() => openAccount('in')} className="btn btn-green">Sign in</button>
@@ -66,6 +68,72 @@ function JoinForm({ onJoined }) {
   );
 }
 
+// Subjects on the shared course player can open an assigned item directly; the rest open the subject.
+const DIRECT = new Set(['physics', 'chemistry', 'economics', 'biology', 'maths', 'addmaths', 'cs']);
+const ICON = { lesson: BookOpen, unit: Trophy, paper: FileText };
+
+const readProgress = (key) => {
+  try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
+};
+
+/** The classroom's assignments, live, ticked off from this student's own saved progress. */
+function Assignments({ room, subject }) {
+  const [list, setList] = useState(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    let live = true;
+    let stop = null;
+    watchAssignments(room.id, (a) => { if (live) { setList(a); setErr(''); } }, () => live && setErr('Could not load assignments. Check your connection.'))
+      .then((off) => { if (live) stop = off; else off(); })
+      .catch(() => live && setErr('Could not load assignments. Check your connection.'));
+    return () => { live = false; stop?.(); };
+  }, [room.id]);
+  const today = dayKey();
+  const progress = subject ? readProgress(subject.storageKey) : null;
+  const link = (i) => (DIRECT.has(room.subject) ? `${subject.hash}/go:${i.k}:${i.id}` : subject.hash);
+
+  return (
+    <section className="card p-4">
+      <h3 className="mb-2 flex items-center gap-2 font-display text-lg font-black"><ClipboardList className="h-5 w-5" aria-hidden /> Assignments</h3>
+      <ErrorNote>{err}</ErrorNote>
+      {!list && !err ? <Spinner /> : list?.length ? (
+        <ul className="space-y-3">
+          {sortWork(list, today).map((a) => {
+            const st = workStatus(a, progress, today);
+            return (
+              <li key={a.id} className={`rounded-2xl border-2 p-3 ${st.complete ? 'border-emerald-200 bg-emerald-50' : st.overdue ? 'border-rose-200' : 'border-slate-100'}`}>
+                <div className="flex items-start gap-2">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-extrabold leading-tight">{a.title}</p>
+                    <p className={`text-xs font-bold ${st.overdue ? 'text-rose-700' : 'text-slate-500'}`}>{dueLabel(a.due, today)}{st.overdue ? ' · not finished' : ''}</p>
+                  </div>
+                  <span className={`rounded-full px-2 py-0.5 text-xs font-black ${st.complete ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}`}>{st.complete ? 'Done' : `${st.done}/${st.total}`}</span>
+                </div>
+                {a.note && <p className="mt-1 text-sm font-semibold text-slate-600">{a.note}</p>}
+                <ul className="mt-2 space-y-1">
+                  {a.items.map((i) => {
+                    const done = itemDone(i, progress);
+                    const Icon = ICON[i.k] || BookOpen;
+                    return (
+                      <li key={`${i.k}:${i.id}`} className="flex items-center gap-2 text-sm font-semibold">
+                        {done ? <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-label="Done" /> : <Circle className="h-4 w-4 shrink-0 text-slate-300" aria-label="Not done" />}
+                        <Icon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+                        <span className={`min-w-0 flex-1 truncate ${done ? 'text-slate-500' : ''}`}>{i.title}</span>
+                        {!done && subject && <a href={link(i)} className="text-xs font-extrabold text-brand-dark hover:underline">Start</a>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
+      ) : list && <p className="text-sm font-semibold text-slate-500">No work set yet. Keep studying {subject?.title || 'this subject'}: your progress already counts.</p>}
+      <p className="mt-2 text-xs font-semibold text-slate-400">Ticks come from your saved progress: finish a lesson, or attempt a quiz or paper.</p>
+    </section>
+  );
+}
+
 function Classroom({ id }) {
   const room = useAsync(() => getClassroom(id), [id]);
   const [busy, setBusy] = useState(false);
@@ -100,10 +168,7 @@ function Classroom({ id }) {
             </div>
           </section>
           {s && <a href={s.hash} className="btn btn-green w-full"><BookOpen className="h-4 w-4" aria-hidden /> Study {s.title}</a>}
-          <section className="card p-4">
-            <h3 className="flex items-center gap-2 font-display text-lg font-black"><ClipboardList className="h-5 w-5" aria-hidden /> Assignments</h3>
-            <p className="mt-1 text-sm font-semibold text-slate-500">Work your teacher sets will appear here. Keep studying {s?.title || 'this subject'} in the app: your progress already counts.</p>
-          </section>
+          <Assignments room={r} subject={s} />
           <ErrorNote>{err}</ErrorNote>
           <button type="button" onClick={leave} disabled={busy} className="btn btn-ghost"><LogOut className="h-4 w-4" aria-hidden /> Leave classroom</button>
         </>
