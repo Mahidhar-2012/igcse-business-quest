@@ -1,5 +1,6 @@
 // Original vector diagrams for Business Studies, drawn in the plain black-line style of exam papers.
 import { Svg, T, L, K } from './svgFigs.jsx';
+import { BIZ_FIGS2 } from './svgBiz2.jsx';
 
 const GREEN = '#bbf7d0';
 const BLUE = '#dbeafe';
@@ -186,4 +187,5 @@ export const BIZ_FIGS = {
   channels: Channels,
   stakeholders: Stakeholders,
   cashFlowTable: CashFlowTable,
+  ...BIZ_FIGS2,
 };

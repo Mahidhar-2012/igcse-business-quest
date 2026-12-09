@@ -29,7 +29,7 @@ export default function MistakeBankModal({ mistakes, onClose, onStartDrill, cour
       >
         <div className="flex items-center gap-3 border-b-2 border-slate-100 p-5">
           <ShieldAlert className="h-6 w-6 text-rose-500" aria-hidden />
-          <h2 id="mistake-title" className="flex-1 text-xl font-black">Mistake Bank <span className="text-rose-500">({mistakes.length})</span></h2>
+          <h2 id="mistake-title" className="flex-1 text-xl font-extrabold">Mistake Bank <span className="text-rose-500">({mistakes.length})</span></h2>
           <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300">
             <X className="h-5 w-5" />
           </button>
@@ -39,7 +39,7 @@ export default function MistakeBankModal({ mistakes, onClose, onStartDrill, cour
           {mistakes.length === 0 ? (
             <div className="py-10 text-center">
               <PartyPopper className="mx-auto mb-3 h-12 w-12 text-amber-400" aria-hidden />
-              <p className="text-lg font-black">Nothing here. Clean sheet!</p>
+              <p className="text-lg font-extrabold">Nothing here. Clean sheet!</p>
               <p className="text-sm font-semibold text-slate-500">Questions you miss are saved here until you answer them correctly.</p>
             </div>
           ) : (
@@ -56,7 +56,7 @@ export default function MistakeBankModal({ mistakes, onClose, onStartDrill, cour
                     const { challenge, sub } = questionIndex[id];
                     return (
                       <li key={id} className="rounded-xl border-2 border-slate-100 p-3 text-sm">
-                        <p className="mb-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">{sub.title} · {TYPE_LABEL[challenge.type] || 'Past paper'}</p>
+                        <p className="mb-0.5 text-[11px] font-extrabold text-slate-500">{sub.title} · {TYPE_LABEL[challenge.type] || 'Past paper'}</p>
                         <p className="font-bold">{challenge.q || challenge.src || 'Past-paper question'}</p>
                       </li>
                     );

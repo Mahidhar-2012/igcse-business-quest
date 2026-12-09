@@ -1,6 +1,7 @@
 // Original Computer Science diagrams, in the plain black-line style of exam papers.
 import { Svg, T, L, K } from './svgFigs.jsx';
 import { C, Box } from './svgKit.jsx';
+import { CS_FIGS2 } from './svgCS2.jsx';
 
 const BLUE = '#2563eb';
 const RED = '#dc2626';
@@ -199,6 +200,7 @@ const CsLogicGates = () => (
 );
 
 export const CS_FIGS = {
+  ...CS_FIGS2,
   csPlaceValue: CsPlaceValue,
   csPixelGrid: CsPixelGrid,
   csSoundSample: CsSoundSample,

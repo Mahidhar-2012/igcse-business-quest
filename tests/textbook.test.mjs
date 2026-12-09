@@ -225,7 +225,7 @@ test('generated practice does not put the correct answer first, and keeps its fi
       }
     }
   }
-  assert.ok(mcq > 300, `expected many multiple-choice questions, got ${mcq}`);
+  assert.ok(mcq > 150, `expected enough multiple-choice questions to check, got ${mcq}`); // fewer than before: typed questions come first now
   assert.ok(first / mcq < 0.4, `the correct answer is first in ${Math.round((first / mcq) * 100)}% of questions`);
   assert.ok(figures >= 200, `expected the lesson diagrams to carry over, got ${figures}`);
 });

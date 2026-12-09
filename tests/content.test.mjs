@@ -114,6 +114,7 @@ test('physics: every past-paper image exists and every answer is A to D', () => 
   let count = 0;
   for (const unit of physics.units) {
     for (const p of unit.papers) {
+      if (p.kind === 'structured') continue; // checked in structured.test.mjs
       assert.ok(p.questions.length > 0, `${p.id}: empty set`);
       for (const q of p.questions) {
         count += 1;
@@ -133,7 +134,7 @@ test('physics: every past-paper image exists and every answer is A to D', () => 
 
 test('physics: figure references point to existing vector diagrams', async () => {
   const fs = await import('node:fs');
-  const src = ['svgFigs.jsx', 'svgChem.jsx', 'svgEcon.jsx', 'svgBio.jsx', 'svgBiz.jsx', 'svgPhys2.jsx', 'svgChem2.jsx', 'svgEcon2.jsx', 'svgMaths.jsx', 'svgMaths2.jsx', 'svgAddm.jsx', 'svgCS.jsx'].map((f) => fs.readFileSync(path.join(root, 'src/components', f), 'utf8')).join('\n');
+  const src = ['svgFigs.jsx', 'svgChem.jsx', 'svgEcon.jsx', 'svgBio.jsx', 'svgBiz.jsx', 'svgBiz2.jsx', 'svgPhys2.jsx', 'svgChem2.jsx', 'svgEcon2.jsx', 'svgMaths.jsx', 'svgMaths2.jsx', 'svgAddm.jsx', 'svgCS.jsx', 'svgCS2.jsx'].map((f) => fs.readFileSync(path.join(root, 'src/components', f), 'utf8')).join('\n');
   const keys = new Set([...src.matchAll(/^  (\w+): \w+,$/gm)].map((m) => m[1]));
   let checked = 0;
   for (const course of [physics, chemistry, economics, biology, business, maths, addmaths, cs]) {

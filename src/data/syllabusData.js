@@ -76,7 +76,7 @@ for (const unit of units) {
   for (const sub of unit.submodules) {
     for (const card of sub.cards) {
       const key = `${sub.id}|${card.title}`;
-      if (FIGURES[key] && !card.fig) { card.fig = FIGURES[key]; figsLeft.delete(key); }
+      if (FIGURES[key] && !card.fig && figsLeft.has(key)) { card.fig = FIGURES[key]; figsLeft.delete(key); } // first card with that title only
     }
   }
 }

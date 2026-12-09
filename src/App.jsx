@@ -5,6 +5,7 @@ import { SUBJECTS_META } from './subjects.meta.js';
 import { Logo, BottomNav, ThemeButton, ICONS } from './hub/parts.jsx';
 import { Learn, Recall, NotesTab, Progress, StatChips } from './hub/Tabs.jsx';
 import AccountButton from './hub/Account.jsx';
+import Sidebar from './hub/Sidebar.jsx';
 import ClassesTab from './classes/ClassesTab.jsx';
 import { cloudEnabled, getStatus, resetEverything } from './lib/cloud.js';
 
@@ -64,11 +65,11 @@ function Hub({ tab, classId }) {
 
   return (
     <>
-      <main id="main" tabIndex={-1} className="mx-auto min-h-screen max-w-xl px-4 pb-28 pt-4 outline-none">
+      <main id="main" tabIndex={-1} className="mx-auto min-h-screen max-w-2xl px-4 pb-32 pt-4 outline-none lg:max-w-6xl lg:px-8 lg:pb-12 lg:pt-6">
         <header className="flex items-center gap-3">
-          <Logo size={40} />
+          <span className="lg:hidden"><Logo size={40} /></span>
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-2xl font-black leading-none text-brand-dark">IGCSE Quest</h1>
+            <h1 className="text-2xl font-extrabold leading-none"><span className="lg:hidden">IGCSE Quest</span><span className="hidden lg:inline">{({ learn: 'Today', recall: 'Recall and mistakes', notes: 'Notes and cheat sheets', progress: 'Progress', classes: 'My classes' })[tab]}</span></h1>
             <p className="mt-0.5 text-xs font-bold text-slate-500">{totalDone} of {totalLessons} lessons done</p>
           </div>
           <a href="#/portal" className="icon-btn" aria-label="Physics class sign-in" title="Class mode">
@@ -77,7 +78,7 @@ function Hub({ tab, classId }) {
           <AccountButton />
           <ThemeButton />
         </header>
-        <div className="mt-3"><StatChips ov={ov} /></div>
+        {tab !== 'learn' && <div className="mt-3"><StatChips ov={ov} /></div>}
         {tab === 'learn' && <Learn subjects={SUBJECTS} ov={ov} current={current} setCurrent={setCurrent} />}
         {tab === 'recall' && <Recall subjects={SUBJECTS} ov={ov} />}
         {tab === 'notes' && <NotesTab subjects={SUBJECTS} ov={ov} />}
@@ -94,7 +95,7 @@ function Hub({ tab, classId }) {
 
 const Loading = () => (
   <div className="grid min-h-screen place-items-center" role="status" aria-live="polite">
-    <p className="animate-pulse text-lg font-black text-slate-500">Loading…</p>
+    <p className="animate-pulse text-lg font-extrabold text-slate-500">Loading…</p>
   </div>
 );
 
@@ -114,11 +115,18 @@ export default function App() {
   return (
     <Suspense fallback={<Loading />}>
       <a href="#main" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
-      {Active && <Active key={`${route.subject}:${route.deep || ''}`} onHome={home} deep={route.deep} />}
       {route.teacher && <TeacherApp path={route.teacher} />}
-      {route.book && <TextbookApp path={route.book} />}
       {route.portal && <PortalApp />}
-      {!route.subject && !route.teacher && !route.book && !route.portal && <Hub tab={route.tab} classId={route.classId} />}
+      {!route.teacher && !route.portal && (
+        <>
+          <Sidebar route={route} subjects={SUBJECTS} />
+          <div className="with-sidebar lg:pl-64">
+            {Active && <Active key={`${route.subject}:${route.deep || ''}`} onHome={home} deep={route.deep} />}
+            {route.book && <TextbookApp path={route.book} />}
+            {!route.subject && !route.book && <Hub tab={route.tab} classId={route.classId} />}
+          </div>
+        </>
+      )}
     </Suspense>
   );
 }

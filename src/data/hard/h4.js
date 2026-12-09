@@ -55,9 +55,9 @@ export const h4 = {
     ], 0)),
     'u4-efficiency-lean:c8.0': ao(4, mc('A pharmacy holds six months of stock, costing $90,000 to hold, and some expires. Demand is stable and suppliers are reliable. Which action is best justified?', [
       ['Cut stock levels, since stable demand and reliable suppliers make big stocks unnecessary', 'Correct.'],
-      ['Hold even more stock, since expired items prove that stocks are too low', 'Expiry shows the opposite.'],
+      ['Hold even more stock, since the expired items prove that stock levels are too low', 'Expiry shows the opposite.'],
       ['Change suppliers every month, to keep prices as low as possible', 'Not related.'],
-      ['Keep the same stock, since holding costs do not affect a pharmacy', 'They do.'],
+      ['Keep the same stock, since holding costs do not affect a pharmacy’s profit at all', 'They do.'],
     ], 0)),
 
     // ---------- Production methods and technology ----------
@@ -174,10 +174,10 @@ export const h4 = {
       ['The margin of safety rises to 350, so the café is much safer', 'Wrong direction.'],
     ], 0)),
     'u4-break-even:6': ao(4, mc('Which change would reduce the break-even output the most, other things equal?', [
-      ['Cutting fixed costs from $60,000 to $40,000 at an unchanged contribution per unit', 'Correct.'],
+      ['Cutting fixed costs from $60,000 to $40,000, with contribution per unit unchanged', 'Correct.'],
       ['Cutting the number of units sold from 5,000 to 4,000 a month', 'This does not change break-even.'],
-      ['Raising fixed costs from $60,000 to $70,000 at an unchanged price', 'Raises break-even.'],
-      ['Cutting the selling price by $1 per unit with variable costs unchanged', 'Raises break-even.'],
+      ['Raising fixed costs from $60,000 to $70,000, with the selling price unchanged', 'Raises break-even.'],
+      ['Cutting the selling price by $1 per unit, with variable costs unchanged', 'Raises break-even.'],
     ], 0)),
     'u4-break-even:7': ao(2, mc('On a break-even chart, the gap between actual output and break-even output (when output is higher) shows…', [
       ['The margin of safety', 'Correct.'],
@@ -211,9 +211,9 @@ export const h4 = {
     ], 0)),
     'u4-break-even:c7.0': ao(4, mc('A start-up uses break-even analysis to support a loan application. Which statement is best supported?', [
       ['It shows the sales needed to avoid a loss, but relies on forecasts that may be wrong', 'Correct.'],
-      ['It proves the firm will make a profit, since the figures are mathematical', 'It cannot prove this.'],
+      ['It proves the firm will make a profit, since all the figures are mathematical', 'It cannot prove this.'],
       ['It is useless to banks, since lenders ignore all sales forecasts', 'Banks do look at them.'],
-      ['It shows actual past profits, since it uses the firm’s trading history', 'A start-up has no history.'],
+      ['It shows the actual past profits, since it uses the firm’s trading history', 'A start-up has no history.'],
     ], 0)),
 
     // ---------- Quality, sustainability and location ----------
@@ -243,8 +243,8 @@ export const h4 = {
     ], 0)),
     'u4-quality-sustainability-location:c0.0': ao(4, mc('A pizza chain switches to 100% recycled boxes and solar-powered ovens. Which benefit and cost fit best?', [
       ['Better reputation and lower long-run energy costs, but high set-up costs', 'Correct.'],
-      ['Higher energy costs in the long run, but lower set-up costs', 'Reversed.'],
-      ['A worse reputation, but lower costs in every year', 'Reversed.'],
+      ['Higher energy costs in the long run, but lower set-up costs at the start', 'Reversed.'],
+      ['A worse reputation with customers, but lower costs in every year', 'Reversed.'],
       ['No effect on customers, but lower set-up costs', 'Unlikely.'],
     ], 0)),
     'u4-quality-sustainability-location:c2.0': ao(3, mc('A restaurant’s customers say food is sometimes cold or wrong. Which statement shows why quality matters?', [
@@ -255,9 +255,9 @@ export const h4 = {
     ], 0)),
     'u4-quality-sustainability-location:c3.0': ao(4, mc('A factory inspects only finished goods and finds 6% faulty. Which statement explains a weakness of this approach?', [
       ['Faults are found after they are made, so materials and time are already wasted', 'Correct.'],
-      ['Inspection of finished goods prevents faults from being made at all', 'It detects, not prevents.'],
+      ['Inspection of finished goods prevents any faults from being made in the first place', 'It detects, not prevents.'],
       ['Inspection finds no faults, because faults only appear in later use', 'It found 6%.'],
-      ['Inspection is free, so there is no cost in checking every product', 'It costs time and money.'],
+      ['Inspection is free, so there is no cost at all in checking every finished product', 'It costs time and money.'],
     ], 0)),
     'u4-quality-sustainability-location:c4.0': ao(4, mc('An aircraft-parts maker trains staff, agrees standards with suppliers and checks quality at every stage. Which approach is it, and why?', [
       ['Quality assurance, because faults could be dangerous and costly, so prevention matters', 'Correct.'],
@@ -267,14 +267,14 @@ export const h4 = {
     ], 0)),
     'u4-quality-sustainability-location:c6.0': ao(4, mc('A steel works needs iron ore, coal and heavy transport. Which location factor is most important, and why?', [
       ['Access to raw materials and transport, because they make up most of its costs', 'Correct.'],
-      ['Closeness to shoppers, because steel is sold direct to the public', 'Not likely.'],
+      ['Closeness to shoppers, because most steel is sold direct to members of the public', 'Not likely.'],
       ['Footfall in the city, because steel needs passing trade', 'Not relevant.'],
-      ['Closeness to a university, because steel making needs graduates', 'Not the main factor.'],
+      ['Closeness to a university, because steel making needs many new graduates each year', 'Not the main factor.'],
     ], 0)),
     'u4-quality-sustainability-location:c7.0': ao(4, mc('A boutique café chooses between a quiet industrial estate (rent $800) and a busy high street (rent $3,500). Which comparison is best?', [
       ['Footfall and visibility against rent: the high street needs enough extra sales to pay for it', 'Correct.'],
-      ['Rent only, since the cheapest site always gives the highest profit', 'Ignores sales.'],
-      ['Footfall only, since a busy site is always worth any rent', 'Ignores cost.'],
+      ['Rent only, since the cheapest site will always give the café the highest profit overall', 'Ignores sales.'],
+      ['Footfall only, since a busy site is always worth paying any level of rent for', 'Ignores cost.'],
       ['Neither matters, since cafés can sell the same on any street', 'Not true.'],
     ], 0)),
     'u4-quality-sustainability-location:c8.0': ao(4, mc('A clothing firm compares Country A (wages $900, stable) with Country B (wages $350, poor roads, some risk). Which statement is best?', [
@@ -285,15 +285,15 @@ export const h4 = {
     ], 0)),
     'u4-quality-sustainability-location:c10.0': ao(4, mc('A drug manufacturer finds that batch testing catches faults too late; one faulty batch cost $500,000 to recall. Which action is best justified?', [
       ['Introduce quality assurance, because it prevents costly recalls and protects patients', 'Correct.'],
-      ['Test fewer batches, since testing has already failed to find faults', 'Illogical.'],
+      ['Test fewer batches, since batch testing has already failed to find the faults', 'Illogical.'],
       ['Stop making drugs in batches, since batches always contain faults', 'Not logical.'],
-      ['Raise the price of the drug, so that recalls are paid for by customers', 'Does not fix quality.'],
+      ['Raise the price of the drug, so that the cost of recalls is paid for by customers', 'Does not fix quality.'],
     ], 0)),
     'u4-quality-sustainability-location:c11.0': ao(4, mc('A factory’s energy bill is $400,000. Switching to renewable energy costs $1.2m and saves $100,000 a year. Which statement is best?', [
       ['Payback is 12 years, so it needs long-term benefits such as reputation to be worthwhile', 'Correct: 1.2m ÷ 100k = 12.'],
-      ['Payback is 3 years, so it is clearly the cheapest option for the firm', 'Calculation error.'],
+      ['Payback is 3 years, so it is clearly the cheapest energy option for the firm', 'Calculation error.'],
       ['Payback is 4 years, so the firm should switch straight away', 'Calculation error.'],
-      ['There is no payback, since renewable energy cannot save any money', 'It saves $100,000 a year.'],
+      ['There is no payback, since renewable energy cannot save the firm any money at all', 'It saves $100,000 a year.'],
     ], 0)),
   },
 

@@ -37,8 +37,8 @@ export const h2 = {
     ], 0)),
     'u2-recruitment:c2.0': ao(4, mc('A small shop needs a cashier quickly and has $200 for advertising. Which method is best justified?', [
       ['A low-cost local online advert and a shop-window notice, because it is cheap and reaches local people', 'Correct: fits the budget and the area.'],
-      ['A national newspaper advert, because it reaches the most potential candidates', 'Too expensive for a $200 budget.'],
-      ['A recruitment agency, because the shop can leave all of the work to them', 'Agencies charge high fees.'],
+      ['A national newspaper advert, because it reaches the largest number of potential candidates', 'Too expensive for a $200 budget.'],
+      ['A recruitment agency, because the shop can leave all of the work of finding staff to them', 'Agencies charge high fees.'],
       ['An assessment centre of three days, because it finds the most suitable person', 'Too slow and costly for one cashier.'],
     ], 0)),
     'u2-recruitment:c3.0': ao(3, mc('A firm must choose a safe forklift driver. Which selection method gives the most reliable evidence of ability?', [
@@ -94,8 +94,8 @@ export const h2 = {
     'u2-contracts-training:c0.0': ao(2, mc('A new employee says: “Nobody told me how many days of holiday I get.” Which part of the contract was probably missing or unclear?', [
       ['Holiday entitlement', 'Correct.'],
       ['Probation period', 'This is a trial period.'],
-      ['Dress code', 'This covers uniform, not leave.'],
-      ['Job title', 'This names the role.'],
+      ['Dress code policy', 'This covers uniform, not leave.'],
+      ['Job title and role', 'This names the role.'],
     ], 0)),
     'u2-contracts-training:c1.0': ao(3, mc('A manager wants to delete the working hours clause so that staff can be called in at any time. Which statement is best?', [
       ['The contract protects the staff’s rights, and changing it needs agreement', 'Correct.'],
@@ -128,10 +128,10 @@ export const h2 = {
       ['The clerks must be dismissed, because errors show they are unsuitable', 'Premature.'],
     ], 0)),
     'u2-contracts-training:c7.0': ao(4, mc('A firm’s staff must learn a new legal procedure. The trainer is the only expert, and the firm cannot spare staff for a week. Which is best?', [
-      ['A specialist trainer on site, as off-the-job expertise is needed without lost days', 'Correct.'],
+      ['A specialist trainer on site, giving expert training without losing whole days', 'Correct.'],
       ['Learning by watching colleagues, since nobody else knows the procedure', 'No one in the firm knows it.'],
       ['No training at all, because staff will learn the law by making mistakes', 'Risky for legal compliance.'],
-      ['A week at a distant college for every employee at the same time', 'Cannot spare staff.'],
+      ['A week at a distant college for every employee, all at the same time', 'Cannot spare staff.'],
     ], 0)),
     'u2-contracts-training:c8.0': ao(4, mc('A call centre hires many new staff every month and has high turnover. Which type of training should come first?', [
       ['Induction, because it orients new staff and helps them settle quickly', 'Correct.'],
@@ -197,8 +197,8 @@ export const h2 = {
     ], 0)),
     'u2-organisation-management:c4.0': ao(4, mc('A retailer has quiet periods and a busy December. Which staffing choice is best justified?', [
       ['A core of full-time staff plus part-time or seasonal staff for peaks', 'Correct.'],
-      ['Only full-time staff on permanent contracts all year round', 'Costly in quiet months.'],
-      ['No staff in quiet periods and a double wage in December', 'Not realistic.'],
+      ['Only full-time staff on permanent contracts, kept on all year round', 'Costly in quiet months.'],
+      ['No staff at all in quiet periods, and double wages in December', 'Not realistic.'],
       ['Only unpaid volunteers at the busiest times in December', 'Unreliable.'],
     ], 0)),
     'u2-organisation-management:c5.0': ao(3, mc('A manager compares sales with target and orders extra promotion when sales are 15% below. Which function is this?', [
@@ -209,15 +209,15 @@ export const h2 = {
     ], 0)),
     'u2-organisation-management:c6.0': ao(4, mc('An owner delegates payroll to an untrained assistant who makes errors. Which statement is best justified?', [
       ['Delegation saves time but needs training and checking; the owner remains accountable', 'Correct.'],
-      ['Delegation was wrong in principle, because owners must do all tasks', 'Delegation is useful.'],
-      ['The assistant alone is accountable, since they made the errors', 'Accountability stays with the delegator.'],
+      ['Delegation was wrong in principle, because owners must do all tasks themselves', 'Delegation is useful.'],
+      ['The assistant alone is accountable, since they were the one who made the errors', 'Accountability stays with the delegator.'],
       ['Payroll can never be delegated by a small business at all', 'It can.'],
     ], 0)),
     'u2-organisation-management:c8.0': ao(4, mc('An airline must cut 300 jobs because demand has fallen 25%. Which way of choosing who goes is best justified?', [
       ['Clear criteria such as skills needed and roles no longer required', 'Correct: fair and defensible.'],
-      ['Dismiss the newest staff only, whatever their skills', 'Ignores needs.'],
+      ['Dismiss only the newest staff, whatever their skills or roles', 'Ignores needs.'],
       ['Let the managers choose people they personally dislike', 'Unfair and unlawful.'],
-      ['Ask all staff to resign and then rehire the cheapest', 'Unfair.'],
+      ['Ask all staff to resign and then rehire the cheapest ones', 'Unfair.'],
     ], 0)),
     'u2-organisation-management:c9.0': ao(3, mc('Workers want protection from a planned pay freeze. Which union action is most likely to help?', [
       ['Collective bargaining with management on behalf of all members', 'Correct.'],
@@ -277,15 +277,15 @@ export const h2 = {
     ], 0)),
     'u2-communication:c0.0': ao(3, mc('A new hospital system is not explained to nurses and errors rise. What is the best analysis?', [
       ['Poor communication left nurses unsure of the procedure, so mistakes followed', 'Correct.'],
-      ['The nurses were not skilled enough, so no communication could help', 'Unsupported.'],
+      ['The nurses were not skilled enough, so no communication could have helped', 'Unsupported.'],
       ['Written communication is always worse than verbal for hospitals', 'Not supported.'],
-      ['The system itself must be broken, as all new systems cause errors', 'Not supported.'],
+      ['The system itself must be broken, as all new computer systems cause errors', 'Not supported.'],
     ], 0)),
     'u2-communication:c1.0': ao(4, mc('A manager must tell 300 staff about a safety rule today. Which method is best justified?', [
       ['Email to all, with brief team talks, as it is fast and leaves a record', 'Correct.'],
       ['A note on the noticeboard of one department only', 'Misses most staff.'],
-      ['A letter posted to every employee’s home address', 'Too slow.'],
-      ['Ask each manager to mention it when they next see a worker', 'Unreliable.'],
+      ['A letter posted to every employee’s home address, as it is formal', 'Too slow.'],
+      ['Ask each manager to mention it to workers when they next see them', 'Unreliable.'],
     ], 0)),
     'u2-communication:c2.0': ao(4, mc('Which evaluation best fits using text messages to tell a worker about disciplinary action?', [
       ['Quick, but impersonal and unsuitable for a sensitive matter', 'Correct.'],
@@ -307,14 +307,14 @@ export const h2 = {
     ], 0)),
     'u2-communication:c6.0': ao(4, mc('A business has frequent misunderstandings between head office and branches. Which reform is best justified?', [
       ['A shorter chain of command and a feedback step so branches confirm they understood', 'Correct.'],
-      ['More levels of management, so messages are checked repeatedly', 'Messages become slower and more distorted.'],
-      ['Fewer meetings and no written messages at all', 'Does not solve it.'],
+      ['More levels of management, so that messages are checked several times on the way', 'Messages become slower and more distorted.'],
+      ['Fewer meetings and no written messages at all, so there is less to misread', 'Does not solve it.'],
       ['Close all branches and rely on head office staff', 'Extreme.'],
     ], 0)),
     'u2-communication:c7.0': ao(4, mc('A manager emails complex instructions to 50 staff and receives no replies. Which analysis is best?', [
       ['Email gives a record but no feedback, so understanding is not confirmed', 'Correct.'],
-      ['No replies show that everyone understood and agreed', 'Silence is not confirmation.'],
-      ['Email cannot be used for instructions in any business', 'It can.'],
+      ['No replies show that everyone understood the email and agreed with it', 'Silence is not confirmation.'],
+      ['Email cannot be used to give instructions in any kind of business', 'It can.'],
       ['The staff should be dismissed for not replying', 'Too extreme.'],
     ], 0)),
     'u2-communication:c8.0': ao(3, mc('A small café wants to advertise a daily special to people walking past. Which medium is best justified?', [
@@ -327,14 +327,14 @@ export const h2 = {
     // ---------- Motivation ----------
     'u2-motivation:2': ao(4, mc('Which is the best-supported disadvantage of profit sharing as a motivator?', [
       ['Payouts depend on profit that staff cannot fully control, so the link to effort is weak', 'Correct.'],
-      ['It reduces the profit paid to staff when they make extra effort', 'Not necessarily.'],
+      ['It reduces the share of profit paid to staff whenever they make extra effort', 'Not necessarily.'],
       ['It is illegal for firms that do not pay shareholders dividends', 'Not true.'],
-      ['It is paid every day, so staff stop valuing it over time', 'It is usually annual.'],
+      ['It is paid out every day, so staff soon stop valuing it as a reward', 'It is usually annual.'],
     ], 0)),
     'u2-motivation:4': ao(3, mc('A manager rotates warehouse staff between packing, loading and stock checking. Which is the most significant risk?', [
       ['Staff need extra training and output may dip while they learn the new tasks', 'Correct.'],
-      ['Staff will be given more authority and decision-making power', 'That is job enrichment.'],
-      ['Staff will do the same task more often, and so become bored', 'Rotation is meant to prevent boredom.'],
+      ['Staff will be given more authority and decision-making power than they want', 'That is job enrichment.'],
+      ['Staff will do the same single task more often, and so become bored', 'Rotation is meant to prevent boredom.'],
       ['Staff pay will fall, since the tasks are now less skilled', 'Not implied.'],
     ], 0)),
     'u2-motivation:5': ao(3, mc('Which employee is most likely to be motivated by the chance of promotion?', [
@@ -357,8 +357,8 @@ export const h2 = {
     ], 0)),
     'u2-motivation:c1.0': ao(4, mc('A firm has high absenteeism and 40% labour turnover. Which statement is best justified?', [
       ['Low motivation is probably raising costs through absence and recruitment', 'Correct.'],
-      ['High turnover shows that pay is too high for the work done', 'Not supported.'],
-      ['Absence has no cost, because absent workers are not paid', 'It disrupts work and costs money.'],
+      ['High turnover shows that pay is too high for the work that staff do', 'Not supported.'],
+      ['Absence has no cost to the firm, because absent workers are not paid', 'It disrupts work and costs money.'],
       ['The firm should recruit fewer staff to reduce turnover', 'Not logical.'],
     ], 0)),
     'u2-motivation:c2.0': ao(3, mc('A factory worker has a secure job and good pay but is isolated and has no friends at work. According to Maslow, which need is unmet?', [
@@ -369,14 +369,14 @@ export const h2 = {
     ], 0)),
     'u2-motivation:c3.0': ao(4, mc('A call centre uses strict targets, close supervision and pay per call. Which theorist is it applying, and what is the risk?', [
       ['Taylor; workers may become demotivated by pressure and lack of control', 'Correct.'],
-      ['Herzberg; workers may become bored by too much recognition', 'Herzberg stresses motivators.'],
-      ['Maslow; workers may lose their need for safety and security', 'Not the match.'],
+      ['Herzberg; workers may become bored by receiving too much recognition', 'Herzberg stresses motivators.'],
+      ['Maslow; workers may lose their need for safety and job security', 'Not the match.'],
       ['Mayo; workers may be less keen to work in teams', 'Not the match.'],
     ], 0)),
     'u2-motivation:c4.0': ao(4, mc('A company raises pay 5% but staff still complain of boring work and no recognition. Which analysis fits Herzberg?', [
       ['Pay is a hygiene factor; it removes dissatisfaction but does not motivate by itself', 'Correct.'],
-      ['Pay is a motivator and should motivate the staff for a long time', 'Pay is a hygiene factor.'],
-      ['Recognition is a hygiene factor, so it should not be provided', 'Recognition is a motivator.'],
+      ['Pay is a motivator, so the rise should keep staff motivated for a long time', 'Pay is a hygiene factor.'],
+      ['Recognition is a hygiene factor, so providing more of it will not help', 'Recognition is a motivator.'],
       ['Boring work is a motivator, so it cannot be improved', 'Interesting work is the motivator.'],
     ], 0)),
     'u2-motivation:c6.0': ao(4, mc('A hospital cleaner has done the same task for years and is bored. Which non-financial method is best justified?', [
@@ -393,9 +393,9 @@ export const h2 = {
     ], 0)),
     'u2-motivation:c9.0': ao(4, mc('A firm cannot afford pay rises but needs to improve motivation. Which package is best justified?', [
       ['Training, praise and promotion chances, because they cost little and meet higher needs', 'Correct.'],
-      ['Free cars for senior managers only, since they set the example', 'Costly.'],
+      ['Free cars for senior managers only, since they set the example for others', 'Costly.'],
       ['A pay cut for all staff, to push them to work harder', 'Demotivating.'],
-      ['Stricter rules and closer supervision of every worker', 'Likely to demotivate.'],
+      ['Stricter rules and closer supervision of every worker, to raise output fast', 'Likely to demotivate.'],
     ], 0)),
   },
 

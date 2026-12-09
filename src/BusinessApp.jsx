@@ -10,6 +10,8 @@ import NotesBuilder from './notes/NotesBuilder.jsx';
 import { findTerms } from './data/glossary.js';
 import GlossaryModal from './components/GlossaryModal.jsx';import { units, questionIndex, subQuestionIds } from './data/syllabusData.js';
 import ReviewBanner from './components/ReviewBanner.jsx';
+import PracticePanel from './components/PracticePanel.jsx';
+import { pickPractice, practisedLessons, weakSubs } from './lib/practice.js';
 import { useProgress } from './lib/store.js';
 import { dueIds, SESSION_SIZE } from './lib/srs.js';
 import { checkTotal } from './lib/overview.js';
@@ -78,6 +80,17 @@ export default function BusinessApp({ onHome, deep }) {
     setView({ name: 'drill', ids: [...ids] });
   }, []);
 
+  // Practice on demand: questions only, least-known first, topics mixed.
+  const practise = useCallback((ids, title) => {
+    if (ids.length) setView({ name: 'practice', ids, title, n: Date.now() });
+  }, []);
+  const practiseSub = useCallback((sub) => practise(pickPractice([sub], subQuestionIds, state.srs), `Practice: ${sub.title}`), [practise, state.srs]);
+  const practiseMixed = useCallback(() => practise(pickPractice(practisedLessons(units, state, isSubUnlocked), subQuestionIds, state.srs), 'Mixed practice'), [practise, state, isSubUnlocked]);
+  const practiseWeak = useCallback(() => practise(pickPractice(weakSubs(units, state), subQuestionIds, state.srs), 'Fix weak spots'), [practise, state]);
+  const againMissed = useCallback((ids) => practise(ids, 'Questions you missed'), [practise]);
+  const weakList = weakSubs(units, state);
+  const doneCount = units.reduce((n, u) => n + u.submodules.filter((s) => state.subs?.[s.id]?.done).length, 0);
+
   let body;
   if (view.name === 'lesson') {
     const { unit, sub } = view;
@@ -92,6 +105,7 @@ export default function BusinessApp({ onHome, deep }) {
         items={view.items}
         actions={{ ...baseActions, subId: sub.id }}
         onExit={exit}
+        onPractise={againMissed}
         onNextSub={nextSub ? () => startSub(unit, nextSub) : null}
       />
     );
@@ -105,6 +119,7 @@ export default function BusinessApp({ onHome, deep }) {
         items={view.ids.map(qItem)}
         actions={{ ...baseActions, unitId: view.unit.id }}
         onExit={exit}
+        onPractise={againMissed}
       />
     );
   } else if (view.name === 'exam') {
@@ -123,6 +138,19 @@ export default function BusinessApp({ onHome, deep }) {
     body = <MegaUnit onBack={exit} exams={state.exams} onStart={startMegaExam} />;
   } else if (view.name === 'notes') {
     body = <NotesBuilder title="Business Studies" code="0264" units={units} onBack={exit} findGlossary={findTerms} />;
+  } else if (view.name === 'practice') {
+    body = (
+      <LessonPlayer
+        key={`practice-${view.n}`}
+        mode="practice"
+        title={view.title}
+        badge="Practice"
+        items={view.ids.map(qItem)}
+        actions={baseActions}
+        onExit={exit}
+        onPractise={againMissed}
+      />
+    );
   } else if (view.name === 'review') {
     body = (
       <LessonPlayer
@@ -134,6 +162,7 @@ export default function BusinessApp({ onHome, deep }) {
         items={view.ids.map(qItem)}
         actions={baseActions}
         onExit={exit}
+        onPractise={againMissed}
       />
     );
   } else if (view.name === 'drill') {
@@ -146,6 +175,7 @@ export default function BusinessApp({ onHome, deep }) {
         items={view.ids.map(qItem)}
         actions={baseActions}
         onExit={exit}
+        onPractise={againMissed}
       />
     );
   } else {
@@ -166,6 +196,7 @@ export default function BusinessApp({ onHome, deep }) {
           showUnits
         />
         <ReviewBanner count={due.length} onStart={() => setView({ name: 'review', ids: due.slice(0, SESSION_SIZE) })} />
+        <PracticePanel doneCount={doneCount} weakTitles={weakList.map((s) => s.title)} onMixed={practiseMixed} onWeak={practiseWeak} />
         <div className="mx-auto mt-3 max-w-3xl px-4">
           <button type="button" onClick={openMega} className="card flex w-full items-center gap-3 p-3 text-left transition hover:bg-violet-50 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300" style={{ borderColor: '#7c3aed' }}>
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white" style={{ background: '#7c3aed' }}><FileTextIcon className="h-5 w-5" aria-hidden /></span>
@@ -185,6 +216,7 @@ export default function BusinessApp({ onHome, deep }) {
           onSelectUnit={setActiveUnitId}
           onStartSub={startSub}
           onStartBoss={startBoss}
+          onPractiseSub={practiseSub}
           onStartExam={startExam}
         />
       </>

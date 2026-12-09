@@ -104,3 +104,10 @@ test('a run of answers reads as one line; lessons and later sessions stay separa
   assert.equal(list.length, 3, 'a new session an hour later starts a new line');
   assert.equal(addActivity(Array.from({ length: 30 }, (_, i) => ({ t: i, k: 'exam', id: `p${i}`, pct: 50 })), []).length, 20);
 });
+
+test('structured questions show by title in the activity feed; the set itself is not repeated', async () => {
+  const { activityBetween, describeActivity } = await import('../src/lib/classActivity.js');
+  const ev = activityBetween({ exams: {} }, { exams: { 'p1s-cyclist': 63, 'p1-sq': 63 } }, 1000);
+  assert.equal(ev.length, 1);
+  assert.match(describeActivity(ev[0]), /structured question “A cyclist’s journey”/);
+});

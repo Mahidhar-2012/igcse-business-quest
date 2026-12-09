@@ -1,6 +1,7 @@
 // Pure helpers for the live classroom dashboard (Phase 3). No Firebase, so they are unit tested directly.
 import { summarise, supportFlags } from './insights.js';
 import { SUBJECTS_META } from '../subjects.meta.js';
+import { STRUCTURED_BANK } from '../exam/bank.js';
 
 const TOTAL = Object.fromEntries(SUBJECTS_META.map((s) => [s.id, s.total || 0]));
 
@@ -33,7 +34,8 @@ export function activityBetween(prev, next, now = Date.now()) {
     }
   }
   for (const [id, pct] of Object.entries(next.exams || {})) {
-    if ((prev.exams?.[id] ?? -1) < pct) out.push({ t: now, k: 'exam', id, pct });
+    if (/-sq$/.test(id)) continue; // a structured-question set: the question's own event says which one
+    if ((prev.exams?.[id] ?? -1) < pct) out.push({ t: now, k: 'exam', id, pct, ...(STRUCTURED_BANK[id] ? { title: STRUCTURED_BANK[id].title } : {}) });
   }
   for (const [id, stars] of Object.entries(next.bosses || {})) {
     if ((prev.bosses?.[id] || 0) < stars) out.push({ t: now, k: 'unit', id, stars });
@@ -63,7 +65,7 @@ export const pretty = (id) => String(id).replace(/[-_]+/g, ' ').replace(/\b\w/g,
 /** A plain sentence for one activity event, for the teacher. */
 export function describeActivity(e) {
   if (e.k === 'lesson') return `completed the lesson “${e.title || pretty(e.id)}”${e.stars ? ` (${e.stars}★)` : ''}`;
-  if (e.k === 'exam') return `scored ${e.pct}% on ${pretty(e.id)}`;
+  if (e.k === 'exam') return e.title ? `scored ${e.pct}% on the structured question “${e.title}”` : `scored ${e.pct}% on ${pretty(e.id)}`;
   if (e.k === 'unit') return `finished the unit quiz ${pretty(e.id)} (${e.stars}★)`;
   if (e.k === 'answers') return `answered ${e.n} question${e.n === 1 ? '' : 's'} (${e.right} right first time)`;
   return 'was active';

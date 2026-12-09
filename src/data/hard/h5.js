@@ -37,9 +37,9 @@ export const h5 = {
     ], 0)),
     'u5-finance:c1.0': ao(3, mc('A shop needs $3,000 for stock for a two-week sale and $80,000 for a new building. Which finance fits each need?', [
       ['A short-term overdraft or trade credit for stock; a long-term loan or mortgage for the building', 'Correct.'],
-      ['A long-term mortgage for stock; an overdraft for the building', 'Reversed.'],
+      ['A long-term mortgage for the stock; a short-term overdraft for the new building', 'Reversed.'],
       ['Sale of shares for stock; trade credit for the building', 'Mismatched.'],
-      ['Retained profit for both, since it is the only source that works for all needs', 'Unlikely to cover $80,000.'],
+      ['Retained profit for both needs, since it is the only source that works for every need', 'Unlikely to cover $80,000.'],
     ], 0)),
     'u5-finance:c3.0': ao(4, mc('A sole trader can reinvest $5,000 of profit in the business. Which statement best evaluates retained profit as a source of finance?', [
       ['No interest or repayment and no loss of control, but the amount is limited', 'Correct.'],
@@ -73,9 +73,9 @@ export const h5 = {
     ], 0)),
     'u5-finance:c11.0': ao(4, mc('A start-up raises $50,000 from a venture capitalist for 30% ownership. Which evaluation is best?', [
       ['It brings money and expertise with no repayments, but gives up control and profit share', 'Correct.'],
-      ['It brings money but must be repaid with interest within one year', 'Equity is not repaid.'],
+      ['It brings money, but it must be repaid in full with interest within one year', 'Equity is not repaid.'],
       ['It brings no expertise, but the owner keeps full control and all profit', 'Wrong; ownership is shared.'],
-      ['It is cheaper than any loan, since the investor takes no share of profit', 'The investor takes 30%.'],
+      ['It is cheaper than any loan, since the investor takes no share of future profit', 'The investor takes 30%.'],
     ], 0)),
     'u5-finance:c12.0': ao(3, mc('A farmer receives a $6,000 government grant provided two jobs are created. Which statement best shows an advantage and a limitation?', [
       ['No repayment, but conditions apply and grants are hard to get', 'Correct.'],
@@ -100,8 +100,8 @@ export const h5 = {
     'u5-cash-flow:6': ao(3, mc('A business has an overdraft limit of $5,000 and forecasts a −$7,500 balance. Which conclusion is best justified?', [
       ['It will exceed the limit by $2,500, so it needs more finance or action to cut outflows', 'Correct.'],
       ['It is within the limit, as the overdraft is below $10,000', 'The limit is $5,000.'],
-      ['It will have $2,500 spare, since the limit is greater than the balance', 'Misread the figures.'],
-      ['It will make a $7,500 profit once all customers have paid in full', 'A negative balance is not profit.'],
+      ['It will have $2,500 spare, since the overdraft limit is greater than the balance', 'Misread the figures.'],
+      ['It will make a $7,500 profit once all of its customers have paid in full', 'A negative balance is not profit.'],
     ], 0)),
     'u5-cash-flow:7': ao(3, mc('What does a negative net cash flow in one month mean?', [
       ['More cash left the business than entered it in that month', 'Correct.'],
@@ -136,8 +136,8 @@ export const h5 = {
     'u5-cash-flow:c7.0': ao(4, mc('A firm short of cash delays paying its main supplier and loses a 3% prompt-payment discount. Which statement is best?', [
       ['It helps cash in the short term but loses the discount and may harm the supplier relationship', 'Correct.'],
       ['It has no effect on the firm, since discounts are never worth taking', 'Discounts have value.'],
-      ['It permanently solves the cash shortage, so no other action is needed', 'Temporary.'],
-      ['It guarantees that the supplier will offer better terms next year', 'Unlikely.'],
+      ['It permanently solves the cash shortage, so no other action is needed by the firm', 'Temporary.'],
+      ['It guarantees that the supplier will offer the firm better credit terms next year', 'Unlikely.'],
     ], 0)),
 
     // ---------- Profit and loss ----------
@@ -173,8 +173,8 @@ export const h5 = {
     ], 0)),
     'u5-profit-loss:c1.0': ao(4, mc('Owners of a company usually want profit, not just survival. Which reason is best justified?', [
       ['Profit rewards risk, can be reinvested to grow, and may be paid out as returns', 'Correct.'],
-      ['Profit removes all costs from the business, so it can never fail', 'Costs remain.'],
-      ['Profit is required by law for every company that is formed', 'Not required.'],
+      ['Profit removes all costs from the business, so the business can never fail', 'Costs remain.'],
+      ['Profit is required by law for every company that is formed and registered', 'Not required.'],
       ['Profit makes customers pay a lower price for the same product', 'Not logical.'],
     ], 0)),
 
@@ -205,9 +205,9 @@ export const h5 = {
     ], 0)),
     'u5-financial-position:c0.0': ao(3, mc('A taxi company has 12 cars, $14,000 in the bank, fuel stock worth $3,000 and customers owing $5,000. Which are current assets?', [
       ['The bank balance, fuel stock and the amounts owed by customers', 'Correct.'],
-      ['The 12 cars, the fuel stock and the bank balance', 'The cars are non-current.'],
+      ['The 12 cars, the fuel stock and the bank balance held', 'The cars are non-current.'],
       ['The 12 cars and the amounts owed by customers', 'The cars are non-current.'],
-      ['Only the bank balance, since it is the only cash', 'Stock and receivables are also current.'],
+      ['Only the bank balance, since it is the only cash it has', 'Stock and receivables are also current.'],
     ], 0)),
     'u5-financial-position:c1.0': ao(3, mc('A firm has a 10-year bank loan of $80,000 and owes suppliers $12,000 due next month. Which is a current liability?', [
       ['The $12,000 owed to suppliers', 'Correct: due within a year.'],
@@ -230,16 +230,16 @@ export const h5 = {
       ['Nothing can be said, since a ratio is of no use without a rival’s figures', 'It can still be evaluated.'],
     ], 0)),
     'u5-ratios:5': ao(2, mc('Which ratio would a shareholder most directly use to judge the return on money invested in the business?', [
-      ['Return on capital employed (ROCE)', 'Correct.'],
+      ['Return on capital employed', 'Correct.'],
       ['Current ratio', 'Liquidity.'],
-      ['Acid test ratio', 'Liquidity.'],
+      ['Acid test (quick) ratio', 'Liquidity.'],
       ['Gross profit margin', 'Profitability of sales only.'],
     ], 0)),
     'u5-ratios:6': ao(4, mc('Which is the best-justified limitation of comparing ratios of two firms in different countries?', [
       ['Different accounting rules, inflation and markets can make the comparison misleading', 'Correct.'],
-      ['Ratios are always calculated in a different way in every country', 'Overstated.'],
+      ['Ratios are always calculated in a completely different way in every country', 'Overstated.'],
       ['Ratios cannot be calculated for firms that operate overseas', 'They can.'],
-      ['Foreign firms never publish any accounts, so ratios are impossible', 'Many do.'],
+      ['Foreign firms never publish any of their accounts, so ratios are impossible', 'Many do.'],
     ], 0)),
     'u5-ratios:7': ao(2, mc('Which statement best describes the acid test ratio?', [
       ['A stricter test of liquidity that excludes inventory', 'Correct.'],
@@ -268,8 +268,8 @@ export const h5 = {
     'u5-ratios:c9.0': ao(4, mc('A firm’s ROCE is 8% and the industry average is 14%. Which conclusion is best justified?', [
       ['It suggests weaker profitability than rivals, so it should look for ways to improve', 'Correct.'],
       ['It suggests the firm is the most successful in its industry', 'Below average.'],
-      ['It suggests liquidity is poor, since ROCE measures cash held', 'ROCE is profitability.'],
-      ['It suggests nothing, since averages cannot be compared with one firm', 'Benchmarking is useful.'],
+      ['It suggests liquidity is poor, since ROCE measures the cash a firm holds', 'ROCE is profitability.'],
+      ['It suggests nothing, since an industry average cannot be compared with one firm', 'Benchmarking is useful.'],
     ], 0)),
   },
 

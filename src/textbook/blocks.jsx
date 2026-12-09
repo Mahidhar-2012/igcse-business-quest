@@ -1,6 +1,7 @@
 import { Fragment, Suspense, lazy, useId, useState } from 'react';
 import { Check, X, Lightbulb, TriangleAlert, Compass, Eye } from 'lucide-react';
-import { gradeNumeric } from './check.js';
+import { gradeNumeric, gradeGaps, pointHints } from './check.js';
+import { splitPoint } from '../lib/notes.js';
 
 const Figure = lazy(() => import('../components/Figure.jsx')); // all the lesson diagrams: only loaded when one is shown
 
@@ -32,13 +33,13 @@ function LessonFigure({ fig }) {
 }
 
 const btn = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-b-4 border-slate-200 bg-white px-4 py-2 text-sm font-extrabold text-slate-700 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300';
-const btnMain = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border-b-4 px-5 py-2 text-sm font-extrabold uppercase tracking-wide text-white transition hover:brightness-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-300 disabled:opacity-50';
+const btnMain = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border-b-4 px-5 py-2 text-sm font-extrabold text-white transition hover:brightness-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-300 disabled:opacity-50';
 const mainStyle = { background: 'var(--btn)', borderColor: 'var(--btn-edge)' };
 
 const Panel = ({ title, kicker, children }) => (
   <section aria-label={title} className="card space-y-3 p-4">
-    {kicker && <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">{kicker}</p>}
-    <h3 className="font-display text-lg font-black leading-tight">{title}</h3>
+    {kicker && <p className="text-xs font-extrabold text-slate-500">{kicker}</p>}
+    <h3 className="text-lg font-extrabold leading-tight">{title}</h3>
     {children}
   </section>
 );
@@ -56,9 +57,14 @@ function Callout({ block }) {
   const Icon = c.icon;
   return (
     <aside className={`rounded-2xl border-2 p-4 ${c.box}`}>
-      <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider"><Icon className="h-4 w-4" aria-hidden /> {c.label}</p>
-      <h3 className="mt-1 font-display text-lg font-black leading-tight">{block.title}</h3>
-      <p className="mt-1 leading-relaxed"><Rich text={block.text} /></p>
+      <p className="flex items-center gap-2 text-xs font-extrabold"><Icon className="h-4 w-4" aria-hidden /> {c.label}</p>
+      <h3 className="mt-1 text-lg font-extrabold leading-tight">{block.title}</h3>
+      {(() => {
+        const lines = splitPoint(block.text);
+        return lines.length === 1 ? <p className="mt-1 leading-relaxed"><Rich text={block.text} /></p> : (
+          <ul className="mt-1 list-disc space-y-1 pl-5 leading-relaxed">{lines.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul>
+        );
+      })()}
     </aside>
   );
 }
@@ -66,7 +72,7 @@ function Callout({ block }) {
 function Equation({ block }) {
   return (
     <div role="group" aria-label={`Equation: ${block.say}`} className="rounded-2xl border-2 border-sky-200 bg-sky-50 px-4 py-3 text-center text-sky-900">
-      <p aria-hidden="true" className="font-display text-2xl font-black">{block.tex}</p>
+      <p aria-hidden="true" className="text-2xl font-extrabold">{block.tex}</p>
       {block.note && <p className="mt-1 text-sm font-semibold">{block.note}</p>}
     </div>
   );
@@ -95,9 +101,9 @@ function ProsCons({ block }) {
     <div className="grid gap-3 sm:grid-cols-2">
       {block.options.map((o) => (
         <section key={o.name} aria-label={o.name} className="card space-y-2 p-4">
-          <h3 className="font-display text-lg font-black leading-tight">{o.name}</h3>
-          {o.pros.length > 0 && <div><p className="text-xs font-extrabold uppercase tracking-wider text-emerald-800">{o.proLabel || 'For'}</p><ul className="list-disc space-y-1 pl-5 text-sm font-semibold leading-relaxed">{o.pros.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul></div>}
-          {o.cons.length > 0 && <div><p className="text-xs font-extrabold uppercase tracking-wider text-amber-900">{o.conLabel || 'Against'}</p><ul className="list-disc space-y-1 pl-5 text-sm font-semibold leading-relaxed">{o.cons.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul></div>}
+          <h3 className="text-lg font-extrabold leading-tight">{o.name}</h3>
+          {o.pros.length > 0 && <div><p className="text-xs font-extrabold text-emerald-800">{o.proLabel || 'For'}</p><ul className="list-disc space-y-1 pl-5 text-sm font-semibold leading-relaxed">{o.pros.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul></div>}
+          {o.cons.length > 0 && <div><p className="text-xs font-extrabold text-amber-900">{o.conLabel || 'Against'}</p><ul className="list-disc space-y-1 pl-5 text-sm font-semibold leading-relaxed">{o.cons.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul></div>}
         </section>
       ))}
     </div>
@@ -110,12 +116,12 @@ function Example({ block }) {
       {block.stem && <p className="leading-relaxed"><Rich text={block.stem} /></p>}
       {block.question && <p className="font-bold leading-relaxed"><Rich text={block.question} />{block.marks ? ` [${block.marks} marks]` : ''}</p>}
       <div className="space-y-2 rounded-xl border-2 border-emerald-200 bg-emerald-50 p-3 text-emerald-900">
-        <p className="text-xs font-extrabold uppercase tracking-wider">Model answer</p>
+        <p className="text-xs font-extrabold">Model answer</p>
         {block.answer.map((a, i) => <p key={i} className="leading-relaxed"><Rich text={a} /></p>)}
       </div>
       {block.notes && block.notes.length > 0 && (
         <div className="rounded-xl border-2 border-sky-200 bg-sky-50 p-3 text-sky-900">
-          <p className="text-xs font-extrabold uppercase tracking-wider">Why it earns the marks</p>
+          <p className="text-xs font-extrabold">Why it earns the marks</p>
           <ul className="mt-1 list-disc space-y-1 pl-5 text-sm font-semibold leading-relaxed">{block.notes.map((n, i) => <li key={i}><Rich text={n} /></li>)}</ul>
         </div>
       )}
@@ -137,7 +143,7 @@ function Worked({ block }) {
         <ol className="space-y-3">
           {block.steps.slice(0, shown).map((s, i) => (
             <li key={i} className="rounded-xl border-2 border-slate-200 p-3">
-              <p className="font-bold leading-relaxed"><span className="mr-2 inline-grid h-6 w-6 place-items-center rounded-full bg-slate-200 text-xs font-black text-slate-700">{i + 1}</span><Rich text={s.text} /></p>
+              <p className="font-bold leading-relaxed"><span className="mr-2 inline-grid h-6 w-6 place-items-center rounded-full bg-slate-200 text-xs font-extrabold text-slate-700">{i + 1}</span><Rich text={s.text} /></p>
               <p className="mt-1 pl-8 text-sm leading-relaxed text-slate-600"><b>Why:</b> <Rich text={s.why} /></p>
             </li>
           ))}
@@ -193,7 +199,7 @@ function SliderGraph({ block }) {
       </div>
       <div>
         <label htmlFor={id} className="flex items-baseline justify-between gap-2 text-sm font-extrabold">
-          <span>Speed</span><span className="font-display text-lg font-black">{fmt(v)} m/s</span>
+          <span>Speed</span><span className="text-lg font-extrabold">{fmt(v)} m/s</span>
         </label>
         <input id={id} type="range" min={block.min} max={block.max} step={block.step} value={v} onChange={(e) => { setV(Number(e.target.value)); setVerdict(null); }} className="mt-1 h-11 w-full cursor-pointer accent-orange-600" aria-describedby={`${id}-out`} />
       </div>
@@ -336,6 +342,86 @@ function PracticeNum({ q }) {
   );
 }
 
+function PracticeGap({ q }) {
+  const parts = q.text.split('___');
+  const [typed, setTyped] = useState(() => q.answers.map(() => ''));
+  const [res, setRes] = useState(null);
+  const [open, setOpen] = useState(false);
+  const submit = (e) => { e.preventDefault(); setRes(gradeGaps(q.answers, typed)); };
+  const set = (i, v) => { setTyped((cur) => cur.map((x, j) => (j === i ? v : x))); setRes(null); };
+  const done = res && res.state === 'correct';
+  return (
+    <form onSubmit={submit} className="space-y-3">
+      <p className="text-[1.0625rem] font-semibold leading-[2.4]">
+        {parts.map((t, i) => (
+          <Fragment key={i}>
+            <Rich text={t} />
+            {i < q.answers.length && (
+              <input aria-label={`Gap ${i + 1}`} autoComplete="off" autoCapitalize="off" spellCheck={false} value={typed[i]} onChange={(e) => set(i, e.target.value)}
+                style={{ width: `${Math.max(6, q.answers[i].length + 2)}ch` }}
+                className={`mx-1 inline-block h-9 rounded-lg border-2 border-dashed bg-white px-2 text-center font-bold ${res ? (res.right[i] ? '!border-solid !border-emerald-400 !bg-emerald-50' : '!border-solid !border-amber-400 !bg-amber-50') : 'border-slate-400'}`} />
+            )}
+          </Fragment>
+        ))}
+      </p>
+      <button type="submit" className={btnMain} style={mainStyle}>Check</button>
+      {res && (
+        <p role="status" className={`flex items-start gap-2 rounded-xl border-2 p-3 text-sm font-bold leading-relaxed ${done ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-300 bg-amber-50 text-amber-900'}`}>
+          {done ? <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> : <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />}
+          <span>{res.state === 'empty' ? 'Type a word in each gap first.' : done ? 'All correct.' : `${res.right.filter(Boolean).length} of ${q.answers.length} right. Fix the orange gaps and check again.`}</span>
+        </p>
+      )}
+      {open || done
+        ? <div className="space-y-1 rounded-xl border-2 border-sky-200 bg-sky-50 p-3 text-sm font-semibold leading-relaxed text-sky-900"><p>Answers: <b>{q.answers.join(', ')}</b></p><p><Rich text={q.explain} /></p></div>
+        : <button type="button" className={btn} onClick={() => setOpen(true)}><Eye className="h-4 w-4" aria-hidden /> Show the answers</button>}
+    </form>
+  );
+}
+
+function PracticeWrite({ q }) {
+  const id = useId();
+  const [text, setText] = useState('');
+  const [shown, setShown] = useState(false);
+  const [ticks, setTicks] = useState([]);
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const check = (e) => {
+    e.preventDefault();
+    setTicks(pointHints(q.points, text));
+    setShown(true);
+  };
+  const score = ticks.filter(Boolean).length;
+  return (
+    <form onSubmit={check} className="space-y-3">
+      <div>
+        <label htmlFor={id} className="flex items-center justify-between text-sm font-extrabold"><span>Your answer</span><span className="text-xs font-bold text-slate-500">[{q.marks} mark{q.marks === 1 ? '' : 's'}] · {words} word{words === 1 ? '' : 's'}</span></label>
+        <textarea id={id} rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="Write your answer in full sentences…"
+          className="mt-1 w-full resize-y rounded-xl border-2 border-slate-300 bg-white p-3 text-[1rem] font-semibold leading-relaxed" style={{ backgroundImage: 'repeating-linear-gradient(transparent, transparent 27px, rgba(148,163,184,.35) 27px, rgba(148,163,184,.35) 28px)', backgroundPosition: '0 13px', backgroundAttachment: 'local', lineHeight: '28px' }} />
+      </div>
+      {!shown && <button type="submit" className={btnMain} style={mainStyle} disabled={!text.trim()}>Check my answer</button>}
+      {!shown && !text.trim() && <button type="button" className={`${btn} ml-2`} onClick={() => { setTicks(q.points.map(() => false)); setShown(true); }}><Eye className="h-4 w-4" aria-hidden /> Just show the answer</button>}
+      {shown && (
+        <div className="space-y-3 rounded-xl border-2 border-sky-200 bg-sky-50 p-3 text-sm font-semibold leading-relaxed text-sky-900">
+          <p className="font-extrabold">Mark scheme: tick each point your answer makes</p>
+          <ul className="space-y-1.5">
+            {q.points.map((pt, i) => (
+              <li key={i}>
+                <label className="flex cursor-pointer items-start gap-2">
+                  <input type="checkbox" checked={!!ticks[i]} onChange={() => setTicks((cur) => q.points.map((_, j) => (j === i ? !cur[j] : !!cur[j])))} className="mt-1 h-4 w-4 shrink-0 accent-emerald-600" />
+                  <span><Rich text={pt} /></span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          {text.trim() && <p className="text-xs font-bold text-sky-800">The ticks are a guess from the words you used. Change any that are wrong.</p>}
+          <p className="rounded-lg bg-white/70 p-2 font-extrabold text-slate-800" role="status">Your mark: {score} / {q.marks}</p>
+          <div><p className="font-extrabold">A full-mark answer</p><p className="mt-1"><Rich text={q.model} /></p></div>
+          <button type="button" className={btn} onClick={() => { setShown(false); setTicks([]); }}>Try again</button>
+        </div>
+      )}
+    </form>
+  );
+}
+
 function Explain({ open, onOpen, steps, text }) {
   if (!open) return <button type="button" className={btn} onClick={onOpen}><Eye className="h-4 w-4" aria-hidden /> Show worked solution</button>;
   return (
@@ -346,35 +432,40 @@ function Explain({ open, onOpen, steps, text }) {
   );
 }
 
+const KIND_NAME = { mcq: 'Choose one', num: 'Type the number', gap: 'Type the missing words', write: 'Write your answer' };
+
 function Practice({ block }) {
   return (
     <div className="space-y-4">
       {block.items.map((q, i) => (
-        <section key={q.id} aria-label={`Question ${i + 1}`} className="card space-y-3 p-4">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Question {i + 1} of {block.items.length}</p>
+        <section key={q.id} aria-label={`Question ${(block.first || 0) + i + 1}`} className="card space-y-3 p-4">
+          <p className="text-xs font-extrabold text-slate-500">Question {(block.first || 0) + i + 1} of {block.total || block.items.length} · {KIND_NAME[q.kind] || 'Choose one'}</p>
           <p className="font-bold leading-relaxed"><Rich text={q.q} /></p>
           {q.fig && <LessonFigure fig={q.fig} />}
-          {q.kind === 'mcq' ? <PracticeMcq q={q} /> : <PracticeNum q={q} />}
+          {q.kind === 'mcq' ? <PracticeMcq q={q} /> : q.kind === 'gap' ? <PracticeGap q={q} /> : q.kind === 'write' ? <PracticeWrite q={q} /> : <PracticeNum q={q} />}
         </section>
       ))}
     </div>
   );
 }
 
-function Retrieval({ block }) {
-  const [open, setOpen] = useState({});
+function RecallItem({ p }) {
+  const id = useId();
+  const [text, setText] = useState('');
+  const [open, setOpen] = useState(false);
   return (
-    <ol className="space-y-3">
-      {block.prompts.map((p, i) => (
-        <li key={i} className="card space-y-2 p-4">
-          <p className="font-bold leading-relaxed">{p.q}</p>
-          {open[i]
-            ? <p role="status" className="rounded-xl border-2 border-sky-200 bg-sky-50 p-3 text-sm font-semibold leading-relaxed text-sky-900"><Rich text={p.a} /></p>
-            : <button type="button" className={btn} onClick={() => setOpen((cur) => ({ ...cur, [i]: true }))}><Eye className="h-4 w-4" aria-hidden /> Show answer</button>}
-        </li>
-      ))}
-    </ol>
+    <li className="card space-y-2 p-4">
+      <label htmlFor={id} className="block font-bold leading-relaxed">{p.q}</label>
+      <textarea id={id} rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type it from memory, then compare…" className="w-full resize-y rounded-xl border-2 border-slate-300 bg-white p-3 font-semibold leading-relaxed" />
+      {open
+        ? <p role="status" className="rounded-xl border-2 border-sky-200 bg-sky-50 p-3 text-sm font-semibold leading-relaxed text-sky-900"><Rich text={p.a} /></p>
+        : <button type="button" className={btn} onClick={() => setOpen(true)}><Eye className="h-4 w-4" aria-hidden /> {text.trim() ? 'Compare with the answer' : 'Show answer'}</button>}
+    </li>
   );
+}
+
+function Retrieval({ block }) {
+  return <ol className="space-y-3">{block.prompts.map((p, i) => <RecallItem key={i} p={p} />)}</ol>;
 }
 
 /* ---------- dispatcher ---------- */
@@ -382,10 +473,10 @@ function Retrieval({ block }) {
 export function Block({ block, chapter, figures }) {
   switch (block.type) {
     case 'p': return <p className="text-[1.0625rem] leading-[1.75]"><Rich text={block.text} /></p>;
-    case 'h3': return <h3 className="pt-2 font-display text-xl font-black leading-tight">{block.text}</h3>;
+    case 'h3': return <h3 className="pt-2 text-xl font-extrabold leading-tight">{block.text}</h3>;
     case 'list': {
       const List = block.ordered ? 'ol' : 'ul';
-      return <List className={`${block.ordered ? 'list-decimal' : 'list-disc'} space-y-2 pl-6 text-[1.0625rem] leading-[1.7]`}>{block.items.map((t, i) => <li key={i}><Rich text={t} /></li>)}</List>;
+      return <List start={block.ordered ? block.start : undefined} className={`${block.ordered ? 'list-decimal' : 'list-disc'} space-y-2 pl-6 text-[1.0625rem] leading-[1.7]`}>{block.items.map((t, i) => { const lines = splitPoint(t); return <li key={i}>{lines.length === 1 ? <Rich text={t} /> : <span className="block space-y-1">{lines.map((x, j) => <span key={j} className="block"><Rich text={x} /></span>)}</span>}</li>; })}</List>;
     }
     case 'eq': return <Equation block={block} />;
     case 'callout': return <Callout block={block} />;

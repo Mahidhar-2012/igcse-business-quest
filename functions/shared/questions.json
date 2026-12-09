@@ -1,0 +1,761 @@
+{
+ "p1s-pendulum": {
+  "id": "p1s-pendulum",
+  "lesson": "p1-measure",
+  "title": "Timing a pendulum and adding vectors",
+  "stem": "A student uses a stopwatch to time a pendulum. She times 20 complete oscillations and records a time of 28.6 s.",
+  "parts": [
+   {
+    "label": "(a)",
+    "q": "Calculate the period of the pendulum.",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "A1",
+      "text": "1.43 s",
+      "accept": [
+       "1.4 s"
+      ]
+     }
+    ],
+    "unit": "s"
+   },
+   {
+    "label": "(b)",
+    "q": "Explain why the student timed 20 oscillations instead of one.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "the time for one oscillation is too short to measure accurately",
+      "accept": [
+       "reaction time is large compared with one period"
+      ]
+     },
+     {
+      "code": "B1",
+      "text": "timing many oscillations reduces the (percentage) error caused by reaction time when starting and stopping the stopwatch",
+      "reject": [
+       "to be more accurate (with no reason)"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "q": "Determine the size and direction of the resultant of two forces acting on a box: 6.0 N towards the east and 8.0 N towards the north. Use a calculation or a scale drawing.",
+    "marks": 3,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "Pythagoras: √(6.0² + 8.0²), or an accurate scale drawing"
+     },
+     {
+      "code": "A1",
+      "text": "10 N"
+     },
+     {
+      "code": "B1",
+      "text": "direction 37° east of north",
+      "accept": [
+       "53° north of east",
+       "any angle within ±2° of these, correctly described"
+      ]
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "subject": "physics",
+  "setId": "p1-sq"
+ },
+ "p1s-cyclist": {
+  "id": "p1s-cyclist",
+  "lesson": "p1-motion",
+  "title": "A cyclist’s journey",
+  "stem": "A cyclist starts from rest and accelerates uniformly for 6.0 s until her speed is 9.0 m/s. She then travels at this constant speed for 10 s. Finally she decelerates uniformly and stops after a further 3.0 s.",
+  "parts": [
+   {
+    "label": "(a)",
+    "q": "Calculate her acceleration during the first 6.0 s.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "a = (v − u) ÷ t or 9.0 ÷ 6.0"
+     },
+     {
+      "code": "A1",
+      "text": "1.5 m/s²"
+     }
+    ],
+    "unit": "m/s²"
+   },
+   {
+    "label": "(b)",
+    "q": "Calculate the total distance she travels.",
+    "marks": 3,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "distance = area under the speed–time graph, or one section correct: 27 m, 90 m or 13.5 m"
+     },
+     {
+      "code": "C1",
+      "text": "adds the three sections: 27 + 90 + 13.5"
+     },
+     {
+      "code": "A1",
+      "text": "130.5 m",
+      "accept": [
+       "130 m",
+       "131 m"
+      ]
+     }
+    ],
+    "unit": "m"
+   },
+   {
+    "label": "(c)",
+    "q": "Calculate her average speed for the whole journey.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "average speed = total distance ÷ total time, with total time 19 s"
+     },
+     {
+      "code": "A1",
+      "text": "6.9 m/s",
+      "accept": [
+       "6.87 m/s"
+      ]
+     }
+    ],
+    "unit": "m/s",
+    "ecf": "(b)"
+   },
+   {
+    "label": "(d)",
+    "q": "State how a speed–time graph of the journey would show that her deceleration is greater than her acceleration.",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "the (downward) gradient of the last section is steeper than the gradient of the first section",
+      "reject": [
+       "the line goes down"
+      ]
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "A correct final answer with the correct unit scores all the marks for a calculation, even with no working.",
+  "subject": "physics",
+  "setId": "p1-sq"
+ },
+ "p1s-astronaut": {
+  "id": "p1s-astronaut",
+  "lesson": "p1-mass",
+  "title": "An astronaut on the Moon",
+  "stem": "An astronaut has a mass of 70 kg. The gravitational field strength on the Earth is 9.8 N/kg and on the Moon it is 1.6 N/kg.",
+  "parts": [
+   {
+    "label": "(a)",
+    "q": "State the difference between mass and weight.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "mass is a measure of the quantity of matter in an object",
+      "accept": [
+       "mass is the resistance of an object to a change in its motion"
+      ]
+     },
+     {
+      "code": "B1",
+      "text": "weight is the gravitational force on an object (measured in newtons)",
+      "reject": [
+       "weight is how heavy something is"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "q": "Calculate the weight of the astronaut on the Earth and on the Moon.",
+    "marks": 3,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "W = m g"
+     },
+     {
+      "code": "A1",
+      "text": "on the Earth: 686 N",
+      "accept": [
+       "690 N"
+      ]
+     },
+     {
+      "code": "A1",
+      "text": "on the Moon: 112 N",
+      "accept": [
+       "110 N"
+      ]
+     }
+    ],
+    "unit": "N"
+   },
+   {
+    "label": "(c)",
+    "q": "State the mass of the astronaut on the Moon.",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "70 kg (mass does not change)"
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "A correct final answer with the correct unit scores all the marks for a calculation, even with no working.",
+  "subject": "physics",
+  "setId": "p1-sq"
+ },
+ "p1s-stone": {
+  "id": "p1s-stone",
+  "lesson": "p1-density",
+  "title": "The density of a stone",
+  "stem": "A student wants to find the density of a small, irregularly shaped stone. She has a balance and a measuring cylinder containing water. The mass of the stone is 31.5 g. The water level in the measuring cylinder rises from 40.0 cm³ to 52.5 cm³ when the stone is added.",
+  "parts": [
+   {
+    "label": "(a)",
+    "q": "Describe how the student uses the measuring cylinder to find the volume of the stone.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "reads the volume of the water before adding the stone"
+     },
+     {
+      "code": "B1",
+      "text": "lowers the stone in so it is fully submerged, reads the new volume and subtracts the first reading"
+     },
+     {
+      "code": "B1",
+      "text": "reads the bottom of the meniscus at eye level",
+      "note": "a third acceptable point; the 2 marks can come from any two lines"
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "q": "Calculate the density of the stone.",
+    "marks": 3,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "volume = 52.5 − 40.0 = 12.5 cm³"
+     },
+     {
+      "code": "C1",
+      "text": "ρ = m ÷ V"
+     },
+     {
+      "code": "A1",
+      "text": "2.52 g/cm³",
+      "accept": [
+       "2.5 g/cm³",
+       "2520 kg/m³"
+      ]
+     }
+    ],
+    "unit": "g/cm³"
+   },
+   {
+    "label": "(c)",
+    "q": "State whether the stone floats or sinks in water, and give a reason. The density of water is 1.0 g/cm³.",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "sinks, because its density is greater than the density of water",
+      "note": "both the answer and the reason are needed for the mark"
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "A correct final answer with the correct unit scores all the marks for a calculation, even with no working.",
+  "subject": "physics",
+  "setId": "p1-sq"
+ },
+ "p1s-trolley": {
+  "id": "p1s-trolley",
+  "lesson": "p1-forces",
+  "title": "Forces on a trolley and a skydiver",
+  "stem": "A trolley of mass 2.5 kg is pulled along a horizontal floor by a horizontal force of 12 N. A frictional force of 4.5 N acts on the trolley.",
+  "parts": [
+   {
+    "label": "(a)",
+    "q": "Calculate the resultant force on the trolley.",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "A1",
+      "text": "7.5 N (in the direction of the pull)"
+     }
+    ],
+    "unit": "N"
+   },
+   {
+    "label": "(b)",
+    "q": "Calculate the acceleration of the trolley.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "F = m a or a = F ÷ m"
+     },
+     {
+      "code": "A1",
+      "text": "3.0 m/s²"
+     }
+    ],
+    "unit": "m/s²",
+    "ecf": "(a)"
+   },
+   {
+    "label": "(c)",
+    "q": "State the pulling force needed for the trolley to move at a constant speed, and explain your answer.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "4.5 N"
+     },
+     {
+      "code": "B1",
+      "text": "the resultant force is zero (the forces are balanced), so there is no acceleration"
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "q": "Describe and explain the motion of a skydiver from the moment she jumps from a plane until she reaches terminal velocity.",
+    "marks": 4,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "at first the only (main) force is her weight, so she accelerates (at about 9.8 m/s²)"
+     },
+     {
+      "code": "B1",
+      "text": "as her speed increases, air resistance (drag) increases"
+     },
+     {
+      "code": "B1",
+      "text": "the resultant force decreases, so her acceleration decreases"
+     },
+     {
+      "code": "B1",
+      "text": "when air resistance equals her weight the resultant force is zero and she falls at constant (terminal) velocity"
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "subject": "physics",
+  "setId": "p1-sq"
+ },
+ "p1s-beam": {
+  "id": "p1s-beam",
+  "lesson": "p1-moments",
+  "title": "Balancing a see-saw",
+  "stem": "A uniform see-saw is pivoted at its centre. A child of weight 400 N sits 1.5 m to the left of the pivot.",
+  "parts": [
+   {
+    "label": "(a)",
+    "q": "State the principle of moments.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "for an object in equilibrium"
+     },
+     {
+      "code": "B1",
+      "text": "the sum of the clockwise moments about a point equals the sum of the anticlockwise moments about the same point"
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "q": "Calculate how far from the pivot a child of weight 600 N must sit to balance the see-saw, and state on which side.",
+    "marks": 3,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "moment = force × perpendicular distance from the pivot"
+     },
+     {
+      "code": "C1",
+      "text": "400 × 1.5 = 600 × d"
+     },
+     {
+      "code": "A1",
+      "text": "1.0 m to the right of the pivot",
+      "note": "the side is needed for this mark"
+     }
+    ],
+    "unit": "m"
+   },
+   {
+    "label": "(c)",
+    "q": "State the other condition, apart from the principle of moments, for the see-saw to be in equilibrium.",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "there is no resultant force (the forces are balanced)"
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "A correct final answer with the correct unit scores all the marks for a calculation, even with no working.",
+  "subject": "physics",
+  "setId": "p1-sq"
+ },
+ "p1s-collision": {
+  "id": "p1s-collision",
+  "lesson": "p1-momentum",
+  "title": "A collision between two trolleys",
+  "stem": "Trolley A, of mass 0.80 kg, moves at 3.0 m/s towards trolley B, of mass 0.40 kg, which is at rest. The trolleys collide and stick together.",
+  "parts": [
+   {
+    "label": "(a)",
+    "q": "Calculate the momentum of trolley A before the collision.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "p = m v"
+     },
+     {
+      "code": "A1",
+      "text": "2.4 kg m/s",
+      "accept": [
+       "2.4 N s"
+      ]
+     }
+    ],
+    "unit": "kg m/s"
+   },
+   {
+    "label": "(b)",
+    "q": "Calculate the speed of the trolleys just after the collision.",
+    "marks": 3,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "momentum is conserved: total momentum after = 2.4 kg m/s"
+     },
+     {
+      "code": "C1",
+      "text": "2.4 = (0.80 + 0.40) × v"
+     },
+     {
+      "code": "A1",
+      "text": "2.0 m/s"
+     }
+    ],
+    "unit": "m/s",
+    "ecf": "(a)"
+   },
+   {
+    "label": "(c)",
+    "q": "Calculate the impulse on trolley B during the collision.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "impulse = change in momentum = 0.40 × 2.0"
+     },
+     {
+      "code": "A1",
+      "text": "0.80 N s",
+      "accept": [
+       "0.80 kg m/s"
+      ]
+     }
+    ],
+    "unit": "N s",
+    "ecf": "(b)"
+   },
+   {
+    "label": "(d)",
+    "q": "Explain how the crumple zone of a car reduces the force on the passengers in a crash.",
+    "marks": 3,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "the crumple zone increases the time taken for the car (and passengers) to stop"
+     },
+     {
+      "code": "B1",
+      "text": "the change in momentum is the same"
+     },
+     {
+      "code": "B1",
+      "text": "force = change in momentum ÷ time (rate of change of momentum), so the force is smaller"
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "A correct final answer with the correct unit scores all the marks for a calculation, even with no working.",
+  "subject": "physics",
+  "setId": "p1-sq"
+ },
+ "p1s-ball": {
+  "id": "p1s-ball",
+  "lesson": "p1-energy",
+  "title": "A falling ball",
+  "stem": "A ball of mass 0.20 kg is lifted 1.8 m above the ground and then dropped. Air resistance can be ignored.",
+  "parts": [
+   {
+    "label": "(a)",
+    "q": "Calculate the gravitational potential energy gained by the ball when it is lifted.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "ΔEp = m g Δh"
+     },
+     {
+      "code": "A1",
+      "text": "3.5 J",
+      "accept": [
+       "3.53 J"
+      ]
+     }
+    ],
+    "unit": "J"
+   },
+   {
+    "label": "(b)",
+    "q": "Calculate the speed of the ball just before it hits the ground.",
+    "marks": 3,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "kinetic energy gained = potential energy lost"
+     },
+     {
+      "code": "C1",
+      "text": "½ × 0.20 × v² = 3.5 (or 3.53)"
+     },
+     {
+      "code": "A1",
+      "text": "5.9 m/s",
+      "accept": [
+       "5.94 m/s",
+       "6.0 m/s"
+      ]
+     }
+    ],
+    "unit": "m/s",
+    "ecf": "(a)"
+   },
+   {
+    "label": "(c)",
+    "q": "Explain why, after bouncing, the ball rises to a height of only 1.2 m and not 1.8 m.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "during the bounce some energy is transferred to the thermal (internal) store of the ball and ground, or as sound"
+     },
+     {
+      "code": "B1",
+      "text": "so less energy is transferred back to the kinetic and then gravitational potential store",
+      "accept": [
+       "energy is conserved but some is dissipated"
+      ]
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "A correct final answer with the correct unit scores all the marks for a calculation, even with no working.",
+  "subject": "physics",
+  "setId": "p1-sq"
+ },
+ "p1s-motor": {
+  "id": "p1s-motor",
+  "lesson": "p1-resources",
+  "title": "Efficiency of an electric motor",
+  "stem": "An electric motor lifts a load of weight 50 N through a height of 3.0 m in 4.0 s. The electrical power input to the motor is 60 W.",
+  "parts": [
+   {
+    "label": "(a)",
+    "q": "Calculate the useful work done on the load.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "W = F d"
+     },
+     {
+      "code": "A1",
+      "text": "150 J"
+     }
+    ],
+    "unit": "J"
+   },
+   {
+    "label": "(b)",
+    "q": "Calculate the useful power output of the motor.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "P = W ÷ t"
+     },
+     {
+      "code": "A1",
+      "text": "37.5 W",
+      "accept": [
+       "38 W"
+      ]
+     }
+    ],
+    "unit": "W",
+    "ecf": "(a)"
+   },
+   {
+    "label": "(c)",
+    "q": "Calculate the efficiency of the motor.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "efficiency = useful power output ÷ total power input (× 100%)"
+     },
+     {
+      "code": "A1",
+      "text": "63%",
+      "accept": [
+       "62.5%",
+       "0.63",
+       "0.625"
+      ]
+     }
+    ],
+    "ecf": "(b)"
+   },
+   {
+    "label": "(d)",
+    "q": "State one advantage and one disadvantage of generating electricity using wind turbines.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "advantage: renewable, or no fuel cost, or no carbon dioxide released while generating"
+     },
+     {
+      "code": "B1",
+      "text": "disadvantage: output depends on the wind (unreliable), or noise, or visual impact, or needs a large area"
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "A correct final answer with the correct unit scores all the marks for a calculation, even with no working.",
+  "subject": "physics",
+  "setId": "p1-sq"
+ },
+ "p1s-diver": {
+  "id": "p1s-diver",
+  "lesson": "p1-pressure",
+  "title": "Pressure on a diver and on a floor",
+  "stem": "A diver swims 12 m below the surface of the sea. The density of sea water is 1030 kg/m³ and atmospheric pressure is 1.0 × 10⁵ Pa.",
+  "parts": [
+   {
+    "label": "(a)",
+    "q": "Calculate the pressure caused by the water at a depth of 12 m.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "Δp = ρ g Δh"
+     },
+     {
+      "code": "A1",
+      "text": "1.2 × 10⁵ Pa",
+      "accept": [
+       "121 000 Pa",
+       "1.21 × 10⁵ Pa"
+      ]
+     }
+    ],
+    "unit": "Pa"
+   },
+   {
+    "label": "(b)",
+    "q": "Calculate the total pressure on the diver.",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "A1",
+      "text": "2.2 × 10⁵ Pa (water pressure + atmospheric pressure)"
+     }
+    ],
+    "unit": "Pa",
+    "ecf": "(a)"
+   },
+   {
+    "label": "(c)",
+    "q": "Calculate the pressure exerted on a floor by a box of weight 900 N whose base has an area of 0.50 m².",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "C1",
+      "text": "p = F ÷ A"
+     },
+     {
+      "code": "A1",
+      "text": "1800 Pa",
+      "accept": [
+       "1800 N/m²"
+      ]
+     }
+    ],
+    "unit": "Pa"
+   },
+   {
+    "label": "(d)",
+    "q": "Explain why a sharp knife cuts more easily than a blunt knife.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "the sharp edge has a smaller area in contact"
+     },
+     {
+      "code": "B1",
+      "text": "for the same force, the pressure is greater"
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "A correct final answer with the correct unit scores all the marks for a calculation, even with no working.",
+  "subject": "physics",
+  "setId": "p1-sq"
+ }
+}

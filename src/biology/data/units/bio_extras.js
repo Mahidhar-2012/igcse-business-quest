@@ -47,9 +47,9 @@ export const extras = {
       'Pregnancy test and contraception ideas: high **progesterone** keeps the uterus lining; stopping **FSH** release prevents eggs from maturing.',
     ], mc('Which organ makes FSH and LH?', [
       ['The pituitary gland', 'Correct.'],
-      ['The ovaries', 'The ovaries make oestrogen and progesterone.'],
-      ['The testes', 'The testes make testosterone.'],
-      ['The pancreas', 'The pancreas makes insulin and glucagon.'],
+      ['The ovary walls', 'The ovaries make oestrogen and progesterone.'],
+      ['The hypothalamus', 'The testes make testosterone.'],
+      ['The adrenal gland', 'The pancreas makes insulin and glucagon.'],
     ], 0)),
   ],
 };

@@ -30,7 +30,7 @@ export default function GlossaryModal({ onClose }) {
       >
         <div className="flex items-center gap-3 border-b-2 border-slate-100 p-5">
           <BookText className="h-6 w-6 text-amber-500" aria-hidden />
-          <h2 id="glossary-title" className="flex-1 text-xl font-black">Key terms <span className="text-slate-500">({glossary.length})</span></h2>
+          <h2 id="glossary-title" className="flex-1 text-xl font-extrabold">Key terms <span className="text-slate-500">({glossary.length})</span></h2>
           <button type="button" onClick={onClose} aria-label="Close glossary" className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300">
             <X className="h-5 w-5" />
           </button>
@@ -50,7 +50,7 @@ export default function GlossaryModal({ onClose }) {
           {list.length === 0 && <p className="text-center font-bold text-slate-500">No matching terms.</p>}
           {list.map((g) => (
             <div key={g.term}>
-              <dt className="font-black">{g.term}</dt>
+              <dt className="font-extrabold">{g.term}</dt>
               <dd className="text-sm font-semibold text-slate-600">{g.def}</dd>
             </div>
           ))}

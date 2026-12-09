@@ -44,8 +44,8 @@ export const h3 = {
     ], 0)),
     'u3-market:c1.0': ao(4, mc('A town’s population is ageing and a budget supermarket opens nearby. What is the most likely consequence for a local grocer?', [
       ['Spending patterns shift to different products and prices, so its range may need to change', 'Correct.'],
-      ['Demand stays exactly the same, because customers rarely change shops', 'Market changes affect demand.'],
-      ['The grocer’s costs fall, because rivals will pay some of its expenses', 'Not logical.'],
+      ['Demand stays exactly the same, because customers rarely change where they shop', 'Market changes affect demand.'],
+      ['The grocer’s costs fall, because the new rival will share some of its expenses', 'Not logical.'],
       ['The grocer can raise prices safely, because older customers dislike discounts', 'Unlikely.'],
     ], 0)),
     'u3-market:c4.0': ao(4, mc('A watch brand sells 5,000 watches a year at $4,000 to rich customers; a mass brand sells 500,000 at $40. Which comparison is best?', [
@@ -204,8 +204,8 @@ export const h3 = {
     ], 0)),
     'u3-product-price:c10.0': ao(4, mc('A firm spends $100,000 on a new-use version of an old product and expects $400,000 extra sales over three years. Which evaluation is best?', [
       ['It looks worthwhile if the sales forecast is reliable and costs are controlled', 'Correct.'],
-      ['It is certain to make a profit, since forecasts are always accurate', 'Not certain.'],
-      ['It cannot be worthwhile, since sales are lower than the total cost', 'Compare sales with all costs, not only this cost.'],
+      ['It is certain to make a profit, since sales forecasts are always accurate', 'Not certain.'],
+      ['It cannot be worthwhile, since the extra sales are lower than the total cost', 'Compare sales with all costs, not only this cost.'],
       ['It is irrelevant, because extension strategies never raise sales', 'They can.'],
     ], 0)),
     'u3-product-price:c11.0': ao(4, mc('A company uses penetration pricing for six months, then raises prices. What is the main risk?', [
@@ -254,8 +254,8 @@ export const h3 = {
     ], 0)),
     'u3-place-promotion:c3.0': ao(4, mc('A café gives a free coffee after nine purchases. Which statement best evaluates the scheme?', [
       ['It encourages repeat visits and gives customer data, but the free coffee costs money', 'Correct.'],
-      ['It guarantees profit because every customer buys exactly nine coffees', 'No guarantee.'],
-      ['It cannot affect sales, since customers never respond to free offers', 'It can.'],
+      ['It guarantees a profit, because every customer buys exactly nine coffees each', 'No guarantee.'],
+      ['It cannot affect sales, since customers never respond to any free offers at all', 'It can.'],
       ['It reduces the cost of coffee, since the beans are given by customers', 'Not logical.'],
     ], 0)),
     'u3-place-promotion:c4.0': ao(4, mc('A firm with $500 must reach students at a nearby university. Which advertising is best justified?', [
@@ -272,8 +272,8 @@ export const h3 = {
     ], 0)),
     'u3-place-promotion:c7.0': ao(4, mc('A producer sells direct online and handles delivery itself, but delivery costs are cutting its margin. Which statement is best?', [
       ['Direct selling keeps the middleman’s profit, but the firm takes on delivery costs and risk', 'Correct.'],
-      ['Direct selling removes all costs, because customers pay for delivery fully', 'Not true.'],
-      ['Direct selling is always more expensive than selling through a retailer', 'Not always.'],
+      ['Direct selling removes all of its costs, because customers pay the full delivery charge', 'Not true.'],
+      ['Direct selling is always more expensive than selling through a retailer or wholesaler', 'Not always.'],
       ['Direct selling makes the firm’s brand less well known to customers', 'Not necessarily.'],
     ], 0)),
     'u3-place-promotion:c8.0': ao(4, mc('A bakery offers 50% off in January, sales jump, then return to normal in February. Which analysis is best?', [
@@ -352,8 +352,8 @@ export const h3 = {
     ], 0)),
     'u3-strategy-legal:c6.0': ao(3, mc('A cosmetics firm claims “Proven to remove wrinkles in 7 days” with no evidence. What does consumer-protection law require?', [
       ['Customers are protected from false claims, so the firm must be able to prove them', 'Correct.'],
-      ['Customers must test every product before they are allowed to buy it', 'Not required.'],
-      ['Firms may say anything in adverts as long as their prices are fair', 'False claims are not allowed.'],
+      ['Customers must test every product themselves before they are allowed to buy it', 'Not required.'],
+      ['Firms may say anything they like in adverts, as long as their prices are fair', 'False claims are not allowed.'],
       ['Firms must lower their prices whenever they make a claim in an advert', 'Not required.'],
     ], 0)),
   },

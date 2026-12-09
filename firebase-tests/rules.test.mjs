@@ -467,3 +467,44 @@ test('no new work can be set in an archived classroom', async () => {
   await env.withSecurityRulesDisabled((ctx) => updateDoc(doc(ctx.firestore(), 'classrooms/r1'), { archived: true }));
   await assertFails(setWork(tphys(), 'r1', 'a1'));
 });
+
+// ---- photo and AI marking -------------------------------------------------------------------------------------
+const MARKING = { uid: 's1', questionId: 'p1s-cyclist', subject: 'physics', status: 'marked', result: { got: 4, total: 8 } };
+const seedMarking = () => env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'classrooms/r1'), { ...ROOM, joinCode: 'ABCD234', createdAt: Timestamp.now() });
+  await setDoc(doc(db, 'users/s1/markings/m1'), MARKING);
+  await setDoc(doc(db, 'classrooms/r1/markings/m1'), { ...MARKING, classroomId: 'r1' });
+  await setDoc(doc(db, 'markUsage/s1_2026-12-08'), { count: 3 });
+});
+
+test('markings are written only by the server; a student reads their own and the teacher reads the classroom copy', async () => {
+  await teachers();
+  await seedMarking();
+  await assertSucceeds(getDoc(doc(as('s1'), 'users/s1/markings/m1')));
+  await assertFails(getDoc(doc(as('s2'), 'users/s1/markings/m1')));
+  await assertFails(getDoc(doc(tphys(), 'users/s1/markings/m1')), 'the teacher reads the classroom copy, not the private one');
+  await assertSucceeds(getDoc(doc(tphys(), 'classrooms/r1/markings/m1')));
+  await assertSucceeds(getDoc(doc(as('s1'), 'classrooms/r1/markings/m1')));
+  await assertFails(getDoc(doc(as('s2'), 'classrooms/r1/markings/m1')));
+  await assertFails(getDoc(doc(tsouth(), 'classrooms/r1/markings/m1')));
+  await assertFails(setDoc(doc(as('s1'), 'users/s1/markings/m2'), MARKING), 'nobody creates a marking from the app');
+  await assertFails(setDoc(doc(tphys(), 'classrooms/r1/markings/m2'), MARKING));
+  await assertFails(updateDoc(doc(tphys(), 'classrooms/r1/markings/m1'), { status: 'approved' }), 'approval goes through the server');
+  await assertFails(getDoc(doc(as('s1'), 'markUsage/s1_2026-12-08')), 'the daily cap is invisible and untouchable');
+  await assertFails(setDoc(doc(as('s1'), 'markUsage/s1_2026-12-08'), { count: 0 }));
+});
+
+test('a student can only flag a part as misread, and cannot change their marks', async () => {
+  await teachers();
+  await seedMarking();
+  const s1 = as('s1');
+  const ref = doc(s1, 'users/s1/markings/m1');
+  await assertSucceeds(updateDoc(ref, { dispute: { part: '(b)', text: 'I wrote 130 m, not 13 m', at: serverTimestamp() } }));
+  await assertFails(updateDoc(ref, { 'result.got': 8 }));
+  await assertFails(updateDoc(ref, { status: 'approved' }));
+  await assertFails(updateDoc(ref, { dispute: { part: '(b)', text: 'x'.repeat(501), at: serverTimestamp() } }));
+  await assertFails(updateDoc(ref, { dispute: { part: '(b)', text: 'ok', at: serverTimestamp(), got: 3 } }));
+  await assertFails(updateDoc(doc(as('s2'), 'users/s1/markings/m1'), { dispute: { part: '(a)', text: 'no', at: serverTimestamp() } }));
+  await assertFails(deleteDoc(ref));
+});

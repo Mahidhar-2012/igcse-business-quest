@@ -13,7 +13,7 @@ import { SubjectBadge } from '../hub/parts.jsx';
 function SignedOut() {
   return (
     <div className="card mt-4 space-y-3 p-5">
-      <h2 className="flex items-center gap-2 font-display text-xl font-black"><School className="h-6 w-6 text-brand-dark" aria-hidden /> My Classrooms</h2>
+      <h2 className="flex items-center gap-2 text-xl font-extrabold"><School className="h-6 w-6 text-brand-dark" aria-hidden /> My Classrooms</h2>
       <p className="text-sm font-semibold text-slate-500">Every lesson, quiz and note in the app works without an account. Sign in to also:</p>
       <ul className="list-disc space-y-1 pl-5 text-sm font-semibold text-slate-600">
         <li>join your teacher's classroom with a class code</li>
@@ -49,7 +49,7 @@ function JoinForm({ onJoined }) {
   };
   return (
     <form onSubmit={submit} className="card space-y-2 p-4">
-      <h2 className="font-display text-lg font-black">Join a classroom</h2>
+      <h2 className="text-lg font-extrabold">Join a classroom</h2>
       <div className="flex gap-2">
         <input
           value={code}
@@ -58,7 +58,7 @@ function JoinForm({ onJoined }) {
           aria-label="Class code"
           autoComplete="off"
           spellCheck={false}
-          className="min-w-0 flex-1 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 font-mono text-lg font-black uppercase tracking-widest outline-none focus:border-brand"
+          className="min-w-0 flex-1 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 font-mono text-lg font-extrabold outline-none focus:border-brand"
         />
         <button type="submit" disabled={busy || code.length !== 7} className="btn btn-green"><LogIn className="h-4 w-4" aria-hidden /> {busy ? 'Joining…' : 'Join'}</button>
       </div>
@@ -90,11 +90,12 @@ function Assignments({ room, subject }) {
   }, [room.id]);
   const today = dayKey();
   const progress = subject ? readProgress(subject.storageKey) : null;
-  const link = (i) => (DIRECT.has(room.subject) ? `${subject.hash}/go:${i.k}:${i.id}` : subject.hash);
+  // The classroom and assignment ride along so work marked from a photo goes to this teacher for approval.
+  const link = (i, a) => (DIRECT.has(room.subject) ? `${subject.hash}/go:${i.k}:${i.id}:${room.id}:${a.id}` : subject.hash);
 
   return (
     <section className="card p-4">
-      <h3 className="mb-2 flex items-center gap-2 font-display text-lg font-black"><ClipboardList className="h-5 w-5" aria-hidden /> Assignments</h3>
+      <h3 className="mb-2 flex items-center gap-2 text-lg font-extrabold"><ClipboardList className="h-5 w-5" aria-hidden /> Assignments</h3>
       <ErrorNote>{err}</ErrorNote>
       {!list && !err ? <Spinner /> : list?.length ? (
         <ul className="space-y-3">
@@ -107,7 +108,7 @@ function Assignments({ room, subject }) {
                     <p className="font-extrabold leading-tight">{a.title}</p>
                     <p className={`text-xs font-bold ${st.overdue ? 'text-rose-700' : 'text-slate-500'}`}>{dueLabel(a.due, today)}{st.overdue ? ' · not finished' : ''}</p>
                   </div>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-black ${st.complete ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}`}>{st.complete ? 'Done' : `${st.done}/${st.total}`}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${st.complete ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}`}>{st.complete ? 'Done' : `${st.done}/${st.total}`}</span>
                 </div>
                 {a.note && <p className="mt-1 text-sm font-semibold text-slate-600">{a.note}</p>}
                 <ul className="mt-2 space-y-1">
@@ -119,7 +120,7 @@ function Assignments({ room, subject }) {
                         {done ? <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-label="Done" /> : <Circle className="h-4 w-4 shrink-0 text-slate-300" aria-label="Not done" />}
                         <Icon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
                         <span className={`min-w-0 flex-1 truncate ${done ? 'text-slate-500' : ''}`}>{i.title}</span>
-                        {!done && subject && <a href={link(i)} className="text-xs font-extrabold text-brand-dark hover:underline">Start</a>}
+                        {!done && subject && <a href={link(i, a)} className="text-xs font-extrabold text-brand-dark hover:underline">Start</a>}
                       </li>
                     );
                   })}
@@ -161,7 +162,7 @@ function Classroom({ id }) {
           <section className="card flex items-start gap-3 p-5">
             {s && <SubjectBadge subject={s} size={56} />}
             <div className="min-w-0 flex-1">
-              <h2 className="font-display text-2xl font-black leading-tight">{r.name}</h2>
+              <h2 className="text-2xl font-extrabold leading-tight">{r.name}</h2>
               <p className="text-sm font-semibold text-slate-500">{s?.title} · {r.teacherName}</p>
               <p className="text-xs font-semibold text-slate-500">{[r.grade && `Grade ${r.grade}`, r.section && `Section ${r.section}`, r.academicYear].filter(Boolean).join(' · ')}</p>
               {r.archived && <p className="mt-1 text-xs font-bold text-amber-700">Your teacher has archived this classroom.</p>}
@@ -183,7 +184,7 @@ function MyClassrooms() {
     <div className="mt-4 space-y-4">
       <JoinForm onJoined={(id) => { window.location.hash = `#/classes/${id}`; }} />
       <section>
-        <h2 className="mb-2 font-display text-lg font-black">My Classrooms</h2>
+        <h2 className="mb-2 text-lg font-extrabold">My Classrooms</h2>
         <ErrorNote onRetry={rooms.reload}>{rooms.error}</ErrorNote>
         {rooms.loading && !rooms.data ? <Spinner /> : rooms.data?.length ? (
           <ul className="space-y-2">

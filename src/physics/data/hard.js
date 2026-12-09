@@ -161,10 +161,10 @@ export const hard = {
       ['They are far apart and slide past one another', 'Liquid particles are close.'],
     ], 0)),
     'p2-particles:c1.0': mc('What is the main difference between boiling and evaporation?', [
-      ['Boiling happens throughout the liquid at one temperature; evaporation happens at the surface at any temperature', 'Correct.'],
-      ['Boiling happens only at the surface; evaporation happens throughout the liquid', 'Reversed.'],
-      ['Boiling needs energy to be supplied; evaporation does not need energy', 'Both need energy.'],
-      ['Boiling cools the liquid; evaporation does not change its temperature', 'Evaporation cools.'],
+      ['Boiling happens throughout the liquid at one temperature; evaporation only at the surface, at any temperature', 'Correct.'],
+      ['Boiling happens only at the surface; evaporation happens throughout the liquid at any temperature', 'Reversed.'],
+      ['Boiling needs energy to be supplied to the liquid; evaporation does not need any energy at all', 'Both need energy.'],
+      ['Boiling cools the remaining liquid; evaporation does not change the temperature of the liquid', 'Evaporation cools.'],
     ], 0),
     'p2-particles:c2.0': mc('Why does the pressure of a fixed volume of gas rise when its temperature rises?', [
       ['Particles move faster and hit the walls harder and more often', 'Correct.'],
@@ -186,9 +186,9 @@ export const hard = {
     ], 0),
     'p2-thermal:c1.0': mc('Which change makes a liquid-in-glass thermometer more sensitive?', [
       ['A narrower tube, so the liquid rises further for the same temperature rise', 'Correct.'],
-      ['A wider tube, so the liquid can expand more easily inside it', 'A wider tube gives a smaller rise.'],
-      ['A thicker glass bulb, so the thermometer is stronger', 'Does not affect sensitivity.'],
-      ['A smaller bulb, so less liquid has to warm up', 'Less liquid gives less expansion.'],
+      ['A wider tube, so that the liquid can expand more easily up inside it', 'A wider tube gives a smaller rise.'],
+      ['A thicker glass bulb, so that the thermometer is stronger and lasts longer', 'Does not affect sensitivity.'],
+      ['A smaller bulb, so that less liquid has to warm up before it expands', 'Less liquid gives less expansion.'],
     ], 0),
     'p2-thermal:c3.0': mc('A student wants to find the specific heat capacity c of a metal block with a heater. Which set of measurements is needed?', [
       ['Mass, temperature rise, and energy supplied (power and time)', 'Correct: c = E ÷ (m Δθ).'],
@@ -252,9 +252,9 @@ export const hard = {
     ], 0),
     'p2-transfer:c7.0': mc('Why does a car radiator have many thin metal fins?', [
       ['They give a large surface area so energy transfers to the air faster', 'Correct.'],
-      ['They give a small surface area so that less energy is lost', 'A radiator should lose energy.'],
-      ['They stop air passing through so the water stays hot', 'It should lose energy.'],
-      ['They store thermal energy so the engine never overheats', 'They transfer energy away.'],
+      ['They give a small surface area, so that less energy is lost to the air', 'A radiator should lose energy.'],
+      ['They stop air passing through, so the water inside stays hot for longer', 'It should lose energy.'],
+      ['They store thermal energy, so the engine never gets the chance to overheat', 'They transfer energy away.'],
     ], 0),
 
     // ---------- 3 Waves ----------
@@ -459,16 +459,16 @@ export const hard = {
       ['It cannot hold charge because it is metal', 'An isolated metal sphere can hold charge.'],
     ], 0),
     'p4-elecq:c4.0': fig({ svg: 'ivGraphs' }, mc('Which component has a current–voltage graph that is a straight line through the origin?', [
-      ['A fixed resistor at constant temperature', 'Correct: ohmic.'],
-      ['A filament lamp', 'The curve flattens.'],
-      ['A diode', 'It conducts in only one direction.'],
-      ['A thermistor', 'Not a straight line.'],
+      ['A resistor kept at a fixed temperature', 'Correct: ohmic.'],
+      ['A filament lamp at any current used', 'The curve flattens.'],
+      ['A diode connected in forward bias', 'It conducts in only one direction.'],
+      ['A thermistor as it slowly warms up', 'Not a straight line.'],
     ], 0)),
     'p4-elecq:c6.0': mc('Why does copper conduct electricity but plastic does not?', [
       ['Copper has free electrons that can move; plastic’s electrons are held in place', 'Correct.'],
-      ['Copper has free ions that can move; plastic has no ions', 'Metals conduct by electrons.'],
-      ['Copper has more protons than plastic atoms', 'Not the reason.'],
-      ['Copper atoms are larger than plastic atoms so electrons escape', 'Size is not the reason.'],
+      ['Copper has free ions that can move; plastic has no ions that can move', 'Metals conduct by electrons.'],
+      ['Copper atoms have more protons in the nucleus than plastic atoms do', 'Not the reason.'],
+      ['Copper atoms are larger than plastic atoms, so their electrons escape', 'Size is not the reason.'],
     ], 0),
     'p4-elecq:c7.0': fig({ svg: 'electricFields' }, mc('Which way do electric field lines point between a positive plate and a negative plate?', [
       ['From the positive plate to the negative plate', 'Correct.'],
@@ -520,9 +520,9 @@ export const hard = {
     ], 0),
     'p4-safety:c1.0': mc('Why is the fuse placed in the live wire?', [
       ['So that when it blows, the appliance is disconnected from the high voltage', 'Correct.'],
-      ['So that the neutral wire is not damaged when a fault happens', 'Not the reason.'],
-      ['So that the earth wire carries the fault current away', 'The earth is separate.'],
-      ['So that the current is reduced to a safe value for the user', 'A fuse breaks the circuit, not reduces current.'],
+      ['So that the neutral wire is not damaged by overheating when a fault happens', 'Not the reason.'],
+      ['So that the earth wire, not the live wire, carries the fault current away', 'The earth is separate.'],
+      ['So that the current is always reduced to a safe value for the user to touch', 'A fuse breaks the circuit, not reduces current.'],
     ], 0),
     'p4-safety:c3.0': mc('Why must a switch be connected to the live wire?', [
       ['So that when it is off, the appliance is disconnected from the high p.d.', 'Correct.'],
@@ -532,9 +532,9 @@ export const hard = {
     ], 0),
     'p4-safety:c4.0': mc('Why does a metal-cased kettle need an earth wire?', [
       ['If the live wire touches the case, current flows to earth and blows the fuse', 'Correct.'],
-      ['It stops static charge building up on the kettle’s metal case', 'Not the main reason.'],
-      ['It allows the neutral wire to carry a larger current safely', 'Not the reason.'],
-      ['It makes the kettle heat up faster by increasing the current', 'No effect on heating.'],
+      ['It stops static charge building up on the kettle’s metal case when it is used', 'Not the main reason.'],
+      ['It allows the neutral wire to carry a much larger current safely to the socket', 'Not the reason.'],
+      ['It makes the kettle heat up faster by increasing the current in the element', 'No effect on heating.'],
     ], 0),
     'p4-safety:c5.0': mc('A 920 W heater is plugged into the 230 V mains. Which fuse is most suitable?', [
       ['5 A', 'Correct: I = 920 ÷ 230 = 4 A, so the next fuse above is 5 A.'],
@@ -568,9 +568,9 @@ export const hard = {
     ], 0),
     'p4-em:c5.0': mc('Why are power lines run at very high voltage?', [
       ['The current is lower, so less energy is wasted as heat in the cables', 'Correct.'],
-      ['The current is higher, so energy reaches homes more quickly', 'Higher voltage means lower current.'],
-      ['The resistance of the cables is lower at a high voltage', 'Resistance is unchanged.'],
-      ['The power is greater, so more energy reaches the customers', 'Power is the same.'],
+      ['The current is higher, so the energy reaches people’s homes more quickly', 'Higher voltage means lower current.'],
+      ['The resistance of the cables is much lower when the voltage is high', 'Resistance is unchanged.'],
+      ['The power is greater, so much more energy reaches the customers', 'Power is the same.'],
     ], 0),
     'p4-em:c6.0': mc('A magnet is pushed N pole first towards a coil. The induced current makes the nearer end of the coil…', [
       ['A north pole, which repels the magnet', 'Correct: Lenz’s law opposes the change.'],
@@ -579,9 +579,9 @@ export const hard = {
       ['A south pole, which repels the magnet', 'Unlike poles attract.'],
     ], 0),
     'p4-em:c7.0': mc('The current in a wire in a magnetic field is reversed and the field is also reversed. What happens to the force?', [
-      ['It stays in the same direction', 'Correct: two reversals cancel.'],
+      ['It acts the same way', 'Correct: two reversals cancel.'],
       ['It reverses direction', 'Only one reversal would do that.'],
-      ['It becomes zero', 'The force remains.'],
+      ['It falls to zero', 'The force remains.'],
       ['It doubles in size', 'Direction is the issue, not size.'],
     ], 0),
     'p4-em:c8.0': fig({ svg: 'acGraph' }, mc('When is the e.m.f. from a simple a.c. generator zero?', [
@@ -677,10 +677,10 @@ export const hard = {
       ['β, γ, α', 'The un-deflected beam is γ.'],
     ], 0),
     'p5-radioactivity:c8.0': mc('Why are alpha particles more ionising than beta particles?', [
-      ['They have a greater charge and a larger mass, so they transfer energy over a short distance', 'Correct.'],
-      ['They travel faster than beta particles, so they transfer more energy', 'Beta particles are faster.'],
-      ['They have a smaller charge, so they pass atoms more slowly', 'The charge is greater.'],
-      ['They have a smaller mass, so they cause more collisions', 'The mass is larger.'],
+      ['They have more charge and more mass, so they lose their energy over a short distance', 'Correct.'],
+      ['They travel faster than beta particles, so they transfer more energy to each atom', 'Beta particles are faster.'],
+      ['They have a smaller charge, so they pass the atoms more slowly and collide more', 'The charge is greater.'],
+      ['They have a smaller mass, so they cause many more collisions with atoms on the way', 'The mass is larger.'],
     ], 0),
     'p5-radioactivity:c10.0': mc('Which radiation is best for monitoring the thickness of aluminium foil on a production line?', [
       ['Beta, since it is partly absorbed and so shows changes in thickness', 'Correct.'],

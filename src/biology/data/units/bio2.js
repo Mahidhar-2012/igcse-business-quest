@@ -178,8 +178,8 @@ export const b62 = withPractice(lesson('b6-leaf', 'Leaf structure', '6.2', [
   ], mc('Why are there air spaces between the cells in the spongy mesophyll?', [
     ['They allow gases to diffuse quickly to and from the cells', 'Correct.'],
     ['They store water for the cells to use in the dark', 'Not their function.'],
-    ['They allow the cells to move to catch more light', 'Cells do not move.'],
-    ['They hold chloroplasts in the correct position', 'Chloroplasts are inside the cells.'],
+    ['They allow the cells to move about to catch more light', 'Cells do not move.'],
+    ['They hold the chloroplasts in the best position for light', 'Chloroplasts are inside the cells.'],
   ], 0)),
 ]),
   short('Describe two ways in which a leaf is adapted for photosynthesis.', { kind: 'Exam question', command: 'Describe', points: ['Large surface area absorbs more light', 'Thin, so gases diffuse a short distance and light reaches the cells', 'Many chloroplasts in the palisade layer (or stomata allow gas entry)'], model: 'A leaf has a large surface area to absorb light and is thin so that carbon dioxide has a short distance to diffuse and light reaches all cells. The palisade layer contains many chloroplasts.' }),

@@ -45,7 +45,7 @@ const fb = () => {
   if (!cloudEnabled) return Promise.resolve(null);
   fbPromise ||= Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/firestore')]).then(([app, A, F]) => {
     const firebaseApp = app.initializeApp(CONFIG);
-    const c = { auth: A.getAuth(firebaseApp), db: F.getFirestore(firebaseApp), A, F };
+    const c = { app: firebaseApp, auth: A.getAuth(firebaseApp), db: F.getFirestore(firebaseApp), A, F };
     // Local testing only (npm run build with VITE_FIREBASE_EMULATOR=1): use the Firebase emulators on this computer.
     if (env.VITE_FIREBASE_EMULATOR === '1') {
       A.connectAuthEmulator(c.auth, 'http://127.0.0.1:9099', { disableWarnings: true });
@@ -56,7 +56,7 @@ const fb = () => {
   });
   return fbPromise;
 };
-/** Firebase handles ({ auth, db, A: firebase/auth, F: firebase/firestore }), or null when no project is configured. */
+/** Firebase handles ({ app, auth, db, A: firebase/auth, F: firebase/firestore }), or null when no project is configured. */
 export const getClient = () => fb();
 
 function onAuthChange(u) {

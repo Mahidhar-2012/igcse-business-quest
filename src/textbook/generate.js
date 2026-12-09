@@ -5,8 +5,9 @@
 // worked examples, and the byte's test questions (turned into practice and recall prompts). What does NOT exist
 // in these chapters: the longer connected explanations of a hand-written chapter.
 
-const KEEP_PRACTICE = 8;
-const KEEP_RECALL = 4;
+// A textbook teaches first: a short self-check after each section, and the full question bank stays in the lessons.
+const KEEP_PRACTICE = 3;
+const KEEP_RECALL = 2;
 
 const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const rng = (seed) => () => {
@@ -46,6 +47,15 @@ function toPractice(q, id) {
     const options = ['true', 'false', 'depends'].map((k) => ({ text: labels[k], correct: k === q.answer, feedback: k === q.answer ? `Right. ${q.explain || ''}`.trim() : `Not quite. ${q.explain || ''}`.trim() }));
     return { id, kind: 'mcq', q: q.q, options, explain: q.explain || `The answer is: ${labels[q.answer]}.`, ...fig };
   }
+  // gap-fill: the student types each missing word
+  if (q.type === 'cloze' && typeof q.text === 'string' && list(q.answers).length && q.text.split('___').length - 1 === list(q.answers).length) {
+    const lead = /^(fill in|complete)/i.test(q.q) ? 'Type the missing words.' : q.q;
+    return { id, kind: 'gap', q: lead, text: q.text, answers: list(q.answers).map(String), explain: q.explain || 'Read the completed sentence.', ...fig };
+  }
+  // written answer: the student types it, then compares with the mark scheme
+  if (q.type === 'short' && q.model && list(q.points).length) {
+    return { id, kind: 'write', q: q.q, marks: list(q.points).length, points: list(q.points).map(String), model: String(q.model), explain: 'Tick each mark point your answer makes.', ...fig };
+  }
   return null;
 }
 
@@ -53,6 +63,34 @@ function toRecall(q) {
   if (q?.type !== 'short' || !q.model) return null;
   const pts = list(q.points).length ? ` Mark points: ${list(q.points).map(plain).join('; ')}.` : '';
   return { q: plain(q.q), a: `${q.model}${pts}` };
+}
+
+/** A short mix for each section: one written answer, one typed answer (gap-fill or calculation), then choice questions. */
+function pickChecks(pool, id) {
+  const tries = [
+    (t) => t.type === 'short',
+    (t) => t.type === 'cloze' || t.type === 'calc',
+    (t) => t.type === 'mcq' || t.type === 'tfd',
+  ];
+  const picked = [];
+  const used = new Set();
+  const take = (want) => {
+    // spread across the section: start the search from a different place for each slot
+    const start = Math.floor((picked.length * pool.length) / KEEP_PRACTICE);
+    for (let k = 0; k < pool.length; k++) {
+      const i = (start + k) % pool.length;
+      if (used.has(i) || !want(pool[i])) continue;
+      const p = toPractice(pool[i], `${id}-q${picked.length + 1}`);
+      if (p) { used.add(i); picked.push(p); return true; }
+    }
+    return false;
+  };
+  tries.forEach((want) => take(want));
+  // fill any empty slot: typed questions first, choice questions last
+  while (picked.length < KEEP_PRACTICE && (take(tries[1]) || take(tries[0]) || take(tries[2]))) { /* keep filling */ }
+  const recall = [];
+  pool.forEach((t, i) => { if (!used.has(i) && recall.length < KEEP_RECALL) { const r = toRecall(t); if (r) recall.push(r); } });
+  return { practice: picked, recall };
 }
 
 /* ---------- cards -> blocks ---------- */
@@ -99,19 +137,15 @@ function lessonSection(lesson, usedIds) {
   const micro = list(lesson.microConcept).map(String).filter(Boolean);
   if (micro.length) blocks.push({ type: 'callout', kind: 'key', title: 'In short', text: micro.join(' ') });
 
-  const practice = [];
-  const recall = [];
+  const pool = [];
   for (const card of lesson.cards || []) {
     blocks.push(...cardBlocks(card));
-    for (const t of card.tests || []) {
-      const p = practice.length < KEEP_PRACTICE ? toPractice(t, `${id}-q${practice.length + 1}`) : null;
-      if (p) { practice.push(p); continue; }
-      const r = recall.length < KEEP_RECALL ? toRecall(t) : null;
-      if (r) recall.push(r);
-    }
+    pool.push(...(card.tests || []));
   }
-  if (practice.length) blocks.push({ type: 'h3', text: 'Check yourself' }, { type: 'practice', items: practice });
-  if (recall.length) blocks.push({ type: 'h3', text: 'Recall' }, { type: 'retrieval', prompts: recall });
+  pool.push(...list(lesson.challenges)); // the lesson's exam-style questions (written answers, gap-fills)
+  const { practice, recall } = pickChecks(pool, id);
+  if (practice.length) blocks.push({ type: 'h3', text: 'Quick check' }, { type: 'practice', items: practice });
+  if (recall.length) blocks.push({ type: 'h3', text: 'Write it from memory' }, { type: 'retrieval', prompts: recall });
   return { id, title: lesson.title, covers: [], blocks };
 }
 

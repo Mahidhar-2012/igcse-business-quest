@@ -36,7 +36,7 @@ function Reader({ section, lesson, done, onFinish, onExit, onNext }) {
         </div>
         <span className="text-sm font-extrabold text-slate-500">{i + 1}/{total}</span>
       </div>
-      <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-slate-500">{section.title} · {lesson.title}</p>
+      <p className="mb-2 text-xs font-extrabold text-slate-500">{section.title} · {lesson.title}</p>
       <main className="flex-1" key={`${lesson.id}-${i}`}>
         <EnglishCard card={lesson.cards[i]} no={i + 1} of={total} />
       </main>
@@ -73,17 +73,17 @@ function WritingList({ scores, onPick, onExit }) {
       <header className="sticky top-0 z-30 border-b-2 border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2.5">
           <button type="button" onClick={onExit} aria-label="Back to English" className="icon-btn"><LayoutGrid className="h-5 w-5" /></button>
-          <span className="text-lg font-black text-sky-700">Writing practice</span>
+          <span className="text-lg font-extrabold text-sky-700">Writing practice</span>
         </div>
       </header>
       <main id="main" tabIndex={-1} className="mx-auto max-w-5xl space-y-6 px-4 py-6 outline-none">
         <section className="rounded-3xl border-2 border-sky-200 bg-sky-50 p-5">
-          <h1 className="text-2xl font-black">Writing practice (Paper 1)</h1>
+          <h1 className="text-2xl font-extrabold">Writing practice (Paper 1)</h1>
           <p className="mt-1 text-sm font-semibold text-slate-600">Pick a task, write your answer in the box, then mark it yourself on the Content and Language bands and compare it with an A* model answer. Each task is marked out of {WRITING_MAX}.</p>
         </section>
         {WRITING_GROUPS.map((g) => (
           <section key={g.key} aria-labelledby={`w-${g.key}`}>
-            <h2 id={`w-${g.key}`} className="mb-3 flex items-center gap-2 text-xl font-black"><span className="text-2xl" aria-hidden>{g.emoji}</span> {g.label} · Exercise {g.ex} <span className="text-sm font-bold text-slate-500">({g.tasks.length})</span></h2>
+            <h2 id={`w-${g.key}`} className="mb-3 flex items-center gap-2 text-xl font-extrabold"><span className="text-2xl" aria-hidden>{g.emoji}</span> {g.label} · Exercise {g.ex} <span className="text-sm font-bold text-slate-500">({g.tasks.length})</span></h2>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.tasks.map((t) => {
                 const best = scores[t.id];
@@ -91,7 +91,7 @@ function WritingList({ scores, onPick, onExit }) {
                   <li key={t.id}>
                     <button type="button" onClick={() => onPick(t)} className="card flex w-full items-center gap-3 p-4 text-left transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300">
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-700" aria-hidden><PenLine className="h-5 w-5" /></span>
-                      <span className="min-w-0 flex-1"><span className="block truncate font-black leading-tight">{t.title}</span><span className="text-xs font-bold text-slate-500">{g.label} · model {t.modelWords} words</span></span>
+                      <span className="min-w-0 flex-1"><span className="block truncate font-extrabold leading-tight">{t.title}</span><span className="text-xs font-bold text-slate-500">{g.label} · model {t.modelWords} words</span></span>
                       {best > 0 && <span className="shrink-0 text-xs font-extrabold text-sky-600">{best}/{WRITING_MAX}</span>}
                     </button>
                   </li>
@@ -152,7 +152,7 @@ export default function EnglishApp({ onHome, deep }) {
           <button type="button" onClick={onHome} aria-label="Back to all subjects" title="All subjects" className="icon-btn">
             <LayoutGrid className="h-5 w-5" />
           </button>
-          <span className="text-lg font-black text-sky-700">English ESL Notes</span>
+          <span className="text-lg font-extrabold text-sky-700">English ESL Notes</span>
           <span className="ml-auto text-sm font-extrabold text-slate-500">{done.length}/{total} lessons read · {pct}%</span>
           <button type="button" aria-label="Writing practice" title="Writing practice" onClick={() => setWrite('list')} className="icon-btn !text-sky-600 hover:!bg-sky-50">
             <PenLine className="h-5 w-5" />
@@ -174,7 +174,7 @@ export default function EnglishApp({ onHome, deep }) {
 
       <main id="main" tabIndex={-1} className="mx-auto max-w-5xl space-y-8 px-4 py-6 outline-none">
         <section className="rounded-3xl border-2 border-sky-200 bg-sky-50 p-5">
-          <h1 className="text-2xl font-black">English as a Second Language (0510 / 0511)</h1>
+          <h1 className="text-2xl font-extrabold">English as a Second Language (0510 / 0511)</h1>
           <p className="mt-1 text-sm font-semibold text-slate-600">
             Byte-sized notes for every writing task: email, review, report, essay and article. Read a lesson, then try the task on paper. No quizzes here, only notes and model answers.
           </p>
@@ -186,7 +186,7 @@ export default function EnglishApp({ onHome, deep }) {
         <button type="button" onClick={() => setWrite('list')} className="card flex w-full items-center gap-4 p-4 text-left transition hover:bg-sky-50 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300" style={{ borderColor: '#0ea5e9' }}>
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sky-500 text-white" aria-hidden><PenLine className="h-6 w-6" /></span>
           <span className="min-w-0 flex-1">
-            <span className="block font-black leading-tight">Writing practice (mock papers)</span>
+            <span className="block font-extrabold leading-tight">Writing practice (mock papers)</span>
             <span className="block text-sm font-semibold text-slate-500">Write an email or Exercise 6 task, mark it yourself on Content and Language, then compare with an A* model answer.</span>
           </span>
           <ChevronRight className="h-5 w-5 shrink-0 text-slate-400" aria-hidden />
@@ -200,7 +200,7 @@ export default function EnglishApp({ onHome, deep }) {
               <div className="mb-3 flex items-center gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-2xl text-2xl text-white" style={{ background: color }} aria-hidden>{s.emoji}</span>
                 <div className="flex-1">
-                  <h2 id={`h-${s.id}`} className="text-xl font-black leading-tight">{s.title}</h2>
+                  <h2 id={`h-${s.id}`} className="text-xl font-extrabold leading-tight">{s.title}</h2>
                   <p className="text-sm font-semibold text-slate-500">{s.blurb}</p>
                 </div>
                 <span className="text-sm font-extrabold text-slate-500">{doneIn}/{s.lessons.length}</span>
@@ -217,7 +217,7 @@ export default function EnglishApp({ onHome, deep }) {
                       >
                         <span className="text-3xl" aria-hidden>{l.emoji}</span>
                         <span className="flex-1">
-                          <span className="block font-black leading-tight">{l.title}</span>
+                          <span className="block font-extrabold leading-tight">{l.title}</span>
                           <span className="text-xs font-bold text-slate-500">{l.cards.length} bytes</span>
                         </span>
                         {isDone && <CheckCircle2 className="h-6 w-6 text-brand" aria-label="Read" />}

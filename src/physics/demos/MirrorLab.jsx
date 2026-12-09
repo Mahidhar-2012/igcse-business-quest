@@ -190,11 +190,11 @@ export default function MirrorLab({ onBack }) {
     <main className="mx-auto max-w-3xl px-4 pb-24 pt-4">
       <div className="mb-3 flex items-center gap-2">
         <button type="button" onClick={onBack} className="icon-btn" aria-label="Back to demos"><ArrowLeft className="h-5 w-5" /></button>
-        <h1 className="text-xl font-black text-slate-800">Curved mirrors — live ray diagram</h1>
+        <h1 className="text-xl font-extrabold text-slate-800">Curved mirrors — live ray diagram</h1>
         <button type="button" onClick={reset} className="icon-btn ml-auto" aria-label="Reset demo" title="Reset"><RotateCcw className="h-5 w-5" /></button>
       </div>
       <p className="mb-3 text-sm font-semibold text-slate-500">
-        Drag the <span className="font-black text-blue-600">object</span> (or use the sliders) to move it to different places. The reflected rays and the image update live. P = pole, F = focal point, C = centre of curvature.
+        Drag the <span className="font-extrabold text-blue-600">object</span> (or use the sliders) to move it to different places. The reflected rays and the image update live. P = pole, F = focal point, C = centre of curvature.
       </p>
 
       <div className="overflow-hidden rounded-2xl border-2 border-slate-200 shadow-sm" style={{ background: '#ffffff' }}>
@@ -239,7 +239,7 @@ export default function MirrorLab({ onBack }) {
 
       {/* nature readout */}
       <div className={`mt-3 rounded-2xl border-2 p-3 ${g.noImage ? 'border-amber-200 bg-amber-50' : g.real ? 'border-emerald-200 bg-emerald-50' : 'border-violet-200 bg-violet-50'}`}>
-        <p className="text-base font-black text-slate-800">{nature}</p>
+        <p className="text-base font-extrabold text-slate-800">{nature}</p>
         {!g.noImage && (
           <p className="mt-1 text-sm font-semibold text-slate-600">
             Object distance u = {r1(u)} cm · image distance v = {r1(g.v)} cm {g.real ? '(in front)' : '(behind the mirror)'} · magnification m = {r1(g.m)}
@@ -255,7 +255,7 @@ export default function MirrorLab({ onBack }) {
               key={t}
               type="button"
               onClick={() => setType(t)}
-              className={`flex-1 rounded-xl border-2 px-3 py-2 text-sm font-black capitalize transition ${type === t ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}
+              className={`flex-1 rounded-xl border-2 px-3 py-2 text-sm font-extrabold capitalize transition ${type === t ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}
             >
               {t} mirror
             </button>
@@ -263,11 +263,11 @@ export default function MirrorLab({ onBack }) {
         </div>
 
         <label className="block">
-          <span className="text-xs font-extrabold uppercase tracking-wide text-slate-500">Object distance · u = {r1(u)} cm</span>
+          <span className="text-xs font-extrabold text-slate-500">Object distance · u = {r1(u)} cm</span>
           <input type="range" min="1.5" max="30" step="0.5" value={u} onChange={(e) => setU(+e.target.value)} className="mt-1 w-full accent-blue-600" />
         </label>
         <label className="block">
-          <span className="text-xs font-extrabold uppercase tracking-wide text-slate-500">Focal length · f = {r1(f)} cm (so C is at {r1(2 * f)} cm)</span>
+          <span className="text-xs font-extrabold text-slate-500">Focal length · f = {r1(f)} cm (so C is at {r1(2 * f)} cm)</span>
           <input type="range" min="4" max="13" step="0.5" value={f} onChange={(e) => setF(+e.target.value)} className="mt-1 w-full accent-indigo-600" />
         </label>
 

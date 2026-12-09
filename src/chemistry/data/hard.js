@@ -47,9 +47,9 @@ export const hard = {
     // ---------- Topic 2: atoms and bonding ----------
     'c2-substances:c0.0': mc('Which of these is a compound?', [
       ['Carbon dioxide', 'Correct: two elements chemically bonded.'],
-      ['Diamond', 'An element: carbon only.'],
+      ['Graphite powder', 'An element: carbon only.'],
       ['Air', 'A mixture of gases.'],
-      ['Brass', 'An alloy, which is a mixture of metals.'],
+      ['Brass alloy', 'An alloy, which is a mixture of metals.'],
     ], 0),
     'c2-substances:c1.0': mc('Iron filings and sulfur powder are stirred together. Which statement about the result is correct?', [
       ['It is a mixture, so a magnet can still separate the iron', 'Correct.'],
@@ -119,8 +119,8 @@ export const hard = {
     ], 0)),
     'c2-covalent:c1.0': mc('Which molecule contains a double bond between the central atom and each outer atom?', [
       ['Carbon dioxide, CO₂', 'Correct: O=C=O.'],
-      ['Methane, CH₄', 'Four single bonds.'],
-      ['Water, H₂O', 'Two single bonds.'],
+      ['Tetrachloromethane, CCl₄', 'Four single bonds.'],
+      ['Hydrogen sulfide, H₂S', 'Two single bonds.'],
       ['Ammonia, NH₃', 'Three single bonds.'],
     ], 0),
     'c2-covalent:c2.0': mc('Methane has a boiling point of −162 °C. Which statement explains this?', [
@@ -131,8 +131,8 @@ export const hard = {
     ], 0),
     'c2-giant:c0.0': fig({ svg: 'giantStructures' }, mc('Why does diamond have a very high melting point and is very hard?', [
       ['Each carbon atom is held to four others by strong covalent bonds in a giant lattice', 'Correct.'],
-      ['Each carbon atom is held to three others by strong bonds in layers', 'That is graphite.'],
-      ['Positive carbon ions are held in a lattice by delocalised electrons', 'That is metallic bonding.'],
+      ['Each carbon atom is held to three others by strong covalent bonds in flat layers', 'That is graphite.'],
+      ['Positive carbon ions are held in a giant lattice by a sea of delocalised electrons', 'That is metallic bonding.'],
       ['Strong forces between small molecules of carbon hold them in place', 'Diamond is not simple molecular.'],
     ], 0)),
     'c2-giant:c1.0': mc('Why can graphite be used as an electrode?', [
@@ -307,9 +307,9 @@ export const hard = {
     ], 0),
     'c6-equilibrium:c4.0': mc('Which catalyst is used in the Contact process?', [
       ['Vanadium(V) oxide', 'Correct.'],
-      ['Iron', 'The Haber process.'],
+      ['Finely divided iron', 'The Haber process.'],
       ['Nickel', 'Used in hydrogenation.'],
-      ['Platinum', 'Used in catalytic converters.'],
+      ['Platinum–rhodium', 'Used in catalytic converters.'],
     ], 0),
     'c6-redox:c0.0': mc('In Mg + Cu²⁺ → Mg²⁺ + Cu, which species is oxidised and why?', [
       ['Magnesium, because it loses electrons', 'Correct.'],
@@ -395,8 +395,8 @@ export const hard = {
     ], 0),
     'c8-group1:c1.0': mc('Which metal reacts most vigorously with water?', [
       ['Potassium', 'Correct: the most reactive in Group I.'],
-      ['Lithium', 'The least reactive in the group.'],
-      ['Sodium', 'Reactive, but less than potassium.'],
+      ['Magnesium', 'Reacts only very slowly with cold water.'],
+      ['Strontium', 'Group II: reactive, but less than potassium.'],
       ['Calcium', 'Group II, less reactive than potassium.'],
     ], 0),
     'c8-group7:c0.0': mc('What is the physical state of bromine at room temperature?', [
@@ -557,9 +557,9 @@ export const hard = {
     ], 0),
     'c11-naming:c0.0': mc('What is the name of the compound with the formula CH₃CH₂CH₂OH?', [
       ['Propan-1-ol (propanol)', 'Correct: three carbons and an –OH group.'],
-      ['Propanoic acid', 'That would contain –COOH.'],
-      ['Propene', 'No double bond.'],
-      ['Ethanol', 'Only two carbons.'],
+      ['Propanoic acid (C3)', 'That would contain –COOH.'],
+      ['Propanal (an aldehyde)', 'An aldehyde has –CHO, not –OH.'],
+      ['Propan-2-ol', 'The –OH would be on the middle carbon.'],
     ], 0),
     'c11-fuels:c0.0': mc('What is the main component of natural gas?', [
       ['Methane', 'Correct.'],

@@ -51,8 +51,8 @@ export const hard = {
     ], 0),
     'e1-ppc:c0.0': fig({ svg: 'ppc' }, mc('A country is at point B, inside its PPC. Which statement is correct?', [
       ['Some resources are unemployed or used inefficiently, so more could be produced', 'Correct.'],
-      ['It is producing as much as possible, using every resource fully', 'That describes a point on the curve.'],
-      ['It has too few resources to move to any point on the curve', 'It can move to the curve without more resources.'],
+      ['It is producing as much as possible, using every one of its resources fully', 'That describes a point on the curve.'],
+      ['It has too few resources to move to any point on the curve, even in the long run', 'It can move to the curve without more resources.'],
       ['It has achieved growth because it is producing less of both goods', 'Producing less is not growth.'],
     ], 0)),
     'e1-ppc:c1.0': mc('An economy on its PPC produces 100 cars and 40 tonnes of food. It moves to 110 cars and 30 tonnes of food. What is the opportunity cost of the extra 10 cars?', [
@@ -95,9 +95,9 @@ export const hard = {
     ], 0)),
     'e2-supply:c0.0': mc('Why does a supply curve slope upwards?', [
       ['A higher price makes it profitable to supply more, and may cover rising costs', 'Correct.'],
-      ['A higher price makes consumers want to buy a larger quantity', 'That would be demand.'],
+      ['A higher price makes consumers want to buy a larger quantity from each firm', 'That would be demand.'],
       ['A higher price makes the costs of production fall for every firm', 'Costs are not caused by price.'],
-      ['A higher price makes the government increase the quantity supplied', 'Firms respond to prices.'],
+      ['A higher price makes the government increase the quantity that firms supply', 'Firms respond to prices.'],
     ], 0),
     'e2-supply:c1.0': mc('The price of wheat rises and farmers supply more. How is this described?', [
       ['An extension of supply (movement along the curve)', 'Correct.'],
@@ -167,9 +167,9 @@ export const hard = {
     ], 0),
     'e2-system:c0.0': mc('Which is a weakness of a market economic system?', [
       ['Goods that cannot be charged for, such as street lighting, may not be provided', 'Correct: the market fails to provide public goods.'],
-      ['Producers have an incentive to respond quickly to changes in demand', 'A strength.'],
+      ['Producers have a strong incentive to respond quickly to changes in consumer demand', 'A strength.'],
       ['Competition between firms often keeps prices low and quality high', 'A strength.'],
-      ['Consumers are able to choose from a wide range of goods', 'A strength.'],
+      ['Consumers are able to choose from a wide range of goods made by many producers', 'A strength.'],
     ], 0),
     'e2-failure:c0.0': mc('A factory pollutes a river and local fishermen lose income. The loss to the fishermen is…', [
       ['An external cost, because it falls on third parties', 'Correct.'],
@@ -235,9 +235,9 @@ export const hard = {
     ], 0),
     'e3-workers:c0.0': mc('Why do heart surgeons usually earn more than shop assistants?', [
       ['Few people have the skills and qualifications, so the supply of labour is small', 'Correct.'],
-      ['Surgeons work more hours than shop assistants in a typical week', 'Not the reason.'],
+      ['Surgeons work more hours than shop assistants in a typical week, so earn more', 'Not the reason.'],
       ['Shops do not need assistants, so the demand for them is zero', 'Demand is not zero; supply is large.'],
-      ['The government fixes every surgeon’s pay above the market rate', 'Not the usual cause.'],
+      ['The government fixes every surgeon’s pay well above the market rate of pay', 'Not the usual cause.'],
     ], 0),
     'e3-workers:c1.0': fig({ svg: 'labourMarket' }, mc('A minimum wage is set above the equilibrium wage. What is the most likely result?', [
       ['Some workers lose jobs, as the quantity of labour demanded falls', 'Correct.'],
@@ -271,8 +271,8 @@ export const hard = {
     ], 0),
     'e3-costs:c1.0': fig({ svg: 'atcCurve' }, mc('Which statement best explains the shape of a short-run average total cost curve?', [
       ['It falls as fixed costs are spread over more units, then rises as diseconomies appear', 'Correct: U-shaped.'],
-      ['It rises all the time, because every extra unit costs more to produce', 'It falls at first.'],
-      ['It falls all the time, because fixed costs fall as output rises', 'Fixed costs do not fall in total.'],
+      ['It rises all the time, because every extra unit costs more to produce than the last', 'It falls at first.'],
+      ['It falls all the time, because total fixed costs fall as the level of output rises', 'Fixed costs do not fall in total.'],
       ['It stays flat, because average cost never changes with output', 'It changes with output.'],
     ], 0)),
     'e3-markets:c0.0': mc('Which statement is most likely to be true of a market with strong competition?', [
@@ -341,9 +341,9 @@ export const hard = {
     ], 0),
     'e5-living:c1.0': mc('Why might real GDP per head give a misleading picture of living standards?', [
       ['It is an average, so it hides inequality and ignores things like health and the environment', 'Correct.'],
-      ['It is always lower than the figure in the Human Development Index', 'Not true.'],
-      ['It includes only education and health spending in a country', 'It measures income.'],
-      ['It cannot be calculated for countries with a growing population', 'It can.'],
+      ['It is always lower than the figure in the Human Development Index, so it understates welfare', 'Not true.'],
+      ['It includes only government spending on education and health, not private incomes', 'It measures income.'],
+      ['It cannot be calculated for countries whose population is growing quickly each year', 'It can.'],
     ], 0),
     'e5-poverty:c0.0': mc('A family can afford food and shelter, but has far less income than most families in its country. What is this called?', [
       ['Relative poverty', 'Correct.'],

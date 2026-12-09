@@ -7,8 +7,8 @@ export default function Header({ state, unitStats, activeUnitId, onSelectUnit, o
   const active = courseUnits.find((u) => u.id === activeUnitId);
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center gap-1 px-3 py-1.5 sm:gap-2 sm:px-4">
+    <header className="glass sticky top-0 z-30 border-b-2 border-slate-200">
+      <div className="mx-auto flex max-w-5xl items-center gap-1 px-3 py-1.5 sm:gap-2 sm:px-4 xl:max-w-6xl lg:px-8">
         {onHome && (
           <button
             type="button"
@@ -20,7 +20,7 @@ export default function Header({ state, unitStats, activeUnitId, onSelectUnit, o
             <LayoutGrid className="h-5 w-5" />
           </button>
         )}
-        <span className="hidden text-lg font-black text-brand-dark sm:block">{title}</span>
+        <span className="hidden text-lg font-extrabold text-brand-dark sm:block">{title}</span>
         {active && (
           <span className="hidden whitespace-nowrap rounded-full px-3 py-1 text-xs font-extrabold text-white sm:inline" style={{ background: `color-mix(in srgb, ${UNIT_COLORS[active.color]} 68%, black)` }}>
             Unit {active.number}<span className="hidden sm:inline">: {active.short}</span>
@@ -43,7 +43,7 @@ export default function Header({ state, unitStats, activeUnitId, onSelectUnit, o
           >
             <ShieldAlert className="h-5 w-5" />
             {state.mistakes.length > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-[11px] font-black text-white">
+              <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-[11px] font-extrabold text-white">
                 {state.mistakes.length}
               </span>
             )}
@@ -98,7 +98,7 @@ export default function Header({ state, unitStats, activeUnitId, onSelectUnit, o
                 <button type="button" onClick={() => onToggle('openAll')} className="flex w-full items-center gap-2 rounded-xl p-3 text-left text-sm font-bold hover:bg-slate-50">
                   <Unlock className="h-4 w-4" aria-hidden />
                   <span className="flex-1">Cram mode: unlock all lessons</span>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-black ${state.openAll ? 'bg-brand text-white' : 'bg-slate-200 text-slate-500'}`}>{state.openAll ? 'ON' : 'OFF'}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${state.openAll ? 'bg-brand text-white' : 'bg-slate-200 text-slate-500'}`}>{state.openAll ? 'ON' : 'OFF'}</span>
                 </button>
                 <button
                   type="button"
@@ -118,7 +118,7 @@ export default function Header({ state, unitStats, activeUnitId, onSelectUnit, o
 
       {showUnits && (
         <nav aria-label="Jump to unit" className="border-t border-slate-100">
-          <ul className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 py-2">
+          <ul className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 py-2 xl:max-w-6xl lg:px-8">
             {courseUnits.map((u) => (
               <li key={u.id}>
                 <button

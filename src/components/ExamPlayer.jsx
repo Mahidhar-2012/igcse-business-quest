@@ -53,14 +53,14 @@ const Legend = () => (
   </ul>
 );
 
-const aoBadge = (k) => <span className={`h-fit shrink-0 rounded px-1 text-[10px] font-black ${AO_INFO[k].colour}`}>{AO_INFO[k].ao}</span>;
+const aoBadge = (k) => <span className={`h-fit shrink-0 rounded px-1 text-[10px] font-extrabold ${AO_INFO[k].colour}`}>{AO_INFO[k].ao}</span>;
 
 /* ------------------------------------------------------------------ */
 function Table({ table }) {
   if (!table) return null;
   return (
     <figure className="my-3 overflow-x-auto">
-      {table.caption && <figcaption className="mb-1 text-xs font-extrabold uppercase tracking-wide text-slate-500">{table.caption}</figcaption>}
+      {table.caption && <figcaption className="mb-1 text-xs font-extrabold text-slate-500">{table.caption}</figcaption>}
       <table className="w-full min-w-[18rem] border-collapse text-sm">
         <thead>
           <tr>{table.head.map((h, i) => <th key={i} className="border-2 border-slate-200 bg-slate-100 px-3 py-1.5 text-left font-extrabold">{h}</th>)}</tr>
@@ -77,7 +77,7 @@ function Table({ table }) {
 
 const Source = ({ title, paragraphs, table }) => (
   <section className="mb-4 rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-4" aria-label="Source material">
-    {title && <h3 className="mb-1 flex items-center gap-2 text-sm font-black text-sky-800"><FileText className="h-4 w-4" aria-hidden />{title}</h3>}
+    {title && <h3 className="mb-1 flex items-center gap-2 text-sm font-extrabold text-sky-800"><FileText className="h-4 w-4" aria-hidden />{title}</h3>}
     <div className="space-y-2 text-sm font-semibold leading-relaxed text-slate-700">
       {paragraphs?.map((p) => <p key={p}>{p}</p>)}
     </div>
@@ -166,18 +166,18 @@ export default function ExamPlayer({ exam, onExit, onFinish }) {
   /* ---------- Intro ---------- */
   if (phase === 'intro') {
     return (
-      <Frame {...frame} footer={<button type="button" autoFocus className="btn btn-blue" onClick={() => setPhase('work')}>Start <ArrowRight className="h-5 w-5" aria-hidden /></button>}>
-        <p className="mb-1 text-xs font-extrabold uppercase tracking-widest text-violet-600">{exam.paper === 1 ? 'Paper 1 style · Short answer and data response' : 'Paper 2 style · Case study'}</p>
-        <h1 className="mb-3 text-3xl font-black">{exam.title}</h1>
+      <Frame {...frame} footer={<button type="button" autoFocus className="btn btn-blue" onClick={() => setPhase('work')}>Start</button>}>
+        <p className="mb-1 text-xs font-extrabold text-violet-600">{exam.paper === 1 ? 'Paper 1 style · Short answer and data response' : 'Paper 2 style · Case study'}</p>
+        <h1 className="mb-3 text-3xl font-extrabold">{exam.title}</h1>
         <div className="mb-4 grid grid-cols-3 gap-3 text-center">
-          <div className="card p-3"><p className="text-2xl font-black">{totalMarks}</p><p className="text-xs font-bold text-slate-500">marks</p></div>
-          <div className="card p-3"><p className="text-2xl font-black">{parts.length}</p><p className="text-xs font-bold text-slate-500">parts</p></div>
-          <div className="card p-3"><p className="flex items-center justify-center gap-1 text-2xl font-black"><Clock className="h-5 w-5" aria-hidden />{Math.round(totalMarks * 1.1)}</p><p className="text-xs font-bold text-slate-500">suggested minutes</p></div>
+          <div className="card p-3"><p className="text-2xl font-extrabold">{totalMarks}</p><p className="text-xs font-bold text-slate-500">marks</p></div>
+          <div className="card p-3"><p className="text-2xl font-extrabold">{parts.length}</p><p className="text-xs font-bold text-slate-500">parts</p></div>
+          <div className="card p-3"><p className="flex items-center justify-center gap-1 text-2xl font-extrabold"><Clock className="h-5 w-5" aria-hidden />{Math.round(totalMarks * 1.1)}</p><p className="text-xs font-bold text-slate-500">suggested minutes</p></div>
         </div>
         {exam.intro && <Source title={exam.intro.title} paragraphs={exam.intro.paragraphs} table={exam.intro.table} />}
         {exam.mock && (
           <section className="card mb-4 p-4 text-sm font-semibold leading-relaxed" aria-label="What is in this paper">
-            <p className="mb-2 font-black">What is in this paper</p>
+            <p className="mb-2 font-extrabold">What is in this paper</p>
             <ol className="space-y-1">
               {exam.questions.map((qq, n) => (
                 <li key={n} className="flex justify-between gap-3">
@@ -189,7 +189,7 @@ export default function ExamPlayer({ exam, onExit, onFinish }) {
           </section>
         )}
         <div className="card p-4 text-sm font-semibold leading-relaxed">
-          <p className="mb-2 font-black">How this works</p>
+          <p className="mb-2 font-extrabold">How this works</p>
           <Legend />
           <ol className="mt-2 list-decimal space-y-1 pl-5">
             <li>Write your answer as you would in the exam (about a minute per mark).</li>
@@ -220,12 +220,12 @@ export default function ExamPlayer({ exam, onExit, onFinish }) {
           <Trophy className="mx-auto mb-2 h-12 w-12 text-amber-400" aria-hidden />
           {ticked ? (
             <>
-              <h1 className="text-3xl font-black">{score} / {totalMarks} marks</h1>
+              <h1 className="text-3xl font-extrabold">{score} / {totalMarks} marks</h1>
               <p className="mt-1 text-lg font-extrabold text-violet-600">{pct}% · {gradeFor(pct)}</p>
             </>
           ) : (
             <>
-              <h1 className="text-3xl font-black">Exam practice complete</h1>
+              <h1 className="text-3xl font-extrabold">Exam practice complete</h1>
               <p className="mt-1 text-sm font-bold text-slate-500">You didn’t self-mark, so no score is shown. Re-read the model answers and try the questions again.</p>
             </>
           )}
@@ -234,7 +234,7 @@ export default function ExamPlayer({ exam, onExit, onFinish }) {
         {ticked && (
           <>
             <section className="card mt-4 p-5" aria-label="Assessment objective breakdown">
-              <h2 className="mb-3 flex items-center gap-2 text-lg font-black"><Target className="h-5 w-5 text-violet-600" aria-hidden />Your marks by assessment objective</h2>
+              <h2 className="mb-3 flex items-center gap-2 text-lg font-extrabold"><Target className="h-5 w-5 text-violet-600" aria-hidden />Your marks by assessment objective</h2>
               <ul className="space-y-3">
                 {rows.map((r) => (
                   <li key={r.k}>
@@ -249,7 +249,7 @@ export default function ExamPlayer({ exam, onExit, onFinish }) {
             </section>
             {weakest.length > 0 && (
               <section className="card mt-4 p-5" aria-label="How to improve">
-                <h2 className="mb-2 flex items-center gap-2 text-lg font-black"><Lightbulb className="h-5 w-5 text-amber-500" aria-hidden />How to improve</h2>
+                <h2 className="mb-2 flex items-center gap-2 text-lg font-extrabold"><Lightbulb className="h-5 w-5 text-amber-500" aria-hidden />How to improve</h2>
                 {weakest.map((r) => (
                   <div key={r.k} className="mb-3 last:mb-0">
                     <p className={`mb-1 inline-block rounded-full px-2 py-0.5 text-xs font-extrabold ${AO_INFO[r.k].colour}`}>Focus: {AO_INFO[r.k].ao} {AO_INFO[r.k].name} ({r.pct}%)</p>
@@ -288,13 +288,13 @@ export default function ExamPlayer({ exam, onExit, onFinish }) {
         <span className="text-xs font-extrabold text-slate-500">Part {i + 1} of {parts.length}</span>
       </div>
 
-      {intro && <details className="mb-3 rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-3"><summary className="cursor-pointer text-sm font-black text-sky-800">Case study material{intro.title ? `: ${intro.title}` : ''} (tap to open)</summary><div className="mt-2"><Source title={intro.title} paragraphs={intro.paragraphs} table={intro.table} /></div></details>}
+      {intro && <details className="mb-3 rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-3"><summary className="cursor-pointer text-sm font-extrabold text-sky-800">Case study material{intro.title ? `: ${intro.title}` : ''} (tap to open)</summary><div className="mt-2"><Source title={intro.title} paragraphs={intro.paragraphs} table={intro.table} /></div></details>}
       {(q.stem || q.table) && <Source title={q.stemTitle} paragraphs={q.stem ? [q.stem] : []} table={q.table} />}
 
       <div className="card p-5">
         <div className="mb-2 flex items-start justify-between gap-3">
-          <h2 className="text-lg font-black leading-snug"><span className="mr-2 rounded-lg bg-slate-100 px-2 py-0.5 text-sm">({p.label})</span><span className="text-violet-700">{p.command}</span> {p.text}</h2>
-          <span className="shrink-0 rounded-full bg-amber-100 px-3 py-1 text-sm font-black text-amber-800">[{p.marks}]</span>
+          <h2 className="text-lg font-extrabold leading-snug"><span className="mr-2 rounded-lg bg-slate-100 px-2 py-0.5 text-sm">({p.label})</span><span className="text-violet-700">{p.command}</span> {p.text}</h2>
+          <span className="shrink-0 rounded-full bg-amber-100 px-3 py-1 text-sm font-extrabold text-amber-800">[{p.marks}]</span>
         </div>
         <p className="mb-1 flex items-start gap-2 text-xs font-semibold text-slate-500"><Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />{HINTS[p.command] || HINTS.Explain}</p>
         <p className="mb-3 text-xs font-semibold text-slate-500">{FORMATS[String(p.marks)]}</p>
@@ -313,13 +313,13 @@ export default function ExamPlayer({ exam, onExit, onFinish }) {
       {isRevealed && (
         <div className="pop mt-4 space-y-4">
           <section className="rounded-2xl border-2 border-green-200 bg-green-50 p-4">
-            <h3 className="mb-1 text-sm font-black text-green-800">Model answer (colour-coded by assessment objective)</h3>
+            <h3 className="mb-1 text-sm font-extrabold text-green-800">Model answer (colour-coded by assessment objective)</h3>
             <Legend />
             <Model text={p.model} />
           </section>
 
           <details className="rounded-2xl border-2 border-violet-200 bg-white p-4">
-            <summary className="flex cursor-pointer items-center gap-2 text-sm font-black text-violet-800"><ClipboardCheck className="h-4 w-4" aria-hidden />Mark scheme points · optional self-mark ({got}/{p.marks})</summary>
+            <summary className="flex cursor-pointer items-center gap-2 text-sm font-extrabold text-violet-800"><ClipboardCheck className="h-4 w-4" aria-hidden />Mark scheme points · optional self-mark ({got}/{p.marks})</summary>
             <div className="mt-3">
               {grouped.map((g) => (
                 <div key={g.k} className="mb-3 last:mb-0">
@@ -332,7 +332,7 @@ export default function ExamPlayer({ exam, onExit, onFinish }) {
                           <label className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-2.5 text-sm font-semibold ${on ? 'border-green-300 bg-green-50' : 'border-slate-200'}`}>
                             <input type="checkbox" checked={!!on} onChange={() => toggle(idx)} className="mt-0.5 h-4 w-4 accent-green-600" />
                             <span className="flex-1">{aoBadge(pt.ao)} {pt.t}</span>
-                            {pt.m > 1 && <span className="rounded-full bg-amber-100 px-2 text-xs font-black text-amber-800">{pt.m} marks</span>}
+                            {pt.m > 1 && <span className="rounded-full bg-amber-100 px-2 text-xs font-extrabold text-amber-800">{pt.m} marks</span>}
                           </label>
                         </li>
                       );

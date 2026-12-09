@@ -384,7 +384,7 @@ export default function NotesBuilder({ title, code, units, onBack, findGlossary 
   return (
     <div className="mx-auto max-w-3xl px-4 py-5">
       <button type="button" className="btn btn-ghost mb-3" onClick={onBack}><ArrowLeft className="h-4 w-4" aria-hidden /> Back to {title}</button>
-      <h1 className="mb-1 flex items-center gap-2 text-2xl font-black"><FileText className="h-6 w-6" aria-hidden /> Printable notes</h1>
+      <h1 className="mb-1 flex items-center gap-2 text-2xl font-extrabold"><FileText className="h-6 w-6" aria-hidden /> Printable notes</h1>
       <p className="mb-4 text-sm font-semibold text-slate-600">Pick the chapters you want. The app puts the knowledge bytes, diagrams, formulae and key definitions for those chapters onto a concise cheat sheet, with command words, tick-box checklists and a self-test with answers. Download it as a PDF, or print it.</p>
 
       <div className="mb-4 flex flex-wrap gap-2">
@@ -393,7 +393,7 @@ export default function NotesBuilder({ title, code, units, onBack, findGlossary 
       </div>
 
       <fieldset className="mb-4 rounded-2xl border-2 border-slate-200 bg-white p-3">
-        <legend className="px-1 text-xs font-extrabold uppercase tracking-widest text-slate-500">Include</legend>
+        <legend className="px-1 text-xs font-extrabold text-slate-500">Include</legend>
         <div className="grid gap-x-5 gap-y-2 text-sm font-bold sm:grid-cols-2">
           {OPTIONS.map(([k, label]) => (
             <label key={k} className="flex min-h-9 items-center gap-2"><input type="checkbox" checked={opts[k]} onChange={() => opt(k)} className="h-5 w-5" />{label}</label>

@@ -97,8 +97,8 @@ export const b111 = withPractice(lesson('b11-gas', 'Gas exchange in humans', '11
   ], mc('Why is a good blood supply to the alveoli important for gas exchange?', [
     ['It carries oxygen away and brings carbon dioxide, which keeps the concentration gradients steep', 'Correct.'],
     ['It makes the alveolus walls thicker so that gases cannot leak out of the lungs', 'Walls must be thin.'],
-    ['It brings extra air into the alveoli when the diaphragm contracts', 'Air comes in through the airways.'],
-    ['It supplies glucose so that the alveoli can respire anaerobically', 'Not the purpose.'],
+    ['It brings extra air into the alveoli each time the diaphragm contracts and flattens', 'Air comes in through the airways.'],
+    ['It supplies glucose so that the alveolus cells can respire anaerobically and absorb gas', 'Not the purpose.'],
   ], 0)),
   byte('Ventilating the lungs', [
     '**Breathing in:** the **external intercostal muscles contract** to raise the ribs up and out; the **diaphragm contracts** and flattens. The **volume of the thorax increases** and the **pressure falls**, so air is drawn in.',
@@ -121,10 +121,10 @@ export const b111 = withPractice(lesson('b11-gas', 'Gas exchange in humans', '11
   byte('Protecting the airways', [
     '**Goblet cells** make **mucus** that traps dust and pathogens. **Ciliated cells** have cilia that **sweep the mucus upwards** towards the throat, where it is swallowed, protecting the lungs from infection and particles.',
   ], mc('How do ciliated cells in the trachea protect the lungs?', [
-    ['They sweep mucus containing trapped particles and microbes away from the lungs', 'Correct.'],
-    ['They make the mucus that traps the dust and the bacteria', 'Goblet cells make mucus.'],
-    ['They digest the pathogens that become trapped in the mucus', 'They move mucus; they do not digest.'],
-    ['They absorb oxygen from the air and pass it to the blood vessels', 'Alveoli absorb oxygen.'],
+    ['They sweep mucus with trapped dust and microbes up, away from the lungs', 'Correct.'],
+    ['They make the sticky mucus that traps the dust and the bacteria', 'Goblet cells make mucus.'],
+    ['They digest the pathogens and dust that become trapped in the mucus', 'They move mucus; they do not digest.'],
+    ['They absorb oxygen from the air and pass it on to the blood vessels', 'Alveoli absorb oxygen.'],
   ], 0)),
 ]),
   short('Explain why the alveoli walls are only one cell thick.', { command: 'Explain', points: ['A thin wall gives a short diffusion distance', 'So oxygen and carbon dioxide diffuse quickly'], model: 'Walls one cell thick give a short diffusion distance so oxygen and carbon dioxide can diffuse quickly between the air and the blood.' }),
@@ -159,9 +159,9 @@ export const b121 = withPractice(lesson('b12-respiration', 'Aerobic and anaerobi
     'During vigorous exercise **lactic acid builds up** in the muscles and blood, causing an **oxygen debt**. After exercise it is removed by **continued fast heart rate** (carries lactic acid to the liver), **deep fast breathing** (supplies oxygen) and **aerobic respiration of lactic acid in the liver**.',
   ], mc('Why does a runner keep breathing deeply for several minutes after finishing a sprint?', [
     ['To supply oxygen for the aerobic breakdown of lactic acid and so repay the oxygen debt', 'Correct.'],
-    ['To make more lactic acid in the muscles so that energy can be stored', 'Lactic acid is a waste product.'],
-    ['To remove the oxygen that built up in the blood during the sprint', 'There was an oxygen shortage, not a surplus.'],
-    ['To stop the muscles respiring aerobically, so that they can rest', 'Muscles continue to respire.'],
+    ['To make more lactic acid in the muscles so that extra energy can be stored for later', 'Lactic acid is a waste product.'],
+    ['To remove the excess oxygen that built up in the blood and muscles during the sprint', 'There was an oxygen shortage, not a surplus.'],
+    ['To stop the muscles respiring aerobically, so that they can rest and recover glucose', 'Muscles continue to respire.'],
   ], 0)),
 ]),
   short('State the word equation for aerobic respiration.', { kind: 'Definition', points: ['Glucose + oxygen', '→ carbon dioxide + water'], model: 'Glucose + oxygen → carbon dioxide + water (releasing energy).' }),

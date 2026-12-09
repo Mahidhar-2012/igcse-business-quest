@@ -8,7 +8,8 @@ import { unit16, unit17, unit18 } from './units/bio5.js';
 import { unit19, unit20, unit21 } from './units/bio6.js';
 import { extras } from './units/bio_extras.js';
 import { FIGURES } from './figures.js';
-import { dropPractical } from '../../data/overlay.js';
+import { dropPractical, applyOverlay } from '../../data/overlay.js';
+import { exam } from './exam.js';
 
 export const units = [unit1, unit2, unit3, unit4, unit5, unit6, unit7, unit8, unit9, unit10, unit11, unit12, unit13, unit14, unit15, unit16, unit17, unit18, unit19, unit20, unit21];
 
@@ -36,6 +37,7 @@ if (figsLeft.size) throw new Error(`figures: not found: ${[...figsLeft].join(', 
 
 // Experiment and practical bytes are not taught here.
 dropPractical(units, { cards: { 'b6-photosynthesis': ['Investigating photosynthesis', 'Gas exchange in an aquatic plant'] } });
+applyOverlay(units, exam);
 
 /** Flat lookup: question id -> { unit, sub, challenge, qid }. Card tests: `subId:c<cardIndex>.<testIndex>`; practice pool: `subId:<index>`. */
 export const questionIndex = (() => {

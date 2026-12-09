@@ -125,6 +125,10 @@ export function validateChapter(ch, { figureIds = [] } = {}) {
             if (typeof q.answer !== 'number' || typeof q.tol !== 'number' || typeof q.unit !== 'string' || (!gen && !nonEmpty(q.unit))) err(`${qat}: numeric items need answer, tol and unit`);
             if (!(q.steps && q.steps.length && q.steps.every(nonEmpty))) err(`${qat}: numeric items need a worked solution`);
             (q.wrong || []).forEach((w) => { if (typeof w.value !== 'number' || !nonEmpty(w.feedback)) err(`${qat}: wrong-answer hints need value and feedback`); });
+          } else if (q.kind === 'gap') {
+            if (!(nonEmpty(q.text) && (q.answers || []).length && q.text.split('___').length - 1 === q.answers.length)) err(`${qat}: a gap-fill needs one answer per ___`);
+          } else if (q.kind === 'write') {
+            if (!(nonEmpty(q.model) && (q.points || []).length)) err(`${qat}: a written question needs a model answer and mark points`);
           } else err(`${qat}: unknown kind`);
           if (!nonEmpty(q.explain)) err(`${qat}: missing explanation`);
         });

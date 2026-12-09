@@ -9,6 +9,7 @@ import { unit6 } from './units/c6.js';
 import { extras } from './units/extras.js';
 import { applyOverlay, dropPractical } from '../../data/overlay.js';
 import { hard } from './hard.js';
+import { exam } from './exam.js';
 import { FIGURES } from './figures.js';
 
 export const units = [unit1, unit2, unit3, unit4, unit5, unit6];
@@ -25,6 +26,7 @@ for (const unit of units) {
 
 // Harder replacements and extra question types, keyed by question id.
 applyOverlay(units, hard);
+applyOverlay(units, exam);
 
 // Diagrams for bytes that did not have one.
 const figsLeft = new Set(Object.keys(FIGURES));

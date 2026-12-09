@@ -20,7 +20,7 @@ const AO_CHIP = {
 
 const Prompt = ({ label, ao, fig, children }) => (
   <div className="mb-5">
-    <p className="mb-2 flex flex-wrap items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-slate-500">
+    <p className="mb-2 flex flex-wrap items-center gap-2 text-xs font-extrabold text-slate-500">
       {label}
       {ao && AO_CHIP[ao] && <span className={`rounded-full px-2 py-0.5 normal-case tracking-normal ${AO_CHIP[ao][1]}`}>{AO_CHIP[ao][0]}</span>}
     </p>
@@ -356,7 +356,7 @@ export function PaperMCQ({ q, onResolve }) {
 
   return (
     <div>
-      <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-slate-500">Past-paper question · {q.src}</p>
+      <p className="mb-2 text-xs font-extrabold text-slate-500">Past-paper question · {q.src}</p>
       <Figure fig={{ src: q.img, alt: 'Exam question with its diagram and options' }} />
       <p className="mb-2 mt-4 text-sm font-extrabold text-slate-500">Choose your answer</p>
       <ul className="grid grid-cols-4 gap-3">
@@ -366,7 +366,7 @@ export function PaperMCQ({ q, onResolve }) {
           else if (resolved && i === picked) style = '!border-rose-400 !bg-rose-50 shake';
           return (
             <li key={L}>
-              <button type="button" className={`choice !text-center text-xl font-black ${style}`} disabled={resolved} onClick={() => choose(i)} aria-label={`Option ${L}`}>
+              <button type="button" className={`choice !text-center text-xl font-extrabold ${style}`} disabled={resolved} onClick={() => choose(i)} aria-label={`Option ${L}`}>
                 {L}
               </button>
             </li>
@@ -394,7 +394,7 @@ export function PaperWritten({ q, onResolve }) {
   };
   return (
     <div>
-      <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-slate-500">Written question · {q.src}</p>
+      <p className="mb-2 text-xs font-extrabold text-slate-500">Written question · {q.src}</p>
       <p className="mb-2 text-sm font-bold text-slate-500">Answer it on paper first{q.marks ? ` (${q.marks} marks)` : ''}, then compare with the mark scheme.</p>
       <Figure fig={{ src: q.img, alt: 'Exam question with its diagrams', full: true }} />
       {!shown ? (

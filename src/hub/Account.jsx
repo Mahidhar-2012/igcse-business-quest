@@ -120,7 +120,7 @@ function SignedIn({ st }) {
   return (
     <div className="space-y-3">
       <p className="text-sm font-semibold text-slate-500">Signed in as</p>
-      <p className="break-all text-lg font-black">{st.profile?.full_name || st.user.email}</p>
+      <p className="break-all text-lg font-extrabold">{st.profile?.full_name || st.user.email}</p>
       {st.profile?.full_name && <p className="-mt-2 break-all text-sm font-semibold text-slate-500">{st.user.email}</p>}
       {st.profile?.role === 'teacher' && <a href="#/teacher" className="btn btn-blue w-full">Open teacher portal</a>}
       <p className="flex items-center gap-2 text-sm font-bold text-slate-500" role="status">
@@ -179,7 +179,7 @@ export default function AccountButton() {
           <div role="dialog" aria-modal="true" aria-labelledby="acct-title" className="pop w-full max-w-sm rounded-3xl bg-white p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-3 flex items-center gap-3">
               <UserRound className="h-6 w-6 text-brand-dark" aria-hidden />
-              <h2 id="acct-title" className="flex-1 text-xl font-black">{st.user ? 'Your account' : 'Save your progress'}</h2>
+              <h2 id="acct-title" className="flex-1 text-xl font-extrabold">{st.user ? 'Your account' : 'Save your progress'}</h2>
               <button type="button" onClick={close} aria-label="Close" className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300"><X className="h-5 w-5" /></button>
             </div>
             {st.recovery && st.user ? <Recovery onDone={close} /> : st.user ? <SignedIn st={st} /> : <SignedOut key={start} start={start} onDone={close} />}

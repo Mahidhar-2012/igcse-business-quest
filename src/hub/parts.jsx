@@ -16,13 +16,13 @@ export function Logo({ size = 40 }) {
   );
 }
 
-export function Ring({ pct, color, size = 56, stroke = 6, children }) {
+export function Ring({ pct, color, size = 56, stroke = 6, track = 'var(--sl-200)', children }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return (
     <div className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--sl-200)" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c - (c * pct) / 100} style={{ transition: 'stroke-dashoffset .6s ease' }} />
       </svg>
       <div className="absolute inset-0 grid place-items-center">{children}</div>
@@ -49,8 +49,8 @@ const TABS = [
 
 export function BottomNav({ tab }) {
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-slate-200 bg-white/95 backdrop-blur" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0)' }}>
-      <ul className="mx-auto grid max-w-xl gap-1 px-2 py-1.5" style={{ gridTemplateColumns: `repeat(${TABS.length}, minmax(0, 1fr))` }}>
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 px-3 lg:hidden" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 10px)' }}>
+      <ul className="mx-auto grid max-w-xl gap-1 rounded-2xl border-2 border-slate-200 bg-white p-1.5" style={{ gridTemplateColumns: `repeat(${TABS.length}, minmax(0, 1fr))`, boxShadow: '0 4px 0 var(--line), 0 14px 24px -16px rgba(20,30,70,.5)' }}>
         {TABS.map(([id, label, Icon, href]) => {
           const on = tab === id;
           return (
@@ -58,11 +58,12 @@ export function BottomNav({ tab }) {
               <a
                 href={href}
                 aria-current={on ? 'page' : undefined}
-                className={`flex flex-col items-center gap-0.5 rounded-2xl border-2 px-1 py-1.5 text-xs font-bold transition focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300 ${
-                  on ? 'border-brand bg-brand-soft text-brand-dark' : 'border-transparent text-slate-500 hover:bg-slate-100'
+                className={`flex flex-col items-center gap-0.5 rounded-2xl px-1 py-1.5 text-xs font-bold transition focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300 ${
+                  on ? 'text-white' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700'
                 }`}
+                style={on ? { background: 'var(--btn)' } : undefined}
               >
-                <Icon className="h-5 w-5" aria-hidden />
+                <Icon className={`h-5 w-5 transition ${on ? 'scale-110' : ''}`} aria-hidden />
                 {label}
               </a>
             </li>

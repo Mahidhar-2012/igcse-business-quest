@@ -433,7 +433,7 @@ export const ct5 = {
       ], 'Address the cause of weak liquidity.')),
       ao(3, mc('Which ratio would a shareholder most directly use to judge the return on money invested in the business?', [
         ['ROCE', 'Correct.'],
-        ['Current ratio', 'Liquidity.'],
+        ['Current liquidity ratio', 'Liquidity.'],
         ['Acid test', 'Liquidity.'],
         ['Gross profit margin', 'Margin on sales.'],
       ], 0)),

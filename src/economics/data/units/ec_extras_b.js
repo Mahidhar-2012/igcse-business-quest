@@ -234,9 +234,9 @@ export const extrasB = {
       '**Advantages of free trade:** lower prices, more choice, bigger markets, competition and efficiency. **Disadvantages:** damage to infant or declining industries, job losses, overdependence on imports and unfair competition from dumping.',
     ], mc('A country has fertile land and a warm climate, so it concentrates on growing coffee. What is the basis for its specialisation?', [
       ['It has the best resources for this good, giving lower costs of production', 'Correct.'],
-      ['It wants to import less of every other kind of good', 'Trade increases imports.'],
-      ['It wants to raise the price of coffee for all other countries', 'Not the basis.'],
-      ['Its government banned the production of all other goods', 'Not the basis.'],
+      ['It wants to import less of every other kind of good from abroad', 'Trade increases imports.'],
+      ['It wants to raise the world price of coffee for all other countries', 'Not the basis.'],
+      ['Its government has banned the production of all other crops', 'Not the basis.'],
     ], 0)),
   ],
 

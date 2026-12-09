@@ -23,9 +23,9 @@ export const extras = {
       'They differ in **mass** (different numbers of neutrons) and so in **physical properties** such as density, and some are radioactive.',
     ], mc('Why do chlorine-35 and chlorine-37 react in the same way?', [
       ['They have the same electronic configuration because they have the same number of electrons', 'Correct.'],
-      ['They have the same mass because they are both chlorine atoms', 'The masses differ.'],
+      ['They have the same mass because they are both atoms of the element chlorine', 'The masses differ.'],
       ['They have the same number of neutrons because they are the same element', 'The neutrons differ.'],
-      ['They have the same nucleon number because the protons are identical', 'The nucleon numbers differ.'],
+      ['They have the same nucleon number because their protons are identical in number', 'The nucleon numbers differ.'],
     ], 0)),
   ],
 
@@ -102,8 +102,8 @@ export const extras = {
       '**Water of crystallisation** is the water in hydrated crystals, for example blue **CuSO₄•5H₂O** and pink **CoCl₂•6H₂O**. Heating drives it off, leaving white anhydrous copper(II) sulfate or blue anhydrous cobalt(II) chloride.',
     ], mc('Blue copper(II) sulfate crystals are heated gently and turn white. What has happened?', [
       ['The water of crystallisation has been driven off, leaving anhydrous copper(II) sulfate', 'Correct.'],
-      ['The copper has been reduced to the metal, leaving white copper(II) oxide', 'No reduction takes place.'],
-      ['The salt has dissolved in its own water, leaving a white solution', 'It is still a solid.'],
+      ['The copper has been reduced to the metal, leaving a white layer of copper(II) oxide', 'No reduction takes place.'],
+      ['The salt has dissolved in its own water, leaving a white, saturated solution behind', 'It is still a solid.'],
       ['The crystals have been oxidised, leaving white copper(II) sulfate hydrate', 'Hydrate means water is still present.'],
     ], 0)),
   ],

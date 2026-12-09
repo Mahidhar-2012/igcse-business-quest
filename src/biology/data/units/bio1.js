@@ -97,8 +97,8 @@ export const b13 = withPractice(lesson('b1-features', 'Features of organisms', '
   ], mc('An animal has a backbone, moist skin and lays jelly-covered eggs in water. To which group does it belong?', [
     ['Amphibian', 'Correct.'],
     ['Reptile', 'Reptiles have dry scaly skin and lay shelled eggs on land.'],
-    ['Fish', 'Fish have scales and gills as adults.'],
-    ['Mammal', 'Mammals have hair and feed young on milk.'],
+    ['Bony fish', 'Fish have scales and gills as adults.'],
+    ['Mammals', 'Mammals have hair and feed young on milk.'],
   ], 0)),
   byte('Arthropod groups', [
     'All **arthropods** have an **exoskeleton** and **jointed legs**. They are split by the number of legs and body parts.',
@@ -124,7 +124,7 @@ export const b13 = withPractice(lesson('b1-features', 'Features of organisms', '
   mc('A leaf has parallel veins and the seed has a single seed leaf. What is the plant?', [
     ['A monocotyledon', 'Correct.'],
     ['A dicotyledon', 'Dicotyledons have a network of veins.'],
-    ['A fern', 'Ferns have fronds and spores, not seeds.'],
+    ['A flowering fern', 'Ferns have fronds and spores, not seeds.'],
     ['A gymnosperm', 'Not in the syllabus, and not matched by the clues.'],
   ], 0),
 );
@@ -136,9 +136,9 @@ export const b21 = withPractice(lesson('b2-cells', 'Cell structure', '2.1', [
     'An **animal cell** has a **cell membrane** (controls what enters and leaves), **cytoplasm** (where reactions happen), a **nucleus** (contains DNA and controls the cell), **mitochondria** (release energy by respiration) and **ribosomes** (make proteins).',
   ], fig({ svg: 'animalCell' }, mc('In which structure is most of the energy released by aerobic respiration?', [
     ['Mitochondria', 'Correct.'],
-    ['Ribosomes', 'Ribosomes make proteins.'],
-    ['Nucleus', 'The nucleus contains the DNA.'],
-    ['Cytoplasm', 'Some reactions occur here but the main stage is in mitochondria.'],
+    ['Ribosome sites', 'Ribosomes make proteins.'],
+    ['Nucleolus', 'The nucleus contains the DNA.'],
+    ['Cell membrane', 'Some reactions occur here but the main stage is in mitochondria.'],
   ], 0)), { fig: { svg: 'animalCell', caption: 'An animal cell' } }),
   byte('Plant cells', [
     'A **plant cell** has all the structures of an animal cell plus a **cell wall** (cellulose; supports and protects the cell), a large permanent **vacuole** (cell sap, keeps the cell firm) and **chloroplasts** (contain chlorophyll; photosynthesis).',
@@ -299,9 +299,9 @@ export const b33 = withPractice(lesson('b3-active', 'Active transport', '3.3', [
     'It is important for **ion uptake by root hairs** (soil nitrate and magnesium concentration is lower than in the root cell) and for absorbing glucose in the gut.',
   ], mc('Root hair cells take up nitrate ions although the concentration of nitrate is higher inside the cell than in the soil. Which process is this, and why?', [
     ['Active transport, because ions move against a concentration gradient using energy from respiration', 'Correct.'],
-    ['Diffusion, because ions move down a concentration gradient using kinetic energy', 'The movement is against the gradient.'],
-    ['Osmosis, because the ions move from a dilute to a concentrated solution', 'Osmosis is about water.'],
-    ['Active transport, because ions move down a concentration gradient using energy', 'Active transport moves against the gradient.'],
+    ['Diffusion, because ions move down a concentration gradient using their own kinetic energy', 'The movement is against the gradient.'],
+    ['Osmosis, because the ions move from a dilute solution to a concentrated one through a membrane', 'Osmosis is about water.'],
+    ['Active transport, because ions move down a concentration gradient using energy from respiration', 'Active transport moves against the gradient.'],
   ], 0)),
   byte('Diffusion, osmosis and active transport compared', [
     '**Diffusion:** any particles, **down** a gradient, **no energy** from the cell. **Osmosis:** **water only**, through a partially permeable membrane, no energy from the cell. **Active transport:** ions or molecules, **against** a gradient, **energy from respiration** and **protein carriers**.',

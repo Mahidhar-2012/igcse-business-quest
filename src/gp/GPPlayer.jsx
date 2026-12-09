@@ -9,7 +9,7 @@ function Table({ table }) {
   if (!table) return null;
   return (
     <figure className="my-2 overflow-x-auto">
-      {table.caption && <figcaption className="mb-1 text-xs font-extrabold uppercase tracking-wide text-slate-500">{table.caption}</figcaption>}
+      {table.caption && <figcaption className="mb-1 text-xs font-extrabold text-slate-500">{table.caption}</figcaption>}
       <table className="w-full min-w-[16rem] border-collapse text-sm">
         <thead><tr>{table.head.map((h, i) => <th key={i} className="border-2 border-slate-200 bg-slate-100 px-3 py-1.5 text-left font-extrabold">{h}</th>)}</tr></thead>
         <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className="border-2 border-slate-200 px-3 py-1.5 font-semibold">{c}</td>)}</tr>)}</tbody>
@@ -25,8 +25,8 @@ function Insert({ insert }) {
       {insert.note && <p className="rounded-xl border-2 border-amber-300 bg-amber-50 p-2.5 text-xs font-semibold text-amber-900">{insert.note}</p>}
       {insert.sources.map((s) => (
         <section key={s.id} className="rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-4" aria-label={s.id}>
-          <p className="text-xs font-extrabold uppercase tracking-widest text-sky-700">{s.id} · {s.kind}</p>
-          <h3 className="font-black text-ink">{s.title}</h3>
+          <p className="text-xs font-extrabold text-sky-700">{s.id} · {s.kind}</p>
+          <h3 className="font-extrabold text-ink">{s.title}</h3>
           {s.byline && <p className="mb-1 text-xs font-semibold italic text-slate-500">{s.byline}</p>}
           <div className="space-y-2 text-sm font-semibold leading-relaxed text-slate-700">{s.paras.map((p) => <p key={p}>{p}</p>)}</div>
           <Table table={s.table} />
@@ -34,11 +34,11 @@ function Insert({ insert }) {
       ))}
       {st && (
         <section className="rounded-2xl border-2 border-violet-200 bg-violet-50/70 p-4" aria-label="Source 4">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-violet-700">Source 4 · Two viewpoints</p>
+          <p className="text-xs font-extrabold text-violet-700">Source 4 · Two viewpoints</p>
           <p className="mb-2 text-sm font-semibold text-slate-600">{st.lead}</p>
           {[st.a, st.b].map((v) => (
             <div key={v.name} className="mb-2 rounded-xl border-2 border-white bg-white p-3 last:mb-0">
-              <p className="text-sm font-black">{v.name} <span className="font-semibold italic text-slate-500">· {v.role}</span></p>
+              <p className="text-sm font-extrabold">{v.name} <span className="font-semibold italic text-slate-500">· {v.role}</span></p>
               {v.paras.map((p) => <p key={p} className="mt-1 text-sm font-semibold leading-relaxed text-slate-700">{p}</p>)}
             </div>
           ))}
@@ -104,21 +104,21 @@ export default function GPPlayer({ paper, onExit, onFinish }) {
   /* ---------- intro ---------- */
   if (phase === 'intro') {
     return (
-      <Frame {...frame} footer={<button type="button" autoFocus className="btn btn-blue" onClick={() => setPhase('work')}>Start the paper <ArrowRight className="h-5 w-5" aria-hidden /></button>}>
-        <p className="mb-1 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Global Perspectives 0457 · Written Exam (mock)</p>
-        <h1 className="mb-1 text-3xl font-black">{paper.title}</h1>
+      <Frame {...frame} footer={<button type="button" autoFocus className="btn btn-blue" onClick={() => setPhase('work')}>Start the paper</button>}>
+        <p className="mb-1 text-xs font-extrabold text-indigo-600">Global Perspectives 0457 · Written Exam (mock)</p>
+        <h1 className="mb-1 text-3xl font-extrabold">{paper.title}</h1>
         <p className="mb-3 text-sm font-bold text-slate-500">Topic: {paper.topic} · Issue: {paper.issue}</p>
         <div className="mb-4 grid grid-cols-3 gap-3 text-center">
-          <div className="card p-3"><p className="text-2xl font-black">{total}</p><p className="text-xs font-bold text-slate-500">marks</p></div>
-          <div className="card p-3"><p className="text-2xl font-black">{parts.length}</p><p className="text-xs font-bold text-slate-500">parts</p></div>
-          <div className="card p-3"><p className="flex items-center justify-center gap-1 text-2xl font-black"><Clock className="h-5 w-5" aria-hidden />{paper.minutes}</p><p className="text-xs font-bold text-slate-500">minutes</p></div>
+          <div className="card p-3"><p className="text-2xl font-extrabold">{total}</p><p className="text-xs font-bold text-slate-500">marks</p></div>
+          <div className="card p-3"><p className="text-2xl font-extrabold">{parts.length}</p><p className="text-xs font-bold text-slate-500">parts</p></div>
+          <div className="card p-3"><p className="flex items-center justify-center gap-1 text-2xl font-extrabold"><Clock className="h-5 w-5" aria-hidden />{paper.minutes}</p><p className="text-xs font-bold text-slate-500">minutes</p></div>
         </div>
         <section className="card mb-4 p-4" aria-label="Insert booklet">
-          <h2 className="mb-2 flex items-center gap-2 text-lg font-black"><BookOpen className="h-5 w-5 text-sky-600" aria-hidden /> Insert booklet — read the sources</h2>
+          <h2 className="mb-2 flex items-center gap-2 text-lg font-extrabold"><BookOpen className="h-5 w-5 text-sky-600" aria-hidden /> Insert booklet — read the sources</h2>
           <Insert insert={paper.insert} />
         </section>
         <div className="card p-4 text-sm font-semibold leading-relaxed">
-          <p className="mb-2 font-black">How this works</p>
+          <p className="mb-2 font-extrabold">How this works</p>
           <ol className="list-decimal space-y-1 pl-5">
             <li>Answer each part as you would in the exam. Everything you need is in the sources — the topic itself is not marked.</li>
             <li>Press “Show model answer” and compare it with yours, part by part.</li>
@@ -136,13 +136,13 @@ export default function GPPlayer({ paper, onExit, onFinish }) {
       <Frame {...frame} footer={<button type="button" autoFocus className="btn btn-green" onClick={onExit}>Back</button>}>
         <div className="card pop p-6 text-center">
           <Trophy className="mx-auto mb-2 h-12 w-12 text-amber-400" aria-hidden />
-          {marked ? (<><h1 className="text-3xl font-black">{score} / {total} marks</h1><p className="mt-1 text-lg font-extrabold text-indigo-600">{pct}% · {gradeFor(pct)}</p></>)
-            : (<><h1 className="text-3xl font-black">Paper complete</h1><p className="mt-1 text-sm font-bold text-slate-500">You didn’t self-mark, so no score is shown. Re-read the model answers and try again.</p></>)}
+          {marked ? (<><h1 className="text-3xl font-extrabold">{score} / {total} marks</h1><p className="mt-1 text-lg font-extrabold text-indigo-600">{pct}% · {gradeFor(pct)}</p></>)
+            : (<><h1 className="text-3xl font-extrabold">Paper complete</h1><p className="mt-1 text-sm font-bold text-slate-500">You didn’t self-mark, so no score is shown. Re-read the model answers and try again.</p></>)}
           <p className="mt-2 text-xs font-semibold text-slate-500">Indicative grade only. Cambridge sets grade boundaries each series.</p>
         </div>
         {marked && (
           <section className="card mt-4 p-5" aria-label="Marks by question">
-            <h2 className="mb-3 text-lg font-black">Your marks by question</h2>
+            <h2 className="mb-3 text-lg font-extrabold">Your marks by question</h2>
             <ul className="space-y-2">
               {paper.questions.map((q) => {
                 const idxs = parts.map((x, idx) => ({ ...x, idx })).filter((x) => x.q === q);
@@ -159,7 +159,7 @@ export default function GPPlayer({ paper, onExit, onFinish }) {
           </section>
         )}
         <section className="card mt-4 p-5" aria-label="Next step">
-          <h2 className="mb-2 flex items-center gap-2 text-lg font-black"><Lightbulb className="h-5 w-5 text-amber-500" aria-hidden /> To improve</h2>
+          <h2 className="mb-2 flex items-center gap-2 text-lg font-extrabold"><Lightbulb className="h-5 w-5 text-amber-500" aria-hidden /> To improve</h2>
           <ul className="list-disc space-y-1 pl-5 text-sm font-semibold text-slate-700">
             <li>Wherever you only described a point, add a sentence explaining <b>why it matters</b>.</li>
             <li>In Questions 3 and 4, check you quoted the source and reached a <b>clear, balanced conclusion</b>.</li>
@@ -187,14 +187,14 @@ export default function GPPlayer({ paper, onExit, onFinish }) {
         <span className="text-xs font-extrabold text-slate-500">Part {i + 1} of {parts.length} · about {q.about}</span>
       </div>
       <details className="mb-3 rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-3">
-        <summary className="cursor-pointer text-sm font-black text-sky-800">Insert booklet — sources (tap to open)</summary>
+        <summary className="cursor-pointer text-sm font-extrabold text-sky-800">Insert booklet — sources (tap to open)</summary>
         <div className="mt-2"><Insert insert={paper.insert} /></div>
       </details>
 
       <div className="card p-5">
         <div className="mb-2 flex items-start justify-between gap-3">
-          <h2 className="text-lg font-black leading-snug">{p.label && <span className="mr-2 rounded-lg bg-slate-100 px-2 py-0.5 text-sm">({p.label})</span>}<span className="text-indigo-700">{p.command}</span> {p.text}</h2>
-          <span className="shrink-0 rounded-full bg-amber-100 px-3 py-1 text-sm font-black text-amber-800">[{p.marks}]</span>
+          <h2 className="text-lg font-extrabold leading-snug">{p.label && <span className="mr-2 rounded-lg bg-slate-100 px-2 py-0.5 text-sm">({p.label})</span>}<span className="text-indigo-700">{p.command}</span> {p.text}</h2>
+          <span className="shrink-0 rounded-full bg-amber-100 px-3 py-1 text-sm font-extrabold text-amber-800">[{p.marks}]</span>
         </div>
         {p.options && (
           <ul className="mb-3 space-y-1.5" aria-label="Courses of action to choose from">
@@ -212,12 +212,12 @@ export default function GPPlayer({ paper, onExit, onFinish }) {
       {isRevealed && (
         <div className="pop mt-4 space-y-4">
           <section className="rounded-2xl border-2 border-green-200 bg-green-50 p-4">
-            <h3 className="mb-1 text-sm font-black text-green-800">Model answer</h3>
+            <h3 className="mb-1 text-sm font-extrabold text-green-800">Model answer</h3>
             {p.model.split('\n\n').map((para, k) => <p key={k} className="mb-2 text-sm font-semibold leading-relaxed text-slate-700 last:mb-0">{para}</p>)}
           </section>
 
           <details className="rounded-2xl border-2 border-indigo-200 bg-white p-4" open>
-            <summary className="flex cursor-pointer items-center gap-2 text-sm font-black text-indigo-800"><ClipboardCheck className="h-4 w-4" aria-hidden /> Mark your answer ({got}/{p.marks})</summary>
+            <summary className="flex cursor-pointer items-center gap-2 text-sm font-extrabold text-indigo-800"><ClipboardCheck className="h-4 w-4" aria-hidden /> Mark your answer ({got}/{p.marks})</summary>
             <div className="mt-3">
               {p.scheme.type === 'points' ? (
                 <ul className="space-y-2">
@@ -228,7 +228,7 @@ export default function GPPlayer({ paper, onExit, onFinish }) {
                         <label className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-2.5 text-sm font-semibold ${on ? 'border-green-300 bg-green-50' : 'border-slate-200'}`}>
                           <input type="checkbox" checked={!!on} onChange={() => setTicks((t) => { const s = new Set(t[key] || []); s.has(idx) ? s.delete(idx) : s.add(idx); return { ...t, [key]: s }; })} className="mt-0.5 h-4 w-4 accent-green-600" />
                           <span className="flex-1">{pt.t}</span>
-                          <span className="rounded-full bg-amber-100 px-2 text-xs font-black text-amber-800">{pt.m} mark{pt.m > 1 ? 's' : ''}</span>
+                          <span className="rounded-full bg-amber-100 px-2 text-xs font-extrabold text-amber-800">{pt.m} mark{pt.m > 1 ? 's' : ''}</span>
                         </label>
                       </li>
                     );

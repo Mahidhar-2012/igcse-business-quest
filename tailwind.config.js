@@ -6,11 +6,13 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      fontFamily: { sans: ['Lexend', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'], display: ['Outfit', 'Lexend', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+      fontFamily: { sans: ['"Atkinson Hyperlegible Next"', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'], display: ['"Atkinson Hyperlegible Next"', 'ui-sans-serif', 'system-ui', 'sans-serif'], hand: ['Caveat', 'cursive'] },
       colors: {
         slate,
         ink: 'var(--ink)',
         brand: { DEFAULT: 'var(--brand)', dark: 'var(--brand-dark)', soft: 'var(--brand-soft)' },
+        hl: { yellow: 'var(--hl-yellow)', pink: 'var(--hl-pink)', green: 'var(--hl-green)', blue: 'var(--hl-blue)' },
+        redpen: 'var(--red-pen)',
         sky: { quest: 'var(--accent)', questDark: 'var(--accent-dark)' },
       },
     },

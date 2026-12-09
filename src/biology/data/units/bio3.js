@@ -85,9 +85,9 @@ export const b73 = withPractice(lesson('b7-physical', 'Physical digestion and te
     '**Bile** (made in the liver) **emulsifies fats**: it breaks large fat droplets into smaller ones, **increasing the surface area** for **lipase**. It is **alkaline**, so it neutralises acid from the stomach.',
   ], mc('How does bile help the digestion of fats?', [
     ['It breaks large fat droplets into smaller droplets, which increases the surface area for lipase', 'Correct.'],
-    ['It breaks the chemical bonds in fat to form fatty acids and glycerol', 'This is done by lipase, not bile.'],
-    ['It makes the stomach acid stronger so that fat is digested faster', 'Bile is alkaline.'],
-    ['It carries the digested fat from the gut into the blood', 'Bile does not transport nutrients.'],
+    ['It breaks the chemical bonds in fat molecules to form fatty acids and glycerol for absorption', 'This is done by lipase, not bile.'],
+    ['It makes the stomach acid stronger so that the fat droplets are digested faster by lipase', 'Bile is alkaline.'],
+    ['It carries the digested fatty acids and glycerol from the gut into the blood plasma', 'Bile does not transport nutrients.'],
   ], 0)),
 ]),
   short('Explain why food is chewed before it is swallowed.', { command: 'Explain', points: ['Chewing breaks food into smaller pieces', 'This increases the surface area, so enzymes can act faster'], model: 'Chewing breaks food into smaller pieces, which increases its surface area so that enzymes can digest it faster.' }),
@@ -119,9 +119,9 @@ export const b74 = withPractice(lesson('b7-chemical', 'Chemical digestion', '7.4
   short('Explain why digestion is needed before nutrients can be absorbed.', { command: 'Explain', points: ['Food molecules such as starch and protein are large and insoluble', 'Digestion breaks them into small soluble molecules that can pass through the gut wall into the blood'], model: 'Starch and protein are large and insoluble and cannot cross the gut wall. Digestion breaks them down into small, soluble molecules such as glucose and amino acids that can be absorbed into the blood.' }),
   mc('Pepsin is added to a solution of protein at pH 8 and nothing happens. What is the best explanation?', [
     ['Pepsin works best in acid conditions and is denatured at pH 8', 'Correct.'],
-    ['Pepsin only digests starch, not protein', 'Pepsin is a protease.'],
-    ['Protein is too small to fit the active site of pepsin', 'Protein is large.'],
-    ['Pepsin needs bile before it can act on the protein', 'Pepsin does not need bile.'],
+    ['Pepsin only digests starch, so it cannot act on protein', 'Pepsin is a protease.'],
+    ['Protein molecules are too small to fit the active site of pepsin', 'Protein is large.'],
+    ['Pepsin needs bile to be present before it can act on protein', 'Pepsin does not need bile.'],
   ], 0),
 );
 
@@ -164,9 +164,9 @@ export const b81 = withPractice(lesson('b8-vessels', 'Xylem and phloem', '8.1', 
     'Xylem vessels have **thick walls strengthened with lignin** (waterproof and strong), **no cell contents** (nothing blocks the flow) and are joined **end to end with no cross walls**, forming a **long continuous tube**.',
   ], mc('Why can water flow easily through xylem vessels?', [
     ['The cells are dead with no contents and no end walls, forming a hollow tube', 'Correct.'],
-    ['The cells are alive and use energy to pump the water upwards', 'Xylem cells are dead; movement is passive.'],
-    ['The walls are thin so that water passes through them rapidly', 'The walls are thick with lignin.'],
-    ['The cells have sieve plates that let the water through slowly', 'Sieve plates are in phloem.'],
+    ['The cells are alive and use energy from respiration to pump water upwards', 'Xylem cells are dead; movement is passive.'],
+    ['The walls are very thin, so water passes sideways through them rapidly into the tube', 'The walls are thick with lignin.'],
+    ['The cells have sieve plates with pores that let the water flow from cell to cell', 'Sieve plates are in phloem.'],
   ], 0)),
 ]),
   short('State the function of the phloem.', { kind: 'Definition', points: ['Transports sucrose', 'and amino acids around the plant'], model: 'The phloem transports sucrose and amino acids around the plant.' }),
@@ -204,10 +204,10 @@ export const b83 = withPractice(lesson('b8-transpiration', 'Transpiration', '8.3
     'As water evaporates from the leaf, more water is **pulled up the xylem** as a continuous column. Water molecules are **held together by forces of attraction** (cohesion), so the column does not break. This is called the **transpiration pull**.',
     'Wilting happens when water is lost faster than it is absorbed: cells lose **turgor** and the plant droops.',
   ], mc('Which explanation of how water rises in the xylem is correct?', [
-    ['Evaporation from the leaf pulls a column of water upwards, held together by attraction between water molecules', 'Correct.'],
-    ['Root cells pump water up the xylem using energy from respiration', 'Xylem vessels are dead; there is no pumping.'],
-    ['Sucrose in the phloem draws water upwards through the stem', 'Phloem does not move water up.'],
-    ['Water vapour rises through the air spaces to the roots', 'The pull acts on liquid water in the xylem.'],
+    ['Evaporation from leaves pulls up a column of water, held together by attraction between molecules', 'Correct.'],
+    ['Root cells actively pump water all the way up the xylem using energy from respiration', 'Xylem vessels are dead; there is no pumping.'],
+    ['Sucrose in the phloem draws water upwards by osmosis, so the xylem refills from below', 'Phloem does not move water up.'],
+    ['Water vapour rises from the roots through air spaces in the stem and condenses in the leaves', 'The pull acts on liquid water in the xylem.'],
   ], 0)),
   byte('Factors affecting the rate of transpiration', [
     'Transpiration is **faster** when it is **hot** (faster evaporation), **windy** (removes humid air near the leaf, keeping the gradient steep), **dry** (low humidity) and **bright** (stomata open). It is **slower** in humid, still, cool or dark conditions.',
@@ -277,9 +277,9 @@ export const b92 = withPractice(lesson('b9-heart', 'The heart', '9.2', [
     '**Coronary heart disease:** coronary arteries become **blocked** (fatty deposits), so the heart muscle is short of oxygen. **Risk factors:** poor diet, lack of exercise, stress, smoking, genetic predisposition, age and sex. A diet low in saturated fat and regular exercise reduce the risk.',
   ], mc('Why does heart rate rise during exercise?', [
     ['Muscles need more oxygen and glucose and must lose more carbon dioxide, so blood must flow faster', 'Correct.'],
-    ['Muscles make less carbon dioxide, so the blood has to flow faster to keep them warm', 'Muscles make more carbon dioxide.'],
-    ['The heart muscle needs to rest more often, so it beats faster but more weakly', 'Not the reason.'],
-    ['The blood volume increases quickly, so the heart has to beat faster to move it', 'Blood volume does not change quickly.'],
+    ['Muscles make less carbon dioxide, so the blood has to flow faster to keep the muscles warm', 'Muscles make more carbon dioxide.'],
+    ['The heart muscle tires and needs to rest more often, so it beats faster but more weakly', 'Not the reason.'],
+    ['The total volume of blood increases quickly, so the heart has to beat faster to move it', 'Blood volume does not change quickly.'],
   ], 0)),
 ]),
   multi('Which are risk factors for coronary heart disease? Select all that apply.', [

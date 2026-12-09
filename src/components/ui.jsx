@@ -33,7 +33,7 @@ export function Modal({ title, onClose, children, wide }) {
     <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-slate-900/50 p-4" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} className={`pop w-full ${wide ? 'max-w-lg' : 'max-w-sm'} rounded-3xl bg-white p-5 shadow-2xl`} onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center gap-3">
-          <h2 className="flex-1 text-xl font-black">{title}</h2>
+          <h2 className="flex-1 text-xl font-extrabold">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300"><X className="h-5 w-5" /></button>
         </div>
         {children}

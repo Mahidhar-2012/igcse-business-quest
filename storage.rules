@@ -1,0 +1,11 @@
+rules_version = '2';
+// Answer photos are written, read and deleted only by the marking server (admin access).
+// The app never touches Storage directly: students and teachers see photos through the answerPhotos function,
+// which checks who is asking.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

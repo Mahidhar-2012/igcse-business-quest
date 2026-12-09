@@ -10,7 +10,7 @@ const isDark = (t) => t === 'dark' || (t === 'system' && window.matchMedia?.('(p
 export function applyTheme(t = getTheme()) {
   const dark = isDark(t);
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#17120e' : '#e8590c');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#13231f' : '#2445d6');
 }
 
 export function setTheme(t) {

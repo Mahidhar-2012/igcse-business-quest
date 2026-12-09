@@ -93,9 +93,9 @@ export const extrasA = {
       '**Disadvantages:** government may be **inefficient**, higher taxes can reduce **incentives**, and decisions may be influenced by politics rather than by costs and benefits.',
     ], mc('Which is a disadvantage of a mixed economic system?', [
       ['Higher taxes to pay for state services may weaken incentives to work and invest', 'Correct.'],
-      ['Merit goods and public goods may not be provided for everyone', 'This is a problem in a pure market system.'],
+      ['Merit goods and public goods may not be provided for everyone who needs them', 'This is a problem in a pure market system.'],
       ['Consumers have no choice about which goods and services they buy', 'Consumers still have choice.'],
-      ['Prices are never set by demand and supply in any market', 'Many prices are market determined.'],
+      ['Prices are never set by demand and supply in any market, so shortages are common', 'Many prices are market determined.'],
     ], 0)),
     byte('Regulation and direct provision', [
       '**Regulation:** laws and rules to control firms (for example pollution limits and safety standards). **Advantages:** protects consumers, workers and the environment. **Disadvantages:** costs of enforcing and complying; firms may avoid the rules.',

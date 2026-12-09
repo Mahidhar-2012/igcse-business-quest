@@ -1,0 +1,140 @@
+// AI marking of a structured answer, as plain functions shared by the server and the tests.
+// The model never decides the score: it says which mark-scheme lines the answer earns and what it read.
+// The score is then computed here with the same rules as self-marking (partScore), so it can be checked.
+import { partScore, totalMarks } from './structured.js';
+
+export const MARKER_VERSION = 1;
+
+/** JSON Schema the model's reply must follow (structured output). */
+export const RESULT_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['readable', 'parts', 'overall_feedback'],
+  properties: {
+    readable: { type: 'boolean', description: 'false if the photos are not a written answer to this question, or none of it can be read' },
+    parts: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['label', 'transcript', 'awarded', 'feedback', 'unreadable'],
+        properties: {
+          label: { type: 'string' },
+          transcript: { type: 'string', description: 'exactly what the student wrote for this part, including working; empty if nothing' },
+          awarded: { type: 'array', items: { type: 'integer' }, description: 'numbers of the mark-scheme lines this answer earns' },
+          feedback: { type: 'string', description: 'one or two sentences to the student: what earned marks and what was missing' },
+          unreadable: { type: 'boolean', description: 'true if the handwriting for this part cannot be read with confidence' },
+        },
+      },
+    },
+    overall_feedback: { type: 'string', description: 'two sentences at most: the main thing to fix next time' },
+  },
+};
+
+export const SYSTEM_PROMPT = `You are an experienced Cambridge IGCSE examiner marking one student's answer to a structured question.
+Mark only against the mark scheme you are given. For each part, list the numbers of the scheme lines the answer earns.
+Rules:
+- B1: award only if the point is clearly made. Vague or partly correct wording does not earn it. Respect "do not accept".
+- C1: method marks. If the final answer (A1) is correct you may leave C1 lines out; they are given automatically.
+- A1: the final value must be right and must have a correct unit unless the question gives the unit. Respect "also accept".
+- Error carried forward (ecf): if a part allows ecf and the student correctly used their own wrong earlier answer, award the A1.
+- Read the handwriting carefully and copy into "transcript" what is actually written. Never guess at a word or number you cannot read: mark that part unreadable and award nothing for it.
+- If the photos are not this question, or are blank, set readable to false.
+- Feedback speaks to the student in plain, kind, specific words. Do not reveal the full model answer; point to what was missing.`;
+
+/** The question and its numbered scheme, as the model sees it. Lines are numbered from 1 within each part. */
+export function questionText(question) {
+  const lines = [`QUESTION: ${question.title}`, `STEM: ${question.stem}`, ''];
+  for (const p of question.parts) {
+    lines.push(`PART ${p.label} [${p.marks} mark${p.marks > 1 ? 's' : ''}]: ${p.q}`);
+    if (p.scheme.length > p.marks) lines.push(`  (any ${p.marks} of the following lines)`);
+    p.scheme.forEach((m, i) => {
+      let t = `  ${i + 1}. ${m.code} ${m.text}`;
+      if (m.accept?.length) t += ` | also accept: ${m.accept.join('; ')}`;
+      if (m.reject?.length) t += ` | do not accept: ${m.reject.join('; ')}`;
+      if (m.note) t += ` | note: ${m.note}`;
+      lines.push(t);
+    });
+    if (p.ecf) lines.push(`  (error carried forward allowed from part ${p.ecf})`);
+    lines.push('');
+  }
+  if (question.note) lines.push(`GENERAL: ${question.note}`);
+  return lines.join('\n');
+}
+
+/** The user-turn text that goes with the photos (or with typed answers). */
+export function answerText(question, typed = {}, photoCount = 0) {
+  const parts = [questionText(question)];
+  if (photoCount) parts.push(`The student's handwritten answer is in the ${photoCount} photo${photoCount > 1 ? 's' : ''} above.`);
+  const typedParts = question.parts.filter((p) => typed[p.label]?.trim());
+  if (typedParts.length) {
+    parts.push('The student typed these answers:');
+    for (const p of typedParts) parts.push(`PART ${p.label}: ${typed[p.label].trim().slice(0, 2000)}`);
+  }
+  parts.push('Mark the answer. Reply with the JSON only.');
+  return parts.join('\n\n');
+}
+
+/**
+ * Turns the model's reply into a checked result. Anything malformed is dropped, never trusted:
+ * unknown parts are ignored, line numbers out of range are removed, missing parts score 0 and are flagged.
+ */
+export function applyResult(question, ai) {
+  const byLabel = new Map((ai?.parts || []).map((p) => [String(p.label).replace(/\s+/g, ''), p]));
+  const parts = question.parts.map((p) => {
+    const r = byLabel.get(p.label) || byLabel.get(p.label.replace(/[()]/g, '')) || null;
+    const unreadable = !r || !!r.unreadable || ai?.readable === false;
+    const idx = unreadable ? [] : [...new Set((r.awarded || []).filter((n) => Number.isInteger(n) && n >= 1 && n <= p.scheme.length).map((n) => n - 1))].sort((a, b) => a - b);
+    const ticks = new Set(idx);
+    return {
+      label: p.label,
+      ticks: idx,
+      got: partScore(p, ticks),
+      marks: p.marks,
+      transcript: String(r?.transcript || '').slice(0, 3000),
+      feedback: String(r?.feedback || (r ? '' : 'This part was not marked.')).slice(0, 600),
+      unreadable,
+    };
+  });
+  const got = parts.reduce((n, p) => n + p.got, 0);
+  const total = totalMarks(question);
+  return {
+    readable: ai?.readable !== false,
+    parts,
+    got,
+    total,
+    pct: Math.round((got / total) * 100),
+    feedback: String(ai?.overall_feedback || '').slice(0, 600),
+    needsReview: ai?.readable === false || parts.some((p) => p.unreadable),
+  };
+}
+
+/**
+ * Test stand-in for the AI, used on the emulator and in tests. It is deliberately simple and says so:
+ * typed answers are checked for the A1 value and for key words of B1 lines; photos are not read at all.
+ */
+export function standInMarker(question, typed = {}, photoCount = 0) {
+  const words = (s) => (s.toLowerCase().match(/[a-z]{4,}/g) || []);
+  const num = (s) => (s.match(/-?\d+(?:\.\d+)?/) || [])[0];
+  return {
+    readable: true,
+    overall_feedback: 'Marked by the test stand-in, not a real examiner. Real marking comes from the AI once it is switched on.',
+    parts: question.parts.map((p) => {
+      const ans = (typed[p.label] || '').toLowerCase();
+      if (!ans.trim()) return { label: p.label, transcript: photoCount ? '(stand-in: the photo is not read)' : '', awarded: [], feedback: 'No typed answer.', unreadable: photoCount > 0 };
+      const awarded = [];
+      p.scheme.forEach((m, i) => {
+        if (m.code === 'A1') {
+          const want = num(m.text);
+          const got = ans.match(/-?\d+(?:\.\d+)?/g) || [];
+          if (want && got.some((g) => Math.abs(Number(g) - Number(want)) <= Math.abs(Number(want)) * 0.02)) awarded.push(i + 1);
+        } else if (m.code === 'B1') {
+          const key = words(m.text);
+          const hits = key.filter((w) => ans.includes(w)).length;
+          if (key.length && hits / key.length >= 0.5) awarded.push(i + 1);
+        }
+      });
+      return { label: p.label, transcript: typed[p.label], awarded, feedback: awarded.length ? 'Some points found.' : 'The key points were not found.', unreadable: false };
+    }),
+  };
+}

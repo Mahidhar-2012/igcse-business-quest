@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { X, Zap, Flame, Swords, Star, Trophy, ArrowRight } from 'lucide-react';
+import { X, Zap, Flame, Swords, Star, Trophy, ArrowRight, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { answerOf, stemOf } from '../lib/answers.js';
 import { VIEWS } from './QuestionViews.jsx';
 import KnowledgeCard from './KnowledgeCard.jsx';
 import { SoundController } from '../lib/SoundController.js';
-import { celebrate, streakBurst } from '../lib/fx.js';
+import { celebrate, streakBurst, xpPop, nudge } from '../lib/fx.js';
 
 const XP_FIRST_TRY = 10;
 const XP_RETEST = 5;
@@ -17,9 +18,10 @@ const starsFor = (firstTry, total) => {
 
 /**
  * Generic question engine used for lessons, unit boss fights and mistake-bank drills.
- * mode: 'lesson' (shows micro-concept first) | 'boss' | 'drill'
+ * mode: 'lesson' (shows micro-concept first) | 'boss' | 'paper' | 'practice' | 'drill'
+ * onPractise(ids): optional; offered on the results screen to practise the questions missed first time.
  */
-export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle, items, actions, onExit, onNextSub, CardView = KnowledgeCard }) {
+export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle, items, actions, onExit, onNextSub, onPractise, CardView = KnowledgeCard }) {
   // items: { kind: 'card', card, no, of, recap } (read) or { kind: 'q', qid, challenge } (tested)
   const total = items.filter((it) => it.kind === 'q').length;
   const [phase, setPhase] = useState('quiz');
@@ -33,6 +35,7 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
   const [toast, setToast] = useState(null);
   const finished = useRef(false);
   const attempted = useRef(new Set()); // questions already answered once in this session: only the first attempt is scheduled
+  const [missed, setMissed] = useState([]); // questions wrong at the first attempt, in order, for the results screen
   const cardRef = useRef(null);
 
   const current = queue[idx];
@@ -56,6 +59,7 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
       if (!attempted.current.has(qid)) {
         attempted.current.add(qid);
         actions.record?.(qid, correct);
+        if (!correct) setMissed((m) => [...m, { qid, challenge: current.challenge }]);
       }
       if (correct) {
         SoundController.success();
@@ -63,6 +67,7 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
         const gain = retest ? XP_RETEST : XP_FIRST_TRY;
         actions.addXp(gain);
         setXp((x) => x + gain);
+        xpPop(`+${gain} XP`);
         setCleared((c) => c + 1);
         if (!retest) setFirstTry((f) => f + 1);
         setStreak((s) => {
@@ -76,6 +81,8 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
         });
       } else {
         SoundController.error();
+        nudge('#main');
+        xpPop('Not quite — it will come back', false);
         actions.addMistake(qid);
         setStreak(0);
         setQueue((q) => [...q, { ...current, retest: true }]); // re-inject until answered correctly
@@ -147,10 +154,10 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
       <Shell title={title} badge={badge} pct={100} xp={xp} onExit={onExit}>
         <div className="card pop p-8 text-center">
           <Trophy className="mx-auto mb-3 h-14 w-14 text-amber-400" aria-hidden />
-          <h2 className="text-3xl font-black">
-            {mode === 'drill' ? doneTitle || 'Mistakes cleared!' : mode === 'boss' ? 'Mega Quiz complete!' : mode === 'paper' ? 'Past-paper set complete!' : 'Lesson complete!'}
+          <h2 className="text-3xl font-extrabold">
+            {mode === 'drill' ? doneTitle || 'Mistakes cleared!' : mode === 'boss' ? 'Mega Quiz complete!' : mode === 'paper' ? 'Past-paper set complete!' : mode === 'practice' ? 'Practice complete!' : 'Lesson complete!'}
           </h2>
-          {mode !== 'drill' && (
+          {mode !== 'drill' && mode !== 'practice' && (
             <div className="my-4 flex justify-center gap-1" aria-label={`${stars} of 3 stars`}>
               {[1, 2, 3].map((n) => (
                 <Star key={n} className={`h-10 w-10 ${n <= stars ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}`} aria-hidden />
@@ -165,13 +172,14 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
               value={notesOnly ? `${queue.filter((q) => q.kind === 'card').length}` : mode === 'drill' ? `${total} cleared` : `${firstTry}/${total}`}
             />
           </div>
-          {mode !== 'drill' && !notesOnly && stars < 3 && (
+          {mode !== 'drill' && mode !== 'practice' && !notesOnly && stars < 3 && (
             <p className="mt-4 text-sm font-bold text-slate-500">Get every question right first time for 3 stars — replay any time.</p>
           )}
         </div>
+        {!notesOnly && <Review missed={missed} total={total} onPractise={onPractise} />}
         <Footer>
           {mode === 'lesson' && onNextSub && (
-            <button type="button" className="btn btn-blue" onClick={onNextSub}>Next lesson <ArrowRight className="h-5 w-5" aria-hidden /></button>
+            <button type="button" className="btn btn-blue" onClick={onNextSub}>Next lesson</button>
           )}
           <button type="button" className="btn btn-green" autoFocus onClick={onExit}>Back to map</button>
         </Footer>
@@ -183,13 +191,13 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
   return (
     <Shell title={title} badge={badge} pct={pct} xp={xp} streak={streak} onExit={onExit} label={label} boss={inBoss}>
       {toast && (
-        <div role="status" className="pop fixed left-1/2 top-20 z-50 -translate-x-1/2 rounded-full bg-amber-400 px-5 py-2 font-black text-amber-950 shadow-lg">
+        <div role="status" className="pop fixed left-1/2 top-20 z-50 -translate-x-1/2 rounded-full bg-amber-400 px-5 py-2 font-extrabold text-amber-950 shadow-lg">
           {toast}
         </div>
       )}
       <div ref={cardRef} tabIndex={-1} className={`card p-5 outline-none sm:p-6 ${isCard ? '!border-sky-200 !bg-sky-50/60' : ''}`} key={`${idx}-${current.qid || current.card?.title}`}>
         {inBoss && (
-          <p className="mb-3 inline-flex items-center gap-1 rounded-full bg-rose-100 px-3 py-1 text-xs font-extrabold uppercase text-rose-700">
+          <p className="mb-3 inline-flex items-center gap-1 rounded-full bg-rose-100 px-3 py-1 text-xs font-extrabold text-rose-700">
             <Swords className="h-3.5 w-3.5" aria-hidden /> Re-test: you missed this one
           </p>
         )}
@@ -201,7 +209,7 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
       </div>
       <Footer>
         <button type="button" className={`btn w-full sm:w-auto ${verdict === false ? 'btn-red' : isCard ? 'btn-blue' : 'btn-green'}`} disabled={!canContinue} onClick={next}>
-          {isCard ? (idx + 1 >= queue.length ? 'Finish' : nextIsQuestion ? 'Got it — test me' : 'Next') : 'Continue'} <ArrowRight className="h-5 w-5" aria-hidden />
+          {isCard ? (idx + 1 >= queue.length ? 'Finish' : nextIsQuestion ? 'Test me' : 'Next') : 'Continue'}
         </button>
       </Footer>
     </Shell>
@@ -238,6 +246,43 @@ function Shell({ title, badge, pct, xp, streak = 0, onExit, label, boss, childre
   );
 }
 
+/** Results: every question missed at the first try, with the right answer and why, so the student knows what to revise. */
+function Review({ missed, total, onPractise }) {
+  if (!total) return null;
+  if (!missed.length) {
+    return (
+      <p className="card mt-4 flex items-center gap-2 p-4 text-sm font-bold text-emerald-800">
+        <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden /> Every question right first time. Nothing to revise from this set.
+      </p>
+    );
+  }
+  return (
+    <section className="card mt-4 p-4 text-left" aria-labelledby="revise-h">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <h3 id="revise-h" className="flex-1 text-lg font-extrabold">What to revise ({missed.length})</h3>
+        {onPractise && (
+          <button type="button" className="btn btn-blue !py-2 text-sm" onClick={() => onPractise(missed.map((m) => m.qid))}>
+            <RotateCcw className="h-4 w-4" aria-hidden /> Practise these again
+          </button>
+        )}
+      </div>
+      <p className="mb-3 text-xs font-bold text-slate-500">You missed these the first time. Read the right answer and the reason, then try them again.</p>
+      <ol className="space-y-3">
+        {missed.map(({ qid, challenge }, i) => {
+          const a = answerOf(challenge);
+          return (
+            <li key={qid} className="rounded-xl border-2 border-slate-100 p-3">
+              <p className="text-sm font-extrabold">{i + 1}. {stemOf(challenge)}</p>
+              {a && <p className="mt-1 text-sm font-bold text-emerald-800"><span className="text-slate-500">Answer: </span>{a.answer}</p>}
+              {a?.why && <p className="mt-0.5 text-sm font-semibold text-slate-600">{a.why}</p>}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
 const Footer = ({ children }) => (
   <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-slate-200 bg-white/95 px-4 py-4 backdrop-blur">
     <div className="mx-auto flex max-w-2xl justify-end gap-3">{children}</div>
@@ -246,7 +291,7 @@ const Footer = ({ children }) => (
 
 const Stat = ({ icon, label, value }) => (
   <div className="rounded-2xl border-2 border-slate-200 p-3">
-    <p className="flex items-center gap-1 text-xs font-extrabold uppercase text-slate-500">{icon}{label}</p>
-    <p className="text-2xl font-black">{value}</p>
+    <p className="flex items-center gap-1 text-xs font-extrabold text-slate-500">{icon}{label}</p>
+    <p className="text-2xl font-extrabold">{value}</p>
   </div>
 );

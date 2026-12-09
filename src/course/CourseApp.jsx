@@ -6,6 +6,9 @@ import MistakeBankModal from '../components/MistakeBankModal.jsx';
 import NotesBuilder from '../notes/NotesBuilder.jsx';
 import DemoGallery from '../components/DemoGallery.jsx';
 import ReviewBanner from '../components/ReviewBanner.jsx';
+import PracticePanel from '../components/PracticePanel.jsx';
+import { pickPractice, practisedLessons, weakSubs } from '../lib/practice.js';
+import StructuredPlayer from '../exam/StructuredPlayer.jsx';
 import { useProgress } from '../lib/store.js';
 import { dueIds, SESSION_SIZE } from '../lib/srs.js';
 import { checkTotal } from '../lib/overview.js';
@@ -46,7 +49,8 @@ export default function CourseApp({ onHome, config, deep }) {
   const [view, setView] = useState(() => {
     // Assigned work opens straight into the item (#/physics/go:lesson:<id>), even if it is not unlocked yet.
     if (deep?.startsWith('go:')) {
-      const [, k, gid] = deep.split(':');
+      const [, k, gid, cid, aid] = deep.split(':');
+      const work = cid && aid ? { classroomId: cid, assignmentId: aid } : null;
       for (const u of units) {
         const sub = k === 'lesson' && u.submodules.find((x) => x.id === gid);
         if (sub) return { name: 'lesson', unit: u, sub, items: buildLessonItems(sub, qItem) };
@@ -55,7 +59,7 @@ export default function CourseApp({ onHome, config, deep }) {
           return { name: 'boss', unit: u, ids: pickRandom(ids, ids.length) };
         }
         const paper = k === 'paper' && (u.papers || []).find((x) => x.id === gid);
-        if (paper) return { name: 'paper', unit: u, paper, ids: paper.round ? pickRandom(paper.ids, paper.round) : paper.ids };
+        if (paper) return { name: 'paper', unit: u, paper, work, ids: paper.round ? pickRandom(paper.ids, paper.round) : paper.ids };
       }
     }
     if (deep === 'notes') return { name: 'notes' };
@@ -95,6 +99,17 @@ export default function CourseApp({ onHome, config, deep }) {
     setView({ name: 'drill', ids: [...ids] });
   }, []);
 
+  // Practice on demand: questions only, least-known first, topics mixed.
+  const practise = useCallback((ids, title) => {
+    if (ids.length) setView({ name: 'practice', ids, title, n: Date.now() });
+  }, []);
+  const practiseSub = useCallback((sub) => practise(pickPractice([sub], subQuestionIds, state.srs), `Practice: ${sub.title}`), [practise, state.srs, subQuestionIds]);
+  const practiseMixed = useCallback(() => practise(pickPractice(practisedLessons(units, state, isSubUnlocked), subQuestionIds, state.srs), 'Mixed practice'), [practise, state, isSubUnlocked, units, subQuestionIds]);
+  const practiseWeak = useCallback(() => practise(pickPractice(weakSubs(units, state), subQuestionIds, state.srs), 'Fix weak spots'), [practise, state, units, subQuestionIds]);
+  const againMissed = useCallback((ids) => practise(ids, 'Questions you missed'), [practise]);
+  const weakList = weakSubs(units, state);
+  const doneCount = units.reduce((n, u) => n + u.submodules.filter((s) => state.subs?.[s.id]?.done).length, 0);
+
   let body;
   if (view.name === 'lesson') {
     const { unit, sub } = view;
@@ -108,6 +123,7 @@ export default function CourseApp({ onHome, config, deep }) {
         items={view.items}
         actions={{ ...baseActions, subId: sub.id }}
         onExit={exit}
+        onPractise={againMissed}
         onNextSub={nextSub ? () => startSub(unit, nextSub) : null}
         CardView={CardView}
       />
@@ -122,9 +138,12 @@ export default function CourseApp({ onHome, config, deep }) {
         items={view.ids.map(qItem)}
         actions={{ ...baseActions, unitId: view.unit.id }}
         onExit={exit}
+        onPractise={againMissed}
         CardView={CardView}
       />
     );
+  } else if (view.name === 'paper' && view.paper.kind === 'structured') {
+    body = <StructuredPlayer key={view.paper.id} set={view.paper} best={state.exams} onRecord={recordExam} onExit={exit} work={view.work || null} unitLabel={`Unit ${view.unit.number} · Structured`} />;
   } else if (view.name === 'paper') {
     const { paper } = view;
     body = (
@@ -139,6 +158,7 @@ export default function CourseApp({ onHome, config, deep }) {
           onComplete: (firstTry, total) => recordExam(paper.id, Math.round((firstTry / total) * 100)),
         }}
         onExit={exit}
+        onPractise={againMissed}
         CardView={CardView}
       />
     );
@@ -149,6 +169,20 @@ export default function CourseApp({ onHome, config, deep }) {
   } else if (view.name === 'demo') {
     const demo = demos?.find((d) => d.id === view.demoId);
     body = demo ? <demo.Component onBack={() => setView({ name: 'demos' })} /> : null;
+  } else if (view.name === 'practice') {
+    body = (
+      <LessonPlayer
+        key={`practice-${view.n}`}
+        mode="practice"
+        title={view.title}
+        badge="Practice"
+        items={view.ids.map(qItem)}
+        actions={baseActions}
+        onExit={exit}
+        onPractise={againMissed}
+        CardView={CardView}
+      />
+    );
   } else if (view.name === 'review') {
     body = (
       <LessonPlayer
@@ -160,6 +194,7 @@ export default function CourseApp({ onHome, config, deep }) {
         items={view.ids.map(qItem)}
         actions={baseActions}
         onExit={exit}
+        onPractise={againMissed}
         CardView={CardView}
       />
     );
@@ -173,6 +208,7 @@ export default function CourseApp({ onHome, config, deep }) {
         items={view.ids.map(qItem)}
         actions={baseActions}
         onExit={exit}
+        onPractise={againMissed}
         CardView={CardView}
       />
     );
@@ -195,6 +231,7 @@ export default function CourseApp({ onHome, config, deep }) {
           showUnits
         />
         <ReviewBanner count={due.length} onStart={() => setView({ name: 'review', ids: due.slice(0, SESSION_SIZE) })} />
+        <PracticePanel doneCount={doneCount} weakTitles={weakList.map((s) => s.title)} onMixed={practiseMixed} onWeak={practiseWeak} />
         <UnitDashboard
           units={units}
           heading={heading}
@@ -206,6 +243,7 @@ export default function CourseApp({ onHome, config, deep }) {
           onSelectUnit={setActiveUnitId}
           onStartSub={startSub}
           onStartBoss={startBoss}
+          onPractiseSub={practiseSub}
           onStartPaper={startPaper}
         />
       </>

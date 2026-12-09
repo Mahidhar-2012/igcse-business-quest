@@ -21,11 +21,13 @@ import { circuitsPaper } from './papers/circuits.js';
 import { radioPaper } from './papers/radio.js';
 import { extendedSets } from './extended.js';
 import { writtenSets } from './written.js';
+import { unit1Structured } from './structured.js';
 import { extrasA } from './units/extras_a.js';
 import { extrasB } from './units/extras_b.js';
 import { extrasC } from './units/extras_c.js';
 import { applyOverlay, dropPractical } from '../../data/overlay.js';
 import { hard } from './hard.js';
+import { exam } from './exam.js';
 import { FIGURES } from './figures.js';
 
 const paper = (id, title, questions) => ({ id, title, questions });
@@ -118,6 +120,9 @@ dropPractical(units, {
   },
 });
 
+// Written exam questions and extra practice so every lesson meets the quality bar.
+applyOverlay(units, exam);
+
 /** Extended (Paper 2) multiple-choice questions 2020-2025, one random-round set per topic group. */
 const SESSION = { m: 'Feb/Mar', s: 'May/Jun', w: 'Oct/Nov' };
 const extQuestions = (rows) =>
@@ -165,6 +170,11 @@ for (const [g, uid, title] of EXT) {
   const unit = units.find((u) => u.id === uid);
   unit.papers.push({ id: `${uid}-wr-${g}`, kind: 'written', title: `Extended written questions 2020–2025: ${title}`, questions: writtenQuestions(rows), round: 6 });
 }
+/** Original Cambridge-style structured questions (multi-part, with a mark scheme), marked by the student or from a photo. */
+const STRUCTURED = [['p1', unit1Structured]];
+for (const [uid, questions] of STRUCTURED) {
+  units.find((u) => u.id === uid).papers.unshift({ id: `${uid}-sq`, kind: 'structured', title: 'Structured exam questions', questions });
+}
 /** Past-paper sets get ids so that missed questions land in the mistake bank. */
 for (const unit of units) {
   for (const p of unit.papers) p.ids = p.questions.map((_, i) => `${p.id}:${i}`);
@@ -187,6 +197,7 @@ export const questionIndex = (() => {
       );
     }
     for (const p of unit.papers) {
+      if (p.kind === 'structured') continue; // not single-answer questions, so never in reviews or the mistake bank
       p.questions.forEach((challenge, i) => {
         const qid = `${p.id}:${i}`;
         map[qid] = { unit, sub: { id: p.id, title: p.title }, challenge, qid };

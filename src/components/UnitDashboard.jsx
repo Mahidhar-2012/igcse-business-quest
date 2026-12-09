@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Lock, Check, Star, Crown, Swords, Play, FileText } from 'lucide-react';
+import { Lock, Check, Star, Crown, Swords, Play, FileText, Dumbbell } from 'lucide-react';
 
 export const UNIT_COLORS = {
   emerald: '#10b981',
@@ -31,7 +31,7 @@ export function ProgressRing({ value, color, size = 64, stroke = 7, children }) 
           style={{ transition: 'stroke-dashoffset .6s ease' }}
         />
       </svg>
-      <div className="absolute inset-0 grid place-items-center text-sm font-black">{children}</div>
+      <div className="absolute inset-0 grid place-items-center text-sm font-extrabold">{children}</div>
     </div>
   );
 }
@@ -44,7 +44,7 @@ const Stars = ({ n, size = 'h-4 w-4' }) => (
   </span>
 );
 
-export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeUnitId, onSelectUnit, onStartSub, onStartBoss, onStartExam, onStartPaper, units, heading = 'IGCSE Business 0264', gradient = 'from-emerald-700 to-emerald-600' }) {
+export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeUnitId, onSelectUnit, onStartSub, onStartBoss, onStartExam, onStartPaper, onPractiseSub, units, heading = 'IGCSE Business 0264', gradient = 'from-emerald-700 to-emerald-600' }) {
   const unit = units.find((u) => u.id === activeUnitId) || units[0];
   const pathRef = useRef(null);
   const lastUnit = useRef(activeUnitId);
@@ -63,40 +63,45 @@ export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeU
   );
 
   return (
-    <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 pb-16 pt-6 outline-none">
-      <section className={`mb-6 rounded-3xl bg-gradient-to-br ${gradient} p-6 text-white`}>
-        <h1 className="text-3xl font-black">{heading}</h1>
-        <p className="mt-1 font-bold text-white/90">
-          {doneSubs}/{totalSubs} lessons done · {overall}% overall mastery · Active recall beats re-reading.
-        </p>
-        <div className="mt-4 h-3 overflow-hidden rounded-full bg-white/30" role="progressbar" aria-valuenow={overall} aria-valuemin={0} aria-valuemax={100} aria-label="Overall mastery">
-          <div className="h-full rounded-full bg-white transition-all duration-700" style={{ width: `${overall}%` }} />
+    <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 pb-16 pt-6 outline-none xl:max-w-6xl lg:px-8">
+      <section className={`relative mb-8 flex overflow-hidden rounded-r-xl rounded-l-sm bg-gradient-to-br ${gradient}`} style={{ boxShadow: '0 6px 0 -2px rgba(20,30,70,.25)' }}>
+        <span className="w-4 shrink-0" style={{ background: 'rgba(0,0,0,.28)', backgroundImage: 'repeating-linear-gradient(transparent 0 11px, rgba(255,255,255,.55) 11px 16px)', backgroundSize: '2px 100%', backgroundRepeat: 'repeat-y', backgroundPosition: 'center' }} aria-hidden />
+        <div className="flex-1 p-5 sm:p-6">
+          <div className="max-w-md rounded-md px-4 pb-3 pt-2 text-[#1d2b53]" style={{ backgroundColor: '#fff', backgroundImage: 'repeating-linear-gradient(transparent 0 31px, #d3def2 31px 32px)', backgroundPosition: '0 8px' }}>
+            <h1 className="text-2xl font-extrabold leading-[32px] sm:text-[1.7rem]">{heading}</h1>
+            <p className="font-hand text-xl font-bold leading-[32px] text-[#1b33a8]">{doneSubs} of {totalSubs} lessons done, {overall}% mastered</p>
+            <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[#eaf0fb]" role="progressbar" aria-valuenow={overall} aria-valuemin={0} aria-valuemax={100} aria-label="Overall mastery">
+              <div className="h-full rounded-full bg-[#2445d6] transition-all duration-700" style={{ width: `${overall}%` }} />
+            </div>
+          </div>
         </div>
       </section>
 
-      <h2 className="mb-3 text-xs font-extrabold uppercase tracking-widest text-slate-500">Choose a unit</h2>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {units.map((u) => {
+      <h2 className="mb-3 text-xl font-extrabold">Choose a unit</h2>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+        {units.map((u, ui) => {
           const st = unitStats[u.id];
           const active = u.id === unit.id;
+          const uc = UNIT_COLORS[u.color];
           return (
             <button
               key={u.id}
               type="button"
               onClick={() => onSelectUnit(u.id)}
               aria-pressed={active}
-              className={`card flex flex-col items-center gap-2 p-4 text-center transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300 ${
-                active ? 'ring-4 ring-offset-2' : ''
+              className={`card group relative flex flex-col items-center gap-2 overflow-hidden p-4 pt-5 text-center transition hover:border-slate-300 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300 ${
+                active ? 'ring-4 ring-offset-2 ring-offset-[var(--page)]' : ''
               }`}
-              style={active ? { borderColor: UNIT_COLORS[u.color], '--tw-ring-color': UNIT_COLORS[u.color] + '55' } : undefined}
+              style={active ? { borderColor: uc, '--tw-ring-color': uc + '55' } : undefined}
             >
-              <ProgressRing value={st.mastery} color={UNIT_COLORS[u.color]} size={72}>
+              <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: uc }} aria-hidden />
+              <ProgressRing value={st.mastery} color={uc} size={72}>
                 <span className="text-2xl">{u.emoji}</span>
               </ProgressRing>
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Unit {u.number}</span>
-              <span className="text-sm font-black leading-tight">{u.title}</span>
+              <span className="text-xs font-bold text-slate-500">Unit {u.number}</span>
+              <span className="text-sm font-extrabold leading-tight">{u.title}</span>
               <span className="flex items-center gap-2 text-xs font-bold text-slate-500">
-                {st.mastery}% · {st.subsDone}/{st.total}
+                {st.subsDone} of {st.total} lessons, {st.mastery}%
                 {st.crown > 0 && <Crown className="h-4 w-4 fill-amber-400 text-amber-500" aria-label="Boss defeated" />}
               </span>
             </button>
@@ -106,10 +111,10 @@ export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeU
 
       <section ref={pathRef} className="mt-10 scroll-mt-24" aria-label={`Unit ${unit.number} skill path`}>
         <div className="mb-6 flex items-center gap-3">
-          <span className="text-4xl" aria-hidden>{unit.emoji}</span>
+          <span className="grid h-16 w-16 place-items-center rounded-2xl text-4xl" style={{ background: `color-mix(in srgb, ${UNIT_COLORS[unit.color]} 22%, var(--surface))` }} aria-hidden>{unit.emoji}</span>
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-widest" style={{ color: `color-mix(in srgb, ${UNIT_COLORS[unit.color]} 55%, black)` }}>Unit {unit.number}</p>
-            <h2 className="text-2xl font-black">{unit.title}</h2>
+            <p className="text-sm font-bold text-slate-500">Unit {unit.number}</p>
+            <h2 className="text-2xl font-extrabold">{unit.title}</h2>
           </div>
         </div>
 
@@ -127,19 +132,19 @@ export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeU
                   disabled={!unlocked}
                   onClick={() => onStartSub(unit, sub)}
                   aria-label={`${sub.title}${rec?.done ? `, completed with ${rec.stars} stars` : isNext ? ', next up' : unlocked ? ', start' : ', locked'}`}
-                  className={`grid h-20 w-20 shrink-0 ${isNext ? 'ring-4 ring-offset-4' : ''} place-items-center rounded-full border-b-8 text-white transition active:translate-y-1 active:border-b-4 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-sky-300`}
+                  className={`grid h-20 w-20 shrink-0 ${isNext ? 'pulse-ring' : ''} place-items-center rounded-full border-b-8 text-white transition duration-200 enabled:hover:scale-105 active:translate-y-1 active:border-b-4 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-sky-300`}
                   style={{
-                    '--tw-ring-color': color + '66',
-                    background: unlocked ? color : '#cbd5e1',
-                    borderColor: unlocked ? color + 'aa' : '#94a3b8',
-                    filter: unlocked ? undefined : 'saturate(0.6)',
+                    '--ring': color + 'aa',
+                    background: unlocked ? color : 'var(--sl-300)',
+                    borderColor: unlocked ? `color-mix(in srgb, ${color} 70%, black)` : 'var(--sl-400)',
+                    
                   }}
                 >
                   {!unlocked ? <Lock className="h-8 w-8" /> : rec?.done ? <Check className="h-10 w-10" strokeWidth={4} /> : <Play className="h-9 w-9 fill-white" />}
                 </button>
                 <div className="min-w-0">
-                  {isNext && <span className="mb-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-amber-900">Next up</span>}
-                  <p className="font-black leading-tight">{sub.title}</p>
+                  {isNext && <span className="hl mb-1 inline-block font-hand text-xl font-bold leading-6">Next up</span>}
+                  <p className="font-extrabold leading-tight">{sub.title}</p>
                   <p className="text-xs font-bold text-slate-500">
                     Syllabus {sub.syllabus} · {sub.cards.length} bytes ·{' '}
                     {sub.challenges.length + sub.cards.reduce((n, c) => n + c.tests.length, 0) === 0
@@ -147,6 +152,11 @@ export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeU
                       : `${sub.cards.reduce((n, c) => n + c.tests.length, 0) + Math.min(6, sub.challenges.length)} questions`}
                   </p>
                   {rec?.done && <Stars n={rec.stars} />}
+                  {rec?.done && onPractiseSub && (sub.challenges.length + sub.cards.reduce((n, c) => n + c.tests.length, 0)) > 0 && (
+                    <button type="button" onClick={() => onPractiseSub(sub)} className="mt-1 inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-1 text-xs font-extrabold text-sky-800 hover:bg-sky-200">
+                      <Dumbbell className="h-3.5 w-3.5" aria-hidden /> Practise
+                    </button>
+                  )}
                 </div>
               </li>
             );
@@ -165,13 +175,13 @@ export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeU
                     disabled={!open}
                     onClick={() => onStartBoss(unit)}
                     aria-label={`Unit ${unit.number} mega quiz${open ? '' : ', locked until every lesson is complete'}`}
-                    className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-b-8 text-white transition active:translate-y-1 active:border-b-4 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+                    className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-b-8 text-white transition duration-200 enabled:hover:scale-105 active:translate-y-1 active:border-b-4 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
                     style={{ background: open ? '#e11d48' : '#cbd5e1', borderColor: open ? '#9f1239' : '#94a3b8' }}
                   >
                     {open ? <Swords className="h-9 w-9" /> : <Lock className="h-8 w-8" />}
                   </button>
                   <div>
-                    <p className="font-black">Unit {unit.number} Mega Quiz</p>
+                    <p className="font-extrabold">Unit {unit.number} Mega Quiz</p>
                     <p className="text-xs font-bold text-slate-500">{unit.submodules.length * 5} questions · 5 from every lesson</p>
                     {unitStats[unit.id].crown > 0 && <Stars n={unitStats[unit.id].crown} />}
                   </div>
@@ -188,15 +198,15 @@ export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeU
                 <button
                   type="button"
                   onClick={() => onStartPaper(unit, paper)}
-                  aria-label={`${paper.title}, past paper questions`}
-                  className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-b-8 text-white transition active:translate-y-1 active:border-b-4 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+                  aria-label={paper.kind === 'structured' ? `${paper.title}, Cambridge-style` : `${paper.title}, past paper questions`}
+                  className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-b-8 text-white transition duration-200 enabled:hover:scale-105 active:translate-y-1 active:border-b-4 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
                   style={{ background: '#7c3aed', borderColor: '#5b21b6' }}
                 >
                   <FileText className="h-9 w-9" />
                 </button>
                 <div>
-                  <p className="font-black">{paper.kind === 'written' ? 'Written exam questions' : 'Past paper practice'}</p>
-                  <p className="text-xs font-bold text-slate-500">{paper.title} · {paper.round ? `${paper.round} random of ${paper.ids.length}` : paper.ids.length} {paper.kind === 'written' ? 'written questions, self-marked' : 'exam questions with diagrams'}</p>
+                  <p className="font-extrabold">{paper.kind === 'structured' ? 'Cambridge-style questions' : paper.kind === 'written' ? 'Written exam questions' : 'Past paper practice'}</p>
+                  <p className="text-xs font-bold text-slate-500">{paper.kind === 'structured' ? `${paper.questions.length} multi-part questions with a full mark scheme` : <>{paper.title} · {paper.round ? `${paper.round} random of ${paper.ids.length}` : paper.ids.length} {paper.kind === 'written' ? 'written questions, self-marked' : 'exam questions with diagrams'}</>}</p>
                   {best > 0 && <p className="text-xs font-extrabold text-violet-600">Best: {best}%</p>}
                 </div>
               </li>
@@ -214,13 +224,13 @@ export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeU
                   disabled={!open}
                   onClick={() => onStartExam(unit, exam)}
                   aria-label={`${exam.title}${open ? '' : ', locked until every lesson is complete'}`}
-                  className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-b-8 text-white transition active:translate-y-1 active:border-b-4 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+                  className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-b-8 text-white transition duration-200 enabled:hover:scale-105 active:translate-y-1 active:border-b-4 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
                   style={{ background: open ? '#7c3aed' : '#cbd5e1', borderColor: open ? '#5b21b6' : '#94a3b8' }}
                 >
                   {open ? <FileText className="h-9 w-9" /> : <Lock className="h-8 w-8" />}
                 </button>
                 <div>
-                  <p className="font-black">{exam.paper === 1 ? 'Paper 1 practice' : 'Paper 2 case study'}</p>
+                  <p className="font-extrabold">{exam.paper === 1 ? 'Paper 1 practice' : 'Paper 2 case study'}</p>
                   <p className="text-xs font-bold text-slate-500">{exam.title} · {marks} marks · written, self-marked</p>
                   {best > 0 && <p className="text-xs font-extrabold text-violet-600">Best: {best}%</p>}
                 </div>

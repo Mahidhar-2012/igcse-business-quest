@@ -4,6 +4,7 @@ import { getClassroom, removeStudent, setArchived } from '../lib/classrooms.js';
 import { classStats, recentActivity } from '../lib/classActivity.js';
 import { useLiveRoster, useLiveAssignments } from './live.js';
 import { AssignmentsPanel } from './Assignments.jsx';
+import { MarkingReviewPanel } from './MarkingReview.jsx';
 import { classWork } from '../lib/assignWork.js';
 import { dayKey } from '../lib/srs.js';
 import { Stat, LiveBadge, ActiveDot, Bar, ActivityFeed, NOT_ENOUGH } from './parts.jsx';
@@ -106,6 +107,7 @@ function Roster({ room }) {
       </section>
 
       <AssignmentsPanel room={room} students={students} assignments={assignments} error={workErr} />
+      <MarkingReviewPanel room={room} now={now} />
 
       {students && students.length > 0 && (
         <div className="grid gap-4 lg:grid-cols-2">

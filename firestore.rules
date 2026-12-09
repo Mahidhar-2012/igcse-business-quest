@@ -289,5 +289,26 @@ service cloud.firestore {
       // The student can leave; the classroom's teacher can remove them.
       allow delete: if isUser(uid) || teachesClass(cid);
     }
+
+    // ---- photo and AI marking ---------------------------------------------------------------------------------
+    // Markings are written only by the marking server (Cloud Functions, admin access), never by an app.
+    //   users/{uid}/markings/{mid}             the student's own copy: what was read, marks per scheme line, feedback
+    //   classrooms/{cid}/markings/{mid}        a copy for the teacher when the work was done for that classroom
+    //   markUsage/{uid_day}                    the daily cap counter (no app access at all)
+    // A student may only flag a part as "that's not what I wrote"; teacher approval goes through the server.
+    match /users/{uid}/markings/{mid} {
+      allow read: if isUser(uid);
+      allow update: if isUser(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dispute'])
+        && request.resource.data.dispute.keys().hasOnly(['part', 'text', 'at'])
+        && request.resource.data.dispute.part is string
+        && request.resource.data.dispute.part.size() <= 12
+        && request.resource.data.dispute.text is string
+        && request.resource.data.dispute.text.size() <= 500
+        && request.resource.data.dispute.at == request.time;
+    }
+    match /classrooms/{cid}/markings/{mid} {
+      allow read: if teachesClass(cid) || (signedIn() && resource.data.uid == request.auth.uid);
+    }
   }
 }

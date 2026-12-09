@@ -24,9 +24,9 @@ export const h6 = {
       ['The law requires firms to hold cash equal to their yearly sales', 'No such law.'],
     ], 0)),
     'u6-business-cycle:c0.0': ao(2, mc('Output has fallen for two years, unemployment is 14% and demand is very weak. Which stage of the business cycle is this?', [
-      ['Slump (deep recession)', 'Correct.'],
+      ['Slump', 'Correct.'],
       ['Boom', 'High output.'],
-      ['Early recovery', 'Output would be starting to rise.'],
+      ['Recovery', 'Output would be starting to rise.'],
       ['Peak', 'Output would be at its highest.'],
     ], 0)),
     'u6-business-cycle:c1.0': ao(4, mc('In a recession a luxury car dealer’s sales fall 40% while a budget supermarket’s rise 5%. Which explanation is best?', [
@@ -37,8 +37,8 @@ export const h6 = {
     ], 0)),
     'u6-business-cycle:c3.0': ao(4, mc('Ingredient costs rise 8% through inflation. A restaurant fears customers will not pay more. Which statement is best?', [
       ['If it cannot raise prices, margins fall; it may need to cut other costs or adjust the menu', 'Correct.'],
-      ['Profit margins are unaffected, since customers always accept price rises', 'Not true.'],
-      ['Margins rise, because higher ingredient costs mean more is spent per meal', 'Not true.'],
+      ['Profit margins are unaffected, since customers always accept any price rises', 'Not true.'],
+      ['Margins rise, because higher ingredient costs mean customers spend more per meal', 'Not true.'],
       ['The restaurant must close, since inflation always forces firms out of business', 'Too extreme.'],
     ], 0)),
     'u6-business-cycle:c4.0': ao(4, mc('An economy grows at 4% a year. Which effect is best justified for a furniture retailer?', [
@@ -87,15 +87,15 @@ export const h6 = {
     ], 0)),
     'u6-government-policy:c5.0': ao(4, mc('A business with a large variable-rate loan sees interest rates rise by 2 percentage points. Which response is best justified?', [
       ['Reduce debt or fix the interest rate, and delay new borrowing, to limit costs', 'Correct.'],
-      ['Borrow more at once, since higher rates mean cheaper repayments', 'Opposite.'],
+      ['Borrow more at once, since higher interest rates mean cheaper loan repayments', 'Opposite.'],
       ['Ignore the change, since interest has no effect on business costs', 'It does.'],
-      ['Stop paying interest until rates fall back to their earlier level', 'Not allowed.'],
+      ['Stop paying the interest until rates fall back to their earlier level', 'Not allowed.'],
     ], 0)),
     'u6-government-policy:c6.0': ao(4, mc('A government cuts corporation tax from 25% to 15% hoping for more investment. Which condition would make this most successful?', [
       ['Firms use the extra retained profit to invest and expand rather than only pay dividends', 'Correct.'],
       ['Firms pay the extra profit as dividends and invest nothing in new projects', 'Does not meet the aim.'],
-      ['Firms move abroad, since a lower tax rate makes the country unattractive', 'Opposite.'],
-      ['Firms cut staff to keep the tax saving as extra profit for owners', 'Does not meet the aim.'],
+      ['Firms move abroad, since a lower tax rate makes the country less attractive to them', 'Opposite.'],
+      ['Firms cut staff in order to keep the tax saving as extra profit for the owners', 'Does not meet the aim.'],
     ], 0)),
 
     // ---------- Globalisation and trade ----------
@@ -125,20 +125,20 @@ export const h6 = {
     ], 0)),
     'u6-globalisation:c0.0': ao(3, mc('A clothing firm designs in Italy, makes in Vietnam and sells online worldwide using cargo ships and the internet. Which factor explains this most?', [
       ['Better transport and communication technology', 'Correct.'],
-      ['Higher tariffs between countries', 'Barriers slow globalisation.'],
-      ['Falling world population', 'Not relevant.'],
-      ['Strict limits on foreign investment', 'Barriers slow globalisation.'],
+      ['Higher tariffs between most countries', 'Barriers slow globalisation.'],
+      ['A falling world population', 'Not relevant.'],
+      ['Strict limits on foreign direct investment', 'Barriers slow globalisation.'],
     ], 0)),
     'u6-globalisation:c3.0': ao(4, mc('A government introduces an import quota on steel. Who benefits most, and who loses most?', [
       ['Domestic steel producers benefit; steel-using manufacturers lose from higher prices', 'Correct.'],
-      ['Steel-using manufacturers benefit; domestic steel producers lose sales', 'Reversed.'],
+      ['Steel-using manufacturers benefit; domestic steel producers lose sales to imports', 'Reversed.'],
       ['Foreign producers benefit; domestic steel producers lose most', 'Foreign producers are restricted.'],
-      ['Everyone benefits equally, because the quota has no effect on prices', 'Not true.'],
+      ['Everyone benefits equally, because the quota has no effect on steel prices at all', 'Not true.'],
     ], 0)),
     'u6-globalisation:c4.0': ao(4, mc('A multinational builds a factory in a country with a high import tariff on its goods. Which reason is best justified?', [
       ['It avoids the tariff by producing locally and can serve the market more cheaply', 'Correct.'],
-      ['It wants to pay the tariff on every unit, to help the host economy', 'Not logical.'],
-      ['It plans to export nothing, because tariffs forbid local production', 'Not logical.'],
+      ['It wants to pay the tariff on every unit it sells, to help the host economy', 'Not logical.'],
+      ['It plans to export nothing, because import tariffs forbid any local production', 'Not logical.'],
       ['It wants higher costs, so that its brand seems more exclusive', 'Not logical.'],
     ], 0)),
     'u6-globalisation:c5.0': ao(3, mc('A multinational factory employs 2,000 local people and exports 70% of its output. Which pair is an advantage to the host country?', [
@@ -161,15 +161,15 @@ export const h6 = {
     ], 0)),
     'u6-globalisation:c9.0': ao(4, mc('A small local furniture firm fears globalisation. Which approach is best justified as an opportunity?', [
       ['Sell unique designs online to overseas customers and source cheaper materials abroad', 'Correct.'],
-      ['Lower the quality to compete only on price with the large importers', 'Weak response.'],
+      ['Lower the quality of its furniture to compete only on price with large importers', 'Weak response.'],
       ['Close the business, since no small firm can ever compete', 'Too extreme.'],
-      ['Ask the government to stop all imports of furniture permanently', 'Not under the firm’s control.'],
+      ['Ask the government to stop all imports of furniture into the country permanently', 'Not under the firm’s control.'],
     ], 0)),
     'u6-globalisation:c10.0': ao(4, mc('Which statement best evaluates a UK pharmaceutical firm opening a plant in India?', [
       ['Lower labour costs and new market access, but cultural, legal and communication challenges', 'Correct.'],
-      ['Higher labour costs and a smaller market, but no cultural challenges at all', 'Opposite.'],
+      ['Higher labour costs and a smaller market, but no cultural or legal challenges at all', 'Opposite.'],
       ['No effect on costs or markets, since location does not matter to firms', 'Location matters.'],
-      ['Certain profit, since overseas plants never face any legal difficulties', 'No such certainty.'],
+      ['Certain profit, since overseas plants never face any legal or cultural difficulties', 'No such certainty.'],
     ], 0)),
     'u6-globalisation:c11.0': ao(4, mc('A 25% tariff protects a country’s car industry. Which long-term risk is best justified?', [
       ['Domestic firms may become less efficient without competition', 'Correct.'],
@@ -193,8 +193,8 @@ export const h6 = {
     ], 0)),
     'u6-environment-ethics:2': ao(4, mc('Which statement best explains why some firms choose to be ethical even when it raises costs?', [
       ['A good reputation can build loyalty, attract staff and reduce risk of boycotts', 'Correct.'],
-      ['Ethical behaviour always lowers costs in the short run for any firm', 'Not true.'],
-      ['The law forbids firms from making any profit if they are ethical', 'Not true.'],
+      ['Ethical behaviour always lowers costs in the short run, for any kind of firm', 'Not true.'],
+      ['The law forbids firms from making any profit if they choose to be ethical', 'Not true.'],
       ['Ethical firms are exempt from all taxes and regulations', 'Not true.'],
     ], 0)),
     'u6-environment-ethics:5': ao(3, mc('Which is a method pressure groups use to influence business decisions?', [
@@ -212,8 +212,8 @@ export const h6 = {
     'u6-environment-ethics:7': ao(2, mc('Which of these is an example of resource depletion?', [
       ['Fishing so heavily that fish stocks collapse', 'Correct.'],
       ['A factory releasing smoke into the air', 'Pollution.'],
-      ['A river being polluted with waste', 'Pollution.'],
-      ['Noise from a nearby airport', 'Noise pollution.'],
+      ['A river being polluted with factory waste', 'Pollution.'],
+      ['Noise from planes at a nearby airport', 'Noise pollution.'],
     ], 0)),
     'u6-environment-ethics:c0.0': ao(4, mc('A cement works provides 400 jobs and high local taxes, but its dust causes asthma among nearby children. Which pair describes this?', [
       ['External benefits (jobs, taxes) and external costs (dust and health)', 'Correct.'],
@@ -229,9 +229,9 @@ export const h6 = {
     ], 0)),
     'u6-environment-ethics:c2.0': ao(4, mc('A business installs solar panels and sells recycled-material products. Which reason is best justified?', [
       ['To improve reputation, win eco-conscious customers and cut long-run energy costs', 'Correct.'],
-      ['To raise its costs in every year, so that rivals cannot compete', 'Not logical.'],
+      ['To raise its costs in every year, so that smaller rivals cannot afford to compete', 'Not logical.'],
       ['To avoid every tax that is due on the firm’s profits', 'Not logical.'],
-      ['To stop customers from buying its products from other shops', 'Not logical.'],
+      ['To stop customers from buying similar products from any other shops', 'Not logical.'],
     ], 0)),
     'u6-environment-ethics:c3.0': ao(4, mc('A new law bans single-use plastic packaging. Which statement best evaluates the effect on a food producer?', [
       ['Costs may rise for new packaging, but the firm may gain a cleaner image', 'Correct.'],
@@ -241,8 +241,8 @@ export const h6 = {
     ], 0)),
     'u6-environment-ethics:c4.0': ao(4, mc('A clothing firm finds that a supplier uses child labour. Which decision is best justified?', [
       ['Switch to audited ethical suppliers, protecting its reputation and long-term sales', 'Correct.'],
-      ['Keep the supplier quiet, since lower costs matter more than ethics', 'Risky.'],
-      ['Ask customers to pay more but make no change to its suppliers', 'Does not solve the problem.'],
+      ['Keep the supplier and stay quiet, since lower costs matter more than ethics', 'Risky.'],
+      ['Ask customers to pay more, but make no change at all to its suppliers', 'Does not solve the problem.'],
       ['Close all of its shops, since it can no longer be sure of its stock', 'Extreme.'],
     ], 0)),
     'u6-environment-ethics:c6.0': ao(4, mc('A pressure group runs a social media campaign against a fast-fashion firm’s labour practices. Which result is most likely?', [
@@ -265,8 +265,8 @@ export const h6 = {
     ], 0)),
     'u6-environment-ethics:c9.0': ao(4, mc('A campaign group organises a boycott of a firm’s products. Which response is best justified?', [
       ['Engage with the group, investigate the claims and change policy where justified', 'Correct.'],
-      ['Ignore the boycott entirely and hope that it ends of its own accord', 'Risky.'],
-      ['Threaten legal action against every customer who joins the boycott', 'Damaging.'],
+      ['Ignore the boycott entirely and hope that it soon ends of its own accord', 'Risky.'],
+      ['Threaten legal action against every single customer who joins the boycott', 'Damaging.'],
       ['Raise prices, since customers who remain will accept higher costs', 'Not logical.'],
     ], 0)),
   },
