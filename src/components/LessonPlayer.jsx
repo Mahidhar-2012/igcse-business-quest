@@ -141,20 +141,23 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
   const nextIsQuestion = queue[idx + 1]?.kind === 'q';
   const pct = notesOnly ? Math.round((idx / Math.max(1, queue.length)) * 100) : Math.min(100, Math.round((cleared / total) * 100));
   const label = isCard
-    ? current.recap ? 'Recap' : `Byte ${current.no} of ${current.of}`
+    ? current.recap ? 'Recap' : `Page ${current.no} of ${current.of}`
     : inBoss
-      ? `⚔️ Boss Fight · ${queue.length - idx} left`
+      ? `Boss fight, ${queue.length - idx} left`
       : mode === 'drill'
-        ? `Review · ${queue.length - idx} left`
+        ? `Review, ${queue.length - idx} left`
         : `Question ${Math.min(qNumber, total)} of ${total}`;
 
   /* ---------- Done ---------- */
   if (phase === 'done') {
     return (
       <Shell title={title} badge={badge} pct={100} xp={xp} onExit={onExit}>
-        <div className="card pop p-8 text-center">
-          <Trophy className="mx-auto mb-3 h-14 w-14 text-amber-400" aria-hidden />
-          <h2 className="text-3xl font-extrabold">
+        <div className="lesson-page pop text-center">
+          {!notesOnly && mode !== 'drill' && total > 0 && (
+            <p className="mx-auto mb-2 grid h-24 w-24 -rotate-6 place-items-center rounded-full border-[3px] border-redpen font-hand text-4xl font-bold text-redpen" aria-label={`${firstTry} of ${total} right first time`}>{firstTry}/{total}</p>
+          )}
+          {(notesOnly || mode === 'drill' || !total) && <Trophy className="mx-auto mb-3 h-14 w-14 text-amber-400" aria-hidden />}
+          <h2 className="font-hand text-5xl font-bold leading-tight text-brand-dark">
             {mode === 'drill' ? doneTitle || 'Mistakes cleared!' : mode === 'boss' ? 'Mega Quiz complete!' : mode === 'paper' ? 'Past-paper set complete!' : mode === 'practice' ? 'Practice complete!' : 'Lesson complete!'}
           </h2>
           {mode !== 'drill' && mode !== 'practice' && (
@@ -173,7 +176,7 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
             />
           </div>
           {mode !== 'drill' && mode !== 'practice' && !notesOnly && stars < 3 && (
-            <p className="mt-4 text-sm font-bold text-slate-500">Get every question right first time for 3 stars — replay any time.</p>
+            <p className="mt-4 text-sm font-semibold text-slate-500">Get every question right first time for 3 stars. You can replay it any time.</p>
           )}
         </div>
         {!notesOnly && <Review missed={missed} total={total} onPractise={onPractise} />}
@@ -195,7 +198,7 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
           {toast}
         </div>
       )}
-      <div ref={cardRef} tabIndex={-1} className={`card p-5 outline-none sm:p-6 ${isCard ? '!border-sky-200 !bg-sky-50/60' : ''}`} key={`${idx}-${current.qid || current.card?.title}`}>
+      <div ref={cardRef} tabIndex={-1} className="lesson-page outline-none" key={`${idx}-${current.qid || current.card?.title}`}>
         {inBoss && (
           <p className="mb-3 inline-flex items-center gap-1 rounded-full bg-rose-100 px-3 py-1 text-xs font-extrabold text-rose-700">
             <Swords className="h-3.5 w-3.5" aria-hidden /> Re-test: you missed this one
@@ -218,7 +221,7 @@ export default function LessonPlayer({ mode = 'lesson', title, badge, doneTitle,
 
 function Shell({ title, badge, pct, xp, streak = 0, onExit, label, boss, children }) {
   return (
-    <main id="main" tabIndex={-1} className="mx-auto min-h-screen max-w-2xl px-4 pb-32 pt-4 outline-none">
+    <main id="main" tabIndex={-1} className="mx-auto min-h-screen max-w-2xl px-4 pb-32 pt-4 outline-none lg:max-w-3xl">
       <div className="mb-5 flex items-center gap-3">
         <button type="button" onClick={onExit} aria-label="Exit lesson (Esc)" className="icon-btn">
           <X className="h-6 w-6" />
@@ -239,7 +242,7 @@ function Shell({ title, badge, pct, xp, streak = 0, onExit, label, boss, childre
       <div className="mb-4 flex flex-wrap items-center gap-2">
         {badge && <span className="rounded-full bg-slate-200 px-3 py-1 text-xs font-extrabold text-slate-600">{badge}</span>}
         <h1 className="text-sm font-extrabold text-slate-500">{title}</h1>
-        {label && <span className="ml-auto text-sm font-extrabold text-slate-500">{label}</span>}
+        {label && <span className="ml-auto font-hand text-xl font-bold leading-none text-brand-dark">{label}</span>}
       </div>
       {children}
     </main>
@@ -285,12 +288,12 @@ function Review({ missed, total, onPractise }) {
 
 const Footer = ({ children }) => (
   <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-slate-200 bg-white/95 px-4 py-4 backdrop-blur">
-    <div className="mx-auto flex max-w-2xl justify-end gap-3">{children}</div>
+    <div className="mx-auto flex max-w-2xl justify-end gap-3 lg:max-w-3xl">{children}</div>
   </div>
 );
 
 const Stat = ({ icon, label, value }) => (
-  <div className="rounded-2xl border-2 border-slate-200 p-3">
+  <div className="rounded-lg border-2 border-slate-200 bg-white p-3">
     <p className="flex items-center gap-1 text-xs font-extrabold text-slate-500">{icon}{label}</p>
     <p className="text-2xl font-extrabold">{value}</p>
   </div>

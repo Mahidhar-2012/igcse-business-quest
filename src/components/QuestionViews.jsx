@@ -20,28 +20,30 @@ const AO_CHIP = {
 
 const Prompt = ({ label, ao, fig, children }) => (
   <div className="mb-5">
-    <p className="mb-2 flex flex-wrap items-center gap-2 text-xs font-extrabold text-slate-500">
-      {label}
-      {ao && AO_CHIP[ao] && <span className={`rounded-full px-2 py-0.5 normal-case tracking-normal ${AO_CHIP[ao][1]}`}>{AO_CHIP[ao][0]}</span>}
-    </p>
-    <h2 className="text-xl font-extrabold leading-snug sm:text-2xl">{children}</h2>
+    <div className="page-band">
+      <p className="mb-1.5 flex flex-wrap items-center gap-2 font-hand text-[1.35rem] font-bold leading-none text-brand-dark">
+        {label}
+        {ao && AO_CHIP[ao] && <span className={`rounded-full px-2 py-0.5 font-sans text-xs font-extrabold ${AO_CHIP[ao][1]}`}>{AO_CHIP[ao][0]}</span>}
+      </p>
+      <h2 className="text-xl font-extrabold leading-snug sm:text-2xl">{children}</h2>
+    </div>
     {fig && <Figure fig={fig} />}
   </div>
 );
 
+/** Feedback written in the margin like a teacher's pen: green for right, red for not yet. */
 const Verdict = ({ correct, children }) => (
   <div
     role="status"
     aria-live="polite"
-    className={`pop mt-5 rounded-2xl border-2 p-4 ${
-      correct ? 'border-green-300 bg-green-50 text-green-900' : 'border-rose-300 bg-rose-50 text-rose-900'
-    }`}
+    className="pop mt-5 rounded-lg border-2 border-dashed p-4 pl-5"
+    style={{ borderColor: correct ? 'color-mix(in srgb, #16a34a 55%, transparent)' : 'color-mix(in srgb, var(--red-pen) 60%, transparent)', background: correct ? 'color-mix(in srgb, var(--hl-green) 14%, var(--surface))' : 'color-mix(in srgb, var(--red-pen) 7%, var(--surface))' }}
   >
-    <p className="mb-1 flex items-center gap-2 font-extrabold">
-      {correct ? <Check className="h-5 w-5" aria-hidden /> : <X className="h-5 w-5" aria-hidden />}
-      {correct ? 'Correct!' : 'Not quite — it will come back in the Boss Fight.'}
+    <p className={`mb-1 flex items-center gap-2 font-hand text-2xl font-bold leading-none ${correct ? 'text-green-700' : 'text-redpen'}`}>
+      {correct ? <Check className="h-6 w-6" strokeWidth={3.5} aria-hidden /> : <X className="h-6 w-6" strokeWidth={3.5} aria-hidden />}
+      {correct ? 'Correct!' : 'Not quite. It will come back later.'}
     </p>
-    <div className="text-sm font-semibold leading-relaxed">{children}</div>
+    <div className="text-[0.95rem] font-medium leading-relaxed text-ink">{children}</div>
   </div>
 );
 

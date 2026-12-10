@@ -36,7 +36,7 @@ function Rich({ parts }) {
   return parts.map((part, pi) => {
     const inner = part.segs.map((s, si) =>
       s.entry ? (
-        <mark key={si} title={s.entry.def} className="rounded bg-amber-200/80 px-1 font-extrabold text-amber-950">{s.text}</mark>
+        <mark key={si} title={s.entry.def} className="hl-term">{s.text}</mark>
       ) : (
         <Fragment key={si}>{s.text}</Fragment>
       ),
@@ -47,17 +47,17 @@ function Rich({ parts }) {
 }
 
 const Header = ({ recap, no, of, pc, example, hasTest, hasPractice }) => (
-  <p className="mb-3 flex items-center gap-2 text-xs font-extrabold text-sky-800">
+  <p className="flex items-center gap-2 font-hand text-[1.35rem] font-bold leading-none text-brand-dark">
     {recap ? <Sparkles className="h-4 w-4" aria-hidden /> : <BookOpen className="h-4 w-4" aria-hidden />}
     {recap
-      ? hasPractice ? 'Recap · then a practice round' : 'Recap'
+      ? hasPractice ? 'Recap, then a practice round' : 'Recap'
       : example
-        ? `Worked A* answer · byte ${no} of ${of}`
+        ? `Worked A* answer, page ${no} of ${of}`
         : pc
-          ? `Advantages & disadvantages · byte ${no} of ${of}`
+          ? `Advantages and disadvantages, page ${no} of ${of}`
           : hasTest
-            ? `Knowledge byte ${no} of ${of} · read it, then you’ll be tested`
-            : `Knowledge byte ${no} of ${of}`}
+            ? `Page ${no} of ${of}: read it, then you’ll be tested`
+            : `Page ${no} of ${of}`}
   </p>
 );
 
@@ -87,18 +87,18 @@ function Worked({ ex }) {
   return (
     <div className="space-y-4">
       {ex.stem && (
-        <section className="rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-4 text-sm font-semibold leading-relaxed text-slate-700" aria-label="Case">
+        <section className="rounded-lg border-2 border-sky-200 bg-sky-50/70 p-4 text-sm font-semibold leading-relaxed text-slate-700" aria-label="Case">
           {ex.stem}
         </section>
       )}
-      <section className="rounded-2xl border-2 border-violet-200 bg-white p-4" aria-label="Question">
+      <section className="rounded-lg border-2 border-violet-200 bg-white p-4" aria-label="Question">
         <div className="flex items-start justify-between gap-3">
           <p className="font-extrabold leading-snug">{ex.question}</p>
           <span className="shrink-0 rounded-full bg-amber-100 px-3 py-1 text-sm font-extrabold text-amber-800">[{ex.marks}]</span>
         </div>
         {ex.map && <p className="mt-2 text-xs font-extrabold text-slate-500">Marks: {ex.map}</p>}
       </section>
-      <section className="rounded-2xl border-2 border-green-200 bg-green-50 p-4" aria-label="A star model answer">
+      <section className="rounded-lg border-2 border-green-200 bg-green-50 p-4" aria-label="A star model answer">
         <h3 className="mb-2 text-sm font-extrabold text-green-800">A* answer, colour-coded by objective</h3>
         <ul className="mb-3 flex flex-wrap gap-2 text-[11px] font-extrabold" aria-label="Colour key">
           {Object.values(AO_KEY).map(([label, cls]) => <li key={label} className={`rounded-full px-2 py-0.5 ${cls}`}>{label}</li>)}
@@ -108,7 +108,7 @@ function Worked({ ex }) {
         ))}
       </section>
       {ex.notes?.length > 0 && (
-        <section className="rounded-2xl border-2 border-slate-200 bg-white p-4" aria-label="Why this scores">
+        <section className="rounded-lg border-2 border-slate-200 bg-white p-4" aria-label="Why this scores">
           <h3 className="mb-2 text-sm font-extrabold">Why this earns full marks</h3>
           <ul className="space-y-1.5 text-sm font-semibold leading-snug text-slate-700">
             {ex.notes.map((n) => <li key={n} className="flex gap-2"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-green-500" aria-hidden /><span>{boldify(n)}</span></li>)}
@@ -122,15 +122,15 @@ function Worked({ ex }) {
 function KeyTerms({ terms }) {
   if (!terms.length) return null;
   return (
-    <details className="mt-6 rounded-2xl border-2 border-amber-200 bg-amber-50 p-4" aria-label="Key terms">
-      <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-extrabold text-amber-700">
-        <KeyRound className="h-4 w-4" aria-hidden /> Key terms ({terms.length}) <span className="font-bold normal-case tracking-normal text-slate-500">· tap to see the definitions</span>
+    <details className="sticky mt-7 rounded-sm p-4 pt-5 sm:mr-6" style={{ background: 'var(--hl-yellow)', transform: 'rotate(-0.6deg)' }} aria-label="Key terms">
+      <summary className="flex cursor-pointer list-none items-center gap-2 font-hand text-xl font-bold text-[#1d2b53]">
+        <KeyRound className="h-4 w-4" aria-hidden /> Key terms ({terms.length}) <span className="font-sans text-sm font-semibold text-[#1d2b53]/70">tap to see what they mean</span>
       </summary>
       <dl className="mt-2 space-y-2 text-sm leading-snug">
         {terms.map((t) => (
           <div key={t.term}>
-            <dt className="inline font-extrabold text-amber-900">{t.term}</dt>
-            <dd className="inline font-semibold text-slate-700"> — {t.def}</dd>
+            <dt className="inline font-extrabold text-[#1d2b53]">{t.term}:</dt>
+            <dd className="inline font-medium text-[#1d2b53]"> {t.def}</dd>
           </div>
         ))}
       </dl>
@@ -169,8 +169,10 @@ export default function KnowledgeCard({ card, no, of, recap, hasPractice }) {
 
   return (
     <div className="pop">
-      <Header recap={recap} no={no} of={of} pc={!!card.options} example={!!card.example} hasTest={(card.tests?.length || 0) > 0} hasPractice={hasPractice} />
-      <h2 className="mb-4 text-2xl font-extrabold leading-tight">{card.title}</h2>
+      <div className="page-band">
+        <Header recap={recap} no={no} of={of} pc={!!card.options} example={!!card.example} hasTest={(card.tests?.length || 0) > 0} hasPractice={hasPractice} />
+        <h2 className="mt-1.5 text-2xl font-extrabold leading-tight sm:text-[1.7rem]">{card.title}</h2>
+      </div>
       {card.fig && <Figure fig={card.fig} />}
 
       {view.body.example ? (
@@ -178,7 +180,7 @@ export default function KnowledgeCard({ card, no, of, recap, hasPractice }) {
       ) : view.body.options ? (
         <div className="space-y-4">
           {view.body.options.map((o, oi) => (
-            <section key={oi} className="overflow-hidden rounded-2xl border-2 border-slate-200 bg-white">
+            <section key={oi} className="overflow-hidden rounded-lg border-2 border-slate-200 bg-white">
               <h3 className="border-b-2 border-slate-100 bg-slate-50 px-4 py-2 text-base font-extrabold"><Rich parts={o.name} /></h3>
               <div className="grid sm:grid-cols-2">
                 <div className="border-b-2 border-green-100 bg-green-50/60 p-3 sm:border-b-0 sm:border-r-2">
@@ -198,10 +200,10 @@ export default function KnowledgeCard({ card, no, of, recap, hasPractice }) {
           ))}
         </div>
       ) : (
-        <ul className="space-y-3 text-lg font-semibold leading-snug text-slate-700">
+        <ul className="space-y-3.5 text-lg font-medium leading-relaxed text-ink">
           {view.body.points.map((p) => (
             <li key={p.raw} className="flex gap-3">
-              <span className="mt-2.5 h-2.5 w-2.5 shrink-0 rounded-full bg-sky-quest" aria-hidden />
+              <svg width="14" height="14" viewBox="0 0 14 14" className="mt-[0.55rem] shrink-0" aria-hidden><path d="M2 7.5 Q7 5.5 12 7" fill="none" stroke="var(--brand)" strokeWidth="2.6" strokeLinecap="round" /></svg>
               {p.lines.length === 1 ? <span><Rich parts={p.lines[0]} /></span> : (
                 <ul className="space-y-1.5">
                   {p.lines.map((parts, li) => <li key={li}><Rich parts={parts} /></li>)}

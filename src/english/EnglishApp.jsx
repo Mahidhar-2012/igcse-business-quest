@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LayoutGrid, X, ChevronLeft, ChevronRight, Check, CheckCircle2, Trash2, FileText, PenLine } from 'lucide-react';
+import { LayoutGrid, X, ChevronLeft, ChevronRight, Check, CheckCircle2, Trash2, FileText, PenLine, ClipboardList } from 'lucide-react';
 import { sections, allLessons, SECTION_COLORS } from './data/index.js';
 import { useEnglishProgress } from './useEnglishProgress.js';
 import EnglishCard from './EnglishCard.jsx';
@@ -8,6 +8,7 @@ import { WRITING_GROUPS } from './data/writing.js';
 import { WRITING_MAX } from './data/writingMarks.js';
 import { checkTotal } from '../lib/overview.js';
 import NotesBuilder from '../notes/NotesBuilder.jsx';
+import EnglishPaper, { PaperList } from './EnglishPaper.jsx';
 
 /** English sections as units, so the shared notes builder can print them. */
 const notesUnits = sections.map((s, i) => ({
@@ -110,12 +111,16 @@ export default function EnglishApp({ onHome, deep }) {
   const [open, setOpen] = useState(null); // { section, lesson }
   const [notesOpen, setNotesOpen] = useState(deep === 'notes');
   const [write, setWrite] = useState(deep === 'write' ? 'list' : null); // 'list' | task object | null
+  const [paper, setPaper] = useState(deep === 'papers' ? 'list' : null); // 'list' | paper object | null
   const total = allLessons.length;
   const pct = Math.round((done.length / total) * 100);
 
   if (notesOpen) {
     return <NotesBuilder title="English as a Second Language" code="0510 / 0511" units={notesUnits} onBack={() => setNotesOpen(false)} />;
   }
+
+  if (paper && paper !== 'list') return <EnglishPaper key={paper.id} paper={paper} onExit={() => setPaper('list')} />;
+  if (paper === 'list') return <PaperList onPick={setPaper} onExit={() => setPaper(null)} />;
 
   if (write && write !== 'list') {
     return <EnglishWriting key={write.id} task={write} best={scores[write.id] || 0} onExit={() => setWrite('list')} onScore={(m) => recordScore(write.id, m)} />;
@@ -154,6 +159,9 @@ export default function EnglishApp({ onHome, deep }) {
           </button>
           <span className="text-lg font-extrabold text-sky-700">English ESL Notes</span>
           <span className="ml-auto text-sm font-extrabold text-slate-500">{done.length}/{total} lessons read · {pct}%</span>
+          <button type="button" aria-label="Practice papers" title="Practice papers" onClick={() => setPaper('list')} className="icon-btn !text-sky-600 hover:!bg-sky-50">
+            <ClipboardList className="h-5 w-5" />
+          </button>
           <button type="button" aria-label="Writing practice" title="Writing practice" onClick={() => setWrite('list')} className="icon-btn !text-sky-600 hover:!bg-sky-50">
             <PenLine className="h-5 w-5" />
           </button>
@@ -182,6 +190,15 @@ export default function EnglishApp({ onHome, deep }) {
             The “A* model answers” section holds sample scripts with their exam questions (Cambridge past-paper prompts and student samples, shared for personal study). The other notes are original. Your own past papers and teacher feedback remain the final guide.
           </p>
         </section>
+
+        <button type="button" onClick={() => setPaper('list')} className="lesson-page flex w-full items-center gap-4 text-left transition hover:border-brand focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300">
+          <span className="min-w-0 flex-1">
+            <span className="block font-hand text-xl font-bold leading-tight text-brand-dark">New</span>
+            <span className="block text-xl font-extrabold leading-tight">Practice papers, marked by AI</span>
+            <span className="mt-1 block text-[0.95rem] text-slate-600">Sit a full Reading and Writing paper laid out like the exam. Type your answers, hand it in, and the AI examiner marks every exercise with comments.</span>
+          </span>
+          <ChevronRight className="h-6 w-6 shrink-0 text-slate-400" aria-hidden />
+        </button>
 
         <button type="button" onClick={() => setWrite('list')} className="card flex w-full items-center gap-4 p-4 text-left transition hover:bg-sky-50 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-300" style={{ borderColor: '#0ea5e9' }}>
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sky-500 text-white" aria-hidden><PenLine className="h-6 w-6" /></span>

@@ -1,6 +1,6 @@
 // The left column on laptops and desktops: get anywhere in one click. Hidden on phones, where the bottom bar does this job.
 import { useMemo } from 'react';
-import { House, Brain, FileText, ChartColumn, School, BookOpen, ShieldAlert, Layers } from 'lucide-react';
+import { House, Brain, FileText, ChartColumn, School, BookOpen, ShieldAlert, Layers, ClipboardList } from 'lucide-react';
 import { Logo, ThemeButton, ICONS } from './parts.jsx';
 import AccountButton from './Account.jsx';
 import { loadOverview } from '../lib/overview.js';
@@ -65,6 +65,7 @@ export default function Sidebar({ route, subjects }) {
                   <ul className="mb-1 ml-[1.35rem] mt-0.5 space-y-0.5 border-l-2 pl-2" style={{ borderColor: s.color }}>
                     <li><Item sub href={s.hash} on={!route.book && !deep}><Layers className="h-4 w-4" aria-hidden /> Lessons</Item></li>
                     <li><Item sub href={`${s.hash}/notes`} on={deep === 'notes'}><FileText className="h-4 w-4" aria-hidden /> Notes</Item></li>
+                    {s.id === 'english' && <li><Item sub href="#/english/papers" on={deep === 'papers'}><ClipboardList className="h-4 w-4" aria-hidden /> Practice papers</Item></li>}
                     {hasBook(s.id) && <li><Item sub href={`#/book/${s.id}`} on={!!route.book}><BookOpen className="h-4 w-4" aria-hidden /> Textbook</Item></li>}
                     {s.kind !== 'notes' && <li><Item sub href={`${s.hash}/mistakes`} on={deep === 'mistakes'}><ShieldAlert className="h-4 w-4" aria-hidden /> Mistakes{st && st.mistakes ? ` (${st.mistakes})` : ''}</Item></li>}
                   </ul>

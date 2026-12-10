@@ -5,12 +5,14 @@ import { cloudEnabled, getClient, getStatus } from '../lib/cloud.js';
 
 const env = import.meta.env || {};
 export const photoMarkingOn = cloudEnabled && env.VITE_PHOTO_MARKING === '1';
+/** Typed-answer AI marking (English papers). On with VITE_AI_MARKING=1, or whenever photo marking is on. */
+export const aiMarkingOn = cloudEnabled && (env.VITE_AI_MARKING === '1' || env.VITE_PHOTO_MARKING === '1');
 const REGION = 'asia-south1';
 
 let fnsPromise = null;
 async function fns() {
   const c = await getClient();
-  if (!c) throw new Error('Sign in to use photo marking.');
+  if (!c) throw new Error('Sign in to have your answers marked.');
   fnsPromise ||= import('firebase/functions').then((m) => {
     const f = m.getFunctions(c.app, REGION);
     if (env.VITE_FIREBASE_EMULATOR === '1') m.connectFunctionsEmulator(f, '127.0.0.1', 5001);

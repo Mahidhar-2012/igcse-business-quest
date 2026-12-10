@@ -61,5 +61,5 @@ test('the stand-in marks typed answers and never pretends to read photos', () =>
 
 test('the output schema requires every field the server reads', () => {
   assert.deepEqual(RESULT_SCHEMA.required, ['readable', 'parts', 'overall_feedback']);
-  assert.deepEqual(RESULT_SCHEMA.properties.parts.items.required, ['label', 'transcript', 'awarded', 'feedback', 'unreadable']);
+  assert.deepEqual(RESULT_SCHEMA.properties.parts.items.required, ['label', 'transcript', 'awarded', 'level_marks', 'feedback', 'unreadable']);
 });

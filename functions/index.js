@@ -33,7 +33,8 @@ const REGION = 'asia-south1';
 const BANK = JSON.parse(readFileSync(new URL('./shared/questions.json', import.meta.url), 'utf8'));
 const MAX_PHOTOS = 3;
 const MAX_PHOTO_BYTES = 1_500_000;
-const MAX_TYPED = 2000;
+const MAX_TYPED = 3000;
+const MAX_TYPED_TOTAL = 9000;
 
 /** Today's date in India, YYYY-MM-DD: the daily cap resets at midnight IST. */
 const indiaDay = (d = new Date()) => new Date(d.getTime() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
@@ -56,6 +57,7 @@ function checkInput(data) {
     if (!labels.has(k) || typeof v !== 'string') throw new HttpsError('invalid-argument', 'Bad typed answers.');
     if (v.trim()) cleanTyped[k] = v.slice(0, MAX_TYPED);
   }
+  if (Object.values(cleanTyped).reduce((n, v) => n + v.length, 0) > MAX_TYPED_TOTAL) throw new HttpsError('invalid-argument', 'That answer is too long.');
   if (!images.length && !Object.keys(cleanTyped).length) throw new HttpsError('invalid-argument', 'Add a photo or type an answer first.');
   if (!!classroomId !== !!assignmentId || (classroomId && (typeof classroomId !== 'string' || typeof assignmentId !== 'string'))) {
     throw new HttpsError('invalid-argument', 'Bad assignment.');
@@ -89,7 +91,7 @@ async function takeFromCap(uid) {
 }
 
 export const markAnswer = onCall({ region: REGION, secrets: [ANTHROPIC_API_KEY], memory: '512MiB', timeoutSeconds: 180 }, async (req) => {
-  if (!req.auth) throw new HttpsError('unauthenticated', 'Sign in to use photo marking.');
+  if (!req.auth) throw new HttpsError('unauthenticated', 'Sign in to have your answers marked.');
   const uid = req.auth.uid;
   const { question, images, typed, classroomId, assignmentId } = checkInput(req.data);
   const forClass = await checkAssignment(uid, question, classroomId, assignmentId);

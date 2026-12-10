@@ -67,6 +67,7 @@ export const suggestedMinutes = (question) => Math.max(2, Math.round(totalMarks(
  * M1 marks are never implied. The result never exceeds the part's marks.
  */
 export function partScore(p, ticked) {
+  if (p.levels) return levelScore(p, ticked);
   const on = (i) => ticked?.has ? ticked.has(i) : !!ticked?.[i];
   let n = 0;
   const answerRight = p.scheme.some((m, i) => m.code === 'A1' && on(i));
@@ -74,6 +75,34 @@ export function partScore(p, ticked) {
     if (on(i) || (answerRight && m.code === 'C1')) n += 1;
   });
   return Math.min(p.marks, n);
+}
+
+/**
+ * A part marked by bands (extended writing): `levels` = [{ name, max, bands: [{ from, to, desc }] }].
+ * `marks` is { [name]: n }; each is clamped to its own maximum, so no reply can earn more than the part allows.
+ */
+export function levelScore(p, marks) {
+  const total = (p.levels || []).reduce((n, l) => {
+    const v = Number(marks?.[l.name]);
+    return n + (Number.isFinite(v) ? Math.max(0, Math.min(l.max, Math.round(v))) : 0);
+  }, 0);
+  return Math.min(p.marks, total);
+}
+
+/** Problems with a band-marked part (used for English papers). */
+export function levelProblems(id, p) {
+  const out = [];
+  const sum = (p.levels || []).reduce((n, l) => n + l.max, 0);
+  if (sum !== p.marks) out.push(`${id} ${p.label}: level maxima add to ${sum}, not ${p.marks}`);
+  for (const l of p.levels || []) {
+    let next = 0;
+    for (const b of l.bands) {
+      if (b.from !== next || b.to < b.from || !b.desc) out.push(`${id} ${p.label} ${l.name}: bands must run 0..max without gaps`);
+      next = b.to + 1;
+    }
+    if (next - 1 !== l.max) out.push(`${id} ${p.label} ${l.name}: top band must end at ${l.max}`);
+  }
+  return out;
 }
 
 /** Score for a whole question: { got, total, pct, parts: [n, ...] }. `ticks` maps part label -> Set of line indexes. */

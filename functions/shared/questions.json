@@ -757,5 +757,810 @@
   "note": "A correct final answer with the correct unit scores all the marks for a calculation, even with no working.",
   "subject": "physics",
   "setId": "p1-sq"
+ },
+ "en-pa-e1": {
+  "id": "en-pa-e1",
+  "lesson": "en-pa",
+  "title": "Practice paper A, Exercise 1",
+  "stem": "Read the article about a rooftop farm, and then answer the questions.\n\nTEXT: Growing food above the traffic\n\nWhen Priya Raman moved into a flat in the centre of Chennai, the only green thing she could see from her window was the paint on a neighbour’s door. Three years later, the roof of her building holds forty raised beds, two rainwater tanks and a small shed full of tools. “People laugh when I call it a farm,” she says, “but last year we picked over six hundred kilograms of vegetables up here.”\n\nThe idea began during a summer when vegetable prices in the city doubled. Priya, who works as a nurse, persuaded eleven neighbours to give up a weekend to carry soil up five flights of stairs. The building’s owner agreed on one condition: nothing could be fixed permanently to the roof. That is why every bed sits on wooden pallets and can be moved.\n\nThe first season was not a success. Strong afternoon sun burnt the young plants, and the beds dried out by midday. The group solved this by stretching cheap shade cloth between bamboo poles and by switching from tomatoes to crops that cope better with heat, such as okra, gourds and amaranth. They also learned to water early in the morning rather than in the evening, when damp leaves attract insects.\n\nToday the farm is run by a rota. Each household looks after the roof for one week a month, and the harvest is shared according to the hours people have worked. Children from the building keep a notebook recording rainfall and the weight of each crop, which Priya says has improved their maths more than any worksheet.\n\nThe roof has had another, less expected effect. Engineers who visited last spring measured the temperature in the top-floor flats and found them up to four degrees cooler than similar flats nearby. Soil and leaves, they explained, absorb heat that would otherwise pass through the concrete.\n\nNot everyone is convinced. A local official has warned that heavy, wet soil could damage older roofs, and the group now pays for a safety check every year. Priya accepts the criticism. “We want other buildings to copy us,” she says, “but only after an engineer has said yes.”",
+  "parts": [
+   {
+    "label": "1",
+    "q": "What could Priya see from her window when she first moved into her flat?",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "(the green paint on) a neighbour’s door",
+      "reject": [
+       "green things / plants"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "2",
+    "q": "What made Priya start the rooftop farm?",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "vegetable prices (in the city) doubled / vegetables became much more expensive"
+     }
+    ]
+   },
+   {
+    "label": "3",
+    "q": "Why does every bed sit on wooden pallets?",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "nothing could be fixed permanently to the roof / the owner’s condition / so beds can be moved"
+     }
+    ]
+   },
+   {
+    "label": "4",
+    "q": "Give TWO problems the group had in the first season.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "sun burnt the (young) plants"
+     },
+     {
+      "code": "B1",
+      "text": "beds dried out (by midday)"
+     }
+    ]
+   },
+   {
+    "label": "5",
+    "q": "Give TWO changes the group made to their way of growing crops.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "stretched shade cloth (between bamboo poles)"
+     },
+     {
+      "code": "B1",
+      "text": "grew crops that cope with heat / okra, gourds, amaranth instead of tomatoes"
+     },
+     {
+      "code": "B1",
+      "text": "watered early in the morning (not in the evening)"
+     }
+    ]
+   },
+   {
+    "label": "6",
+    "q": "How is the harvest shared out?",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "according to the hours (each household / person) has worked",
+      "reject": [
+       "equally"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "7",
+    "q": "What did the engineers discover about the top-floor flats, and why?",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "they were (up to four degrees) cooler (than similar flats)"
+     },
+     {
+      "code": "B1",
+      "text": "soil and leaves absorb heat (that would pass through the concrete)"
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "English as a Second Language. Spelling and grammar matter only in the parts marked by levels; in reading answers credit the meaning.",
+  "subject": "english",
+  "setId": "en-papers"
+ },
+ "en-pa-e3": {
+  "id": "en-pa-e3",
+  "lesson": "en-pa",
+  "title": "Practice paper A, Exercise 3",
+  "stem": "Read the article about teenagers and sleep. You are going to give a talk to your class. Prepare some notes to use as the basis for your talk. Make short notes under each heading. Type each note on its own line.\n\nTEXT: Why teenagers sleep late\n\nMost parents of teenagers will recognise the scene: a child who cannot fall asleep before midnight and cannot be woken before ten. It is tempting to call this laziness, but sleep scientists say the cause is largely biological. During adolescence, the body starts releasing melatonin, the hormone that makes us feel sleepy, around two hours later than it does in younger children. A thirteen-year-old who goes to bed at ten may simply not feel tired.\n\nScreens make the problem worse. The blue light from phones and tablets delays melatonin further, and messages or games keep the brain alert. Many teenagers also drink coffee or energy drinks in the afternoon to get through homework, without realising that caffeine can stay in the body for six hours or more.\n\nThe effects of losing sleep go well beyond feeling tired. Studies have linked short sleep in teenagers to poorer memory, lower marks in tests and more accidents among young drivers. Mood suffers too: teenagers who sleep less than seven hours are more likely to feel anxious or irritable, and they tend to eat more sugary food the next day.\n\nThere is some good news. Researchers suggest that teenagers keep the same wake-up time at weekends, rather than sleeping until lunchtime, so that the body clock does not keep shifting. Switching off screens an hour before bed, and leaving the phone outside the bedroom, helps the brain wind down. Morning daylight is surprisingly powerful as well: a short walk outside soon after waking helps reset the body clock. A few schools have gone further and started lessons later, and several report better attendance as a result.",
+  "parts": [
+   {
+    "label": "3a",
+    "q": "Complete the notes. Reasons teenagers fall asleep late",
+    "marks": 3,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "melatonin (sleep hormone) released later / two hours later than in younger children"
+     },
+     {
+      "code": "B1",
+      "text": "(blue) light from screens delays melatonin / sleepiness"
+     },
+     {
+      "code": "B1",
+      "text": "messages or games keep the brain alert"
+     },
+     {
+      "code": "B1",
+      "text": "caffeine (coffee, energy drinks) in the afternoon (stays in the body for hours)"
+     }
+    ],
+    "lines": 3
+   },
+   {
+    "label": "3b",
+    "q": "Complete the notes. Effects of not getting enough sleep",
+    "marks": 4,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "poorer memory"
+     },
+     {
+      "code": "B1",
+      "text": "lower marks in tests"
+     },
+     {
+      "code": "B1",
+      "text": "more accidents (among young drivers)"
+     },
+     {
+      "code": "B1",
+      "text": "more anxious / irritable / worse mood"
+     },
+     {
+      "code": "B1",
+      "text": "eat more sugary food"
+     }
+    ],
+    "lines": 4
+   }
+  ],
+  "kind": "structured",
+  "note": "English as a Second Language. Spelling and grammar matter only in the parts marked by levels; in reading answers credit the meaning.",
+  "subject": "english",
+  "setId": "en-papers"
+ },
+ "en-pa-e4": {
+  "id": "en-pa-e4",
+  "lesson": "en-pa",
+  "title": "Practice paper A, Exercise 4",
+  "stem": "Read the article in Exercise 3 again.\n\nTEXT: Why teenagers sleep late\n\nMost parents of teenagers will recognise the scene: a child who cannot fall asleep before midnight and cannot be woken before ten. It is tempting to call this laziness, but sleep scientists say the cause is largely biological. During adolescence, the body starts releasing melatonin, the hormone that makes us feel sleepy, around two hours later than it does in younger children. A thirteen-year-old who goes to bed at ten may simply not feel tired.\n\nScreens make the problem worse. The blue light from phones and tablets delays melatonin further, and messages or games keep the brain alert. Many teenagers also drink coffee or energy drinks in the afternoon to get through homework, without realising that caffeine can stay in the body for six hours or more.\n\nThe effects of losing sleep go well beyond feeling tired. Studies have linked short sleep in teenagers to poorer memory, lower marks in tests and more accidents among young drivers. Mood suffers too: teenagers who sleep less than seven hours are more likely to feel anxious or irritable, and they tend to eat more sugary food the next day.\n\nThere is some good news. Researchers suggest that teenagers keep the same wake-up time at weekends, rather than sleeping until lunchtime, so that the body clock does not keep shifting. Switching off screens an hour before bed, and leaving the phone outside the bedroom, helps the brain wind down. Morning daylight is surprisingly powerful as well: a short walk outside soon after waking helps reset the body clock. A few schools have gone further and started lessons later, and several report better attendance as a result.",
+  "parts": [
+   {
+    "label": "4",
+    "q": "Write a summary of what teenagers and schools can do to improve teenagers’ sleep, according to the article. Your summary should be about 80 words long. You should use your own words as far as possible.",
+    "marks": 10,
+    "scheme": [],
+    "levels": [
+     {
+      "name": "Content",
+      "max": 4,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "No relevant point from the text."
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "desc": "Some relevant points, or points mixed with irrelevant detail or copied whole sentences."
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "desc": "Most or all of the key points, clearly selected and relevant to the focus of the question."
+       }
+      ]
+     },
+     {
+      "name": "Language",
+      "max": 6,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "Nothing to credit for language."
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "desc": "Mostly lifted from the text, or list-like; little attempt to link ideas; errors make it hard to follow."
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "desc": "Some attempt to use own words and to link ideas; mostly clear and accurate."
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "desc": "Points expressed in own words, concisely, in a well-linked paragraph; accurate."
+       }
+      ]
+     }
+    ],
+    "words": "about 80 words",
+    "points": [
+     "keep the same wake-up time at weekends (do not sleep until lunchtime)",
+     "so the body clock does not keep shifting",
+     "switch off screens an hour before bed",
+     "leave the phone outside the bedroom",
+     "get morning daylight / a short walk outside after waking (resets the body clock)",
+     "avoid caffeine in the afternoon (implied by the text)",
+     "schools can start lessons later (better attendance)"
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "English as a Second Language. Spelling and grammar matter only in the parts marked by levels; in reading answers credit the meaning.",
+  "subject": "english",
+  "setId": "en-papers"
+ },
+ "en-pa-e5": {
+  "id": "en-pa-e5",
+  "lesson": "en-pa",
+  "title": "Practice paper A, Exercise 5",
+  "stem": "You recently took part in a cooking competition at your school. Write an email to a friend about it.\n\nYou recently took part in a cooking competition at your school.",
+  "parts": [
+   {
+    "label": "5",
+    "q": "Write an email to a friend about the competition. In your email, you should: explain why you decided to enter the competition; describe what you cooked and how you prepared it; tell your friend what happened when the results were announced. Write about 120 to 160 words. You will receive up to 6 marks for the content of your email, and up to 9 marks for the language used.",
+    "marks": 15,
+    "scheme": [],
+    "levels": [
+     {
+      "name": "Content",
+      "max": 6,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "Nothing relevant to credit."
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "desc": "Task only partly done: some points missing or off-task; ideas thin or listed; register not right for the reader."
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "desc": "Task generally done: most points covered and relevant; ideas generally developed; register generally suits the text type and reader."
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "desc": "Task fully done: every point covered and relevant; ideas well developed with detail; register and tone clearly fit the text type and audience."
+       }
+      ]
+     },
+     {
+      "name": "Language",
+      "max": 9,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "Nothing to credit for language."
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "desc": "Meaning often unclear; mostly simple structures and common words; frequent errors get in the way."
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "desc": "Meaning clear; common vocabulary with some less common words; some complex sentences; errors present but rarely block meaning; generally organised in paragraphs."
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "desc": "Communicates skilfully: wide range of vocabulary and varied structures; highly accurate with only minor slips; well organised with clear linking."
+       }
+      ]
+     }
+    ],
+    "words": "120 to 160 words",
+    "bullets": [
+     "explain why you decided to enter the competition",
+     "describe what you cooked and how you prepared it",
+     "tell your friend what happened when the results were announced"
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "English as a Second Language. Spelling and grammar matter only in the parts marked by levels; in reading answers credit the meaning.",
+  "subject": "english",
+  "setId": "en-papers"
+ },
+ "en-pa-e6": {
+  "id": "en-pa-e6",
+  "lesson": "en-pa",
+  "title": "Practice paper A, Exercise 6",
+  "stem": "Your school magazine is running a discussion about weekend homework.\n\nYour class has been discussing whether students should be given homework at weekends. Here are some comments from other students:\n\n“Weekends are the only time I can practise sport and see my family properly.”\n\n“If we have no homework for two days, I forget what we learned on Friday.”",
+  "parts": [
+   {
+    "label": "6",
+    "q": "Write an article for your school magazine giving your views on whether students should have homework at weekends. The comments above may give you some ideas, but you should try to use some ideas of your own. Write about 150 to 200 words. You will receive up to 6 marks for the content of your article, and up to 9 marks for the language used.",
+    "marks": 15,
+    "scheme": [],
+    "levels": [
+     {
+      "name": "Content",
+      "max": 6,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "Nothing relevant to credit."
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "desc": "Task only partly done: some points missing or off-task; ideas thin or listed; register not right for the reader."
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "desc": "Task generally done: most points covered and relevant; ideas generally developed; register generally suits the text type and reader."
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "desc": "Task fully done: every point covered and relevant; ideas well developed with detail; register and tone clearly fit the text type and audience."
+       }
+      ]
+     },
+     {
+      "name": "Language",
+      "max": 9,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "Nothing to credit for language."
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "desc": "Meaning often unclear; mostly simple structures and common words; frequent errors get in the way."
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "desc": "Meaning clear; common vocabulary with some less common words; some complex sentences; errors present but rarely block meaning; generally organised in paragraphs."
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "desc": "Communicates skilfully: wide range of vocabulary and varied structures; highly accurate with only minor slips; well organised with clear linking."
+       }
+      ]
+     }
+    ],
+    "words": "150 to 200 words"
+   }
+  ],
+  "kind": "structured",
+  "note": "English as a Second Language. Spelling and grammar matter only in the parts marked by levels; in reading answers credit the meaning.",
+  "subject": "english",
+  "setId": "en-papers"
+ },
+ "en-pb-e1": {
+  "id": "en-pb-e1",
+  "lesson": "en-pb",
+  "title": "Practice paper B, Exercise 1",
+  "stem": "Read the article about a young beekeeper, and then answer the questions.\n\nTEXT: The girl who keeps bees\n\nAt fifteen, Amara Okafor looks after more than two hundred thousand insects. Her eight hives stand in a row at the back of her uncle’s land outside Enugu, painted in different colours so that the bees can find their way home. “Bees can see colour better than people think,” she explains, “so a blue hive and a yellow hive are like two different front doors.”\n\nAmara was given her first hive at the age of twelve, after a swarm settled in the mango tree by her school. A local beekeeper came to collect it, and instead of keeping the swarm, he offered to teach her how to look after it. She spent every Saturday for a year watching him work before she was allowed to open a hive on her own.\n\nThe hardest lesson, she says, was learning to stay calm. Bees react to fast movements and to the smell of fear, so she now moves slowly and talks quietly while she works. She wears a full suit, but still gets stung about once a week. “It hurts for ten minutes,” she shrugs. “Then you forget.”\n\nHer hives produce around ninety kilograms of honey a year. Amara sells it in jars at the Saturday market and to two small bakeries, and she has saved enough to pay her own school fees for next year. She also makes candles from the wax, which sell faster than the honey during the rainy season.\n\nFarmers nearby have noticed a difference too. Since the hives arrived, the orange trees on the neighbouring farm have produced noticeably more fruit, because the bees carry pollen from flower to flower. The farmer now gives Amara a share of his oranges every year as a thank-you.\n\nAmara’s next plan is a beekeeping club at her school. She has asked the head teacher for permission to place one hive behind the sports field, with a fence around it, and hopes younger students will discover what she did: that bees are not something to be afraid of, but something to understand.",
+  "parts": [
+   {
+    "label": "1",
+    "q": "Why are Amara’s hives painted in different colours?",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "so the bees can find their (own) hive / way home"
+     }
+    ]
+   },
+   {
+    "label": "2",
+    "q": "How did Amara first become involved with bees?",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "a swarm settled in a tree by her school and a beekeeper offered to teach her",
+      "note": "either detail of the swarm leading to the offer is enough"
+     }
+    ]
+   },
+   {
+    "label": "3",
+    "q": "What did Amara have to do before she could open a hive alone?",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "watch the beekeeper work every Saturday for a year"
+     }
+    ]
+   },
+   {
+    "label": "4",
+    "q": "Give TWO things Amara does to keep the bees calm.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "moves slowly"
+     },
+     {
+      "code": "B1",
+      "text": "talks quietly"
+     },
+     {
+      "code": "B1",
+      "text": "stays calm / does not show fear"
+     }
+    ]
+   },
+   {
+    "label": "5",
+    "q": "How has the honey helped Amara’s education?",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "she has saved enough to pay her (own) school fees (next year)"
+     }
+    ]
+   },
+   {
+    "label": "6",
+    "q": "Why do the candles sell well at certain times of year?",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "they sell faster in the rainy season",
+      "note": "the time of year must be given"
+     }
+    ]
+   },
+   {
+    "label": "7",
+    "q": "Explain how the hives have helped the neighbouring farmer, and how he thanks Amara.",
+    "marks": 2,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "bees carry pollen so the orange trees produce more fruit"
+     },
+     {
+      "code": "B1",
+      "text": "he gives her a share of his oranges (every year)"
+     }
+    ]
+   },
+   {
+    "label": "8",
+    "q": "What does Amara hope younger students will learn from the school club?",
+    "marks": 1,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "that bees should be understood, not feared / are not something to be afraid of"
+     }
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "English as a Second Language. Spelling and grammar matter only in the parts marked by levels; in reading answers credit the meaning.",
+  "subject": "english",
+  "setId": "en-papers"
+ },
+ "en-pb-e3": {
+  "id": "en-pb-e3",
+  "lesson": "en-pb",
+  "title": "Practice paper B, Exercise 3",
+  "stem": "Read the article about a market without plastic. You are going to give a talk about it to your environment club. Prepare some notes to use as the basis for your talk. Make short notes under each heading. Type each note on its own line.\n\nTEXT: The market with no plastic\n\nEvery Sunday morning, a car park in the middle of Kuala Lumpur turns into a market where nothing is sold in plastic. Shoppers arrive with their own bags, jars and boxes, and the stallholders weigh rice, lentils, cooking oil and even shampoo straight into them. The market started six years ago with four stalls; today there are more than sixty.\n\nThe founder, a former engineer called Mei Lin Tan, says the idea came from a beach clean-up. “We collected nine hundred plastic bags in one afternoon,” she remembers. “Most of them had been used for a few minutes.” She decided that the best way to reduce waste was to make shopping without packaging simple and normal, rather than something only very committed people did.\n\nCustomers give several reasons for coming. Many say the food is cheaper, because they are not paying for packaging and can buy exactly the amount they need, which also means less food is thrown away. Others enjoy the atmosphere and the chance to talk to the people who grow or make what they buy. Parents say their children have become more interested in where food comes from.\n\nRunning the market has not been easy. In the first year, some stallholders lost money because shoppers forgot to bring containers. Mei Lin solved this with a “jar library”: clean, donated jars that anyone can borrow and return the following week. Hygiene rules were another challenge, and every stall must now show that its scoops and containers are washed in hot water each day.\n\nThe idea is spreading. Two shopping centres in the city have opened refill corners, and Mei Lin regularly advises groups in other towns. Her advice is always the same: start small, choose products people buy every week, and make it easy for someone who has never done it before.",
+  "parts": [
+   {
+    "label": "3a",
+    "q": "Complete the notes. Why customers like the market",
+    "marks": 4,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "food is cheaper / not paying for packaging"
+     },
+     {
+      "code": "B1",
+      "text": "buy exactly the amount needed / less food wasted"
+     },
+     {
+      "code": "B1",
+      "text": "enjoy the atmosphere"
+     },
+     {
+      "code": "B1",
+      "text": "can talk to the people who grow or make the products"
+     },
+     {
+      "code": "B1",
+      "text": "children more interested in where food comes from"
+     }
+    ],
+    "lines": 4
+   },
+   {
+    "label": "3b",
+    "q": "Complete the notes. Problems and how they were solved",
+    "marks": 3,
+    "scheme": [
+     {
+      "code": "B1",
+      "text": "shoppers forgot containers, so stallholders lost money"
+     },
+     {
+      "code": "B1",
+      "text": "a jar library of donated jars to borrow (and return)"
+     },
+     {
+      "code": "B1",
+      "text": "hygiene rules: scoops and containers washed in hot water every day"
+     }
+    ],
+    "lines": 3
+   }
+  ],
+  "kind": "structured",
+  "note": "English as a Second Language. Spelling and grammar matter only in the parts marked by levels; in reading answers credit the meaning.",
+  "subject": "english",
+  "setId": "en-papers"
+ },
+ "en-pb-e4": {
+  "id": "en-pb-e4",
+  "lesson": "en-pb",
+  "title": "Practice paper B, Exercise 4",
+  "stem": "Read the article in Exercise 3 again.\n\nTEXT: The market with no plastic\n\nEvery Sunday morning, a car park in the middle of Kuala Lumpur turns into a market where nothing is sold in plastic. Shoppers arrive with their own bags, jars and boxes, and the stallholders weigh rice, lentils, cooking oil and even shampoo straight into them. The market started six years ago with four stalls; today there are more than sixty.\n\nThe founder, a former engineer called Mei Lin Tan, says the idea came from a beach clean-up. “We collected nine hundred plastic bags in one afternoon,” she remembers. “Most of them had been used for a few minutes.” She decided that the best way to reduce waste was to make shopping without packaging simple and normal, rather than something only very committed people did.\n\nCustomers give several reasons for coming. Many say the food is cheaper, because they are not paying for packaging and can buy exactly the amount they need, which also means less food is thrown away. Others enjoy the atmosphere and the chance to talk to the people who grow or make what they buy. Parents say their children have become more interested in where food comes from.\n\nRunning the market has not been easy. In the first year, some stallholders lost money because shoppers forgot to bring containers. Mei Lin solved this with a “jar library”: clean, donated jars that anyone can borrow and return the following week. Hygiene rules were another challenge, and every stall must now show that its scoops and containers are washed in hot water each day.\n\nThe idea is spreading. Two shopping centres in the city have opened refill corners, and Mei Lin regularly advises groups in other towns. Her advice is always the same: start small, choose products people buy every week, and make it easy for someone who has never done it before.",
+  "parts": [
+   {
+    "label": "4",
+    "q": "Write a summary of how the plastic-free market began and how the idea is spreading, according to the article. Your summary should be about 80 words long. You should use your own words as far as possible.",
+    "marks": 10,
+    "scheme": [],
+    "levels": [
+     {
+      "name": "Content",
+      "max": 4,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "No relevant point from the text."
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "desc": "Some relevant points, or points mixed with irrelevant detail or copied whole sentences."
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "desc": "Most or all of the key points, clearly selected and relevant to the focus of the question."
+       }
+      ]
+     },
+     {
+      "name": "Language",
+      "max": 6,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "Nothing to credit for language."
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "desc": "Mostly lifted from the text, or list-like; little attempt to link ideas; errors make it hard to follow."
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "desc": "Some attempt to use own words and to link ideas; mostly clear and accurate."
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "desc": "Points expressed in own words, concisely, in a well-linked paragraph; accurate."
+       }
+      ]
+     }
+    ],
+    "words": "about 80 words",
+    "points": [
+     "founder collected many plastic bags (900) at a beach clean-up",
+     "most had been used only briefly",
+     "she wanted to make shopping without packaging simple / normal for everyone",
+     "started six years ago with four stalls (now over sixty)",
+     "shopping centres have opened refill corners",
+     "she advises groups in other towns",
+     "her advice: start small, everyday products, make it easy for beginners"
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "English as a Second Language. Spelling and grammar matter only in the parts marked by levels; in reading answers credit the meaning.",
+  "subject": "english",
+  "setId": "en-papers"
+ },
+ "en-pb-e5": {
+  "id": "en-pb-e5",
+  "lesson": "en-pb",
+  "title": "Practice paper B, Exercise 5",
+  "stem": "Your family has recently moved to a new home in a different area. Write an email to a friend about the move.\n\nYour family has recently moved to a new home in a different area.",
+  "parts": [
+   {
+    "label": "5",
+    "q": "Write an email to a friend about the move. In your email, you should: explain why your family decided to move; describe your new home and the area around it; say what you miss about your old home. Write about 120 to 160 words. You will receive up to 6 marks for the content of your email, and up to 9 marks for the language used.",
+    "marks": 15,
+    "scheme": [],
+    "levels": [
+     {
+      "name": "Content",
+      "max": 6,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "Nothing relevant to credit."
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "desc": "Task only partly done: some points missing or off-task; ideas thin or listed; register not right for the reader."
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "desc": "Task generally done: most points covered and relevant; ideas generally developed; register generally suits the text type and reader."
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "desc": "Task fully done: every point covered and relevant; ideas well developed with detail; register and tone clearly fit the text type and audience."
+       }
+      ]
+     },
+     {
+      "name": "Language",
+      "max": 9,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "Nothing to credit for language."
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "desc": "Meaning often unclear; mostly simple structures and common words; frequent errors get in the way."
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "desc": "Meaning clear; common vocabulary with some less common words; some complex sentences; errors present but rarely block meaning; generally organised in paragraphs."
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "desc": "Communicates skilfully: wide range of vocabulary and varied structures; highly accurate with only minor slips; well organised with clear linking."
+       }
+      ]
+     }
+    ],
+    "words": "120 to 160 words",
+    "bullets": [
+     "explain why your family decided to move",
+     "describe your new home and the area around it",
+     "say what you miss about your old home"
+    ]
+   }
+  ],
+  "kind": "structured",
+  "note": "English as a Second Language. Spelling and grammar matter only in the parts marked by levels; in reading answers credit the meaning.",
+  "subject": "english",
+  "setId": "en-papers"
+ },
+ "en-pb-e6": {
+  "id": "en-pb-e6",
+  "lesson": "en-pb",
+  "title": "Practice paper B, Exercise 6",
+  "stem": "A new science museum has opened in your town.\n\nA new science museum has opened in your town, and you visited it last weekend. Here are some comments from other visitors:\n\n“The hands-on experiments make science fun for everyone.”\n\n“It was so crowded that we could hardly see anything.”",
+  "parts": [
+   {
+    "label": "6",
+    "q": "Write a review of the museum for your school website. The comments above may give you some ideas, but you should try to use some ideas of your own. Write about 150 to 200 words. You will receive up to 6 marks for the content of your review, and up to 9 marks for the language used.",
+    "marks": 15,
+    "scheme": [],
+    "levels": [
+     {
+      "name": "Content",
+      "max": 6,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "Nothing relevant to credit."
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "desc": "Task only partly done: some points missing or off-task; ideas thin or listed; register not right for the reader."
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "desc": "Task generally done: most points covered and relevant; ideas generally developed; register generally suits the text type and reader."
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "desc": "Task fully done: every point covered and relevant; ideas well developed with detail; register and tone clearly fit the text type and audience."
+       }
+      ]
+     },
+     {
+      "name": "Language",
+      "max": 9,
+      "bands": [
+       {
+        "from": 0,
+        "to": 0,
+        "desc": "Nothing to credit for language."
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "desc": "Meaning often unclear; mostly simple structures and common words; frequent errors get in the way."
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "desc": "Meaning clear; common vocabulary with some less common words; some complex sentences; errors present but rarely block meaning; generally organised in paragraphs."
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "desc": "Communicates skilfully: wide range of vocabulary and varied structures; highly accurate with only minor slips; well organised with clear linking."
+       }
+      ]
+     }
+    ],
+    "words": "150 to 200 words"
+   }
+  ],
+  "kind": "structured",
+  "note": "English as a Second Language. Spelling and grammar matter only in the parts marked by levels; in reading answers credit the meaning.",
+  "subject": "english",
+  "setId": "en-papers"
  }
 }
