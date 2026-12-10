@@ -95,11 +95,6 @@ export default function Header({ state, unitStats, activeUnitId, onSelectUnit, o
             </button>
             {menu && (
               <div className="pop absolute right-0 mt-2 w-64 rounded-2xl border-2 border-slate-200 bg-white p-2 shadow-xl">
-                <button type="button" onClick={() => onToggle('openAll')} className="flex w-full items-center gap-2 rounded-xl p-3 text-left text-sm font-bold hover:bg-slate-50">
-                  <Unlock className="h-4 w-4" aria-hidden />
-                  <span className="flex-1">Cram mode: unlock all lessons</span>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${state.openAll ? 'bg-brand text-white' : 'bg-slate-200 text-slate-500'}`}>{state.openAll ? 'ON' : 'OFF'}</span>
-                </button>
                 <button
                   type="button"
                   onClick={() => {

@@ -167,14 +167,14 @@ export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeU
             style={{ '--x': `${[0, 40, 0, -40][unit.submodules.length % 4]}px` }}
           >
             {(() => {
-              const open = state.openAll || unitStats[unit.id].allDone;
+              const open = true;
               return (
                 <>
                   <button
                     type="button"
                     disabled={!open}
                     onClick={() => onStartBoss(unit)}
-                    aria-label={`Unit ${unit.number} mega quiz${open ? '' : ', locked until every lesson is complete'}`}
+                    aria-label={`Unit ${unit.number} mega quiz${open ? '' : ''}`}
                     className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-b-8 text-white transition duration-200 enabled:hover:scale-105 active:translate-y-1 active:border-b-4 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
                     style={{ background: open ? '#e11d48' : '#cbd5e1', borderColor: open ? '#9f1239' : '#94a3b8' }}
                   >
@@ -213,7 +213,7 @@ export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeU
             );
           })}
           {(unit.exams || []).map((exam, ei) => {
-            const open = state.openAll || unitStats[unit.id].allDone;
+            const open = true;
             const best = state.exams?.[exam.id];
             const offset = [0, 40, 0, -40][(unit.submodules.length + 1 + ei) % 4];
             const marks = exam.questions.reduce((n, q) => n + q.parts.reduce((m, p) => m + p.marks, 0), 0);
@@ -223,7 +223,7 @@ export default function UnitDashboard({ state, unitStats, isSubUnlocked, activeU
                   type="button"
                   disabled={!open}
                   onClick={() => onStartExam(unit, exam)}
-                  aria-label={`${exam.title}${open ? '' : ', locked until every lesson is complete'}`}
+                  aria-label={`${exam.title}${open ? '' : ''}`}
                   className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-b-8 text-white transition duration-200 enabled:hover:scale-105 active:translate-y-1 active:border-b-4 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
                   style={{ background: open ? '#7c3aed' : '#cbd5e1', borderColor: open ? '#5b21b6' : '#94a3b8' }}
                 >

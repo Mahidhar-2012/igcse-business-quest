@@ -139,10 +139,8 @@ export function useProgress(course) {
     return out;
   }, [state.subs, state.bosses, course.units]);
 
-  const isSubUnlocked = useCallback(
-    (unit, index) => state.openAll || index === 0 || !!state.subs[unit.submodules[index - 1].id]?.done,
-    [state.openAll, state.subs],
-  );
+  // Every lesson is open: students revise in any order they like.
+  const isSubUnlocked = useCallback(() => true, []);
 
   return {
     state,
